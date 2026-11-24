@@ -117,10 +117,8 @@ targets:
           # release, as the store build, with the scenes (composeApp's `captureFramework`).
           KOTLIN_FRAMEWORK_BUILD_TYPE: release
 
-    # The scheme `xcodebuild -scheme iosApp` builds and archives (Release). Its UI tests moved to
-    # iosApp-capture below: they open the app's screens through the capture handle, which only the
-    # Capture configuration has.
-    scheme: {}
+    # The scheme `xcodebuild -scheme iosApp` builds and archives (Release) is declared under `schemes:`
+    # below, for its Release test action (the release smoke).
 
     preBuildScripts:
       - name: SwiftLint (strict)
@@ -244,6 +242,11 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: iosAppUITests
+      # The release smoke test's marks and share-sheet check, shared by every game (gulnya beside this repo).
+      - path: ../../gulnya/ios/ReleaseSmoke
+        name: ReleaseSmoke
+        excludes:
+          - "*.md"
     dependencies:
       - target: iosApp
     settings:
@@ -254,8 +257,32 @@ targets:
         TARGETED_DEVICE_FAMILY: "1,2"
 
 schemes:
+  # The scheme `xcodebuild -scheme iosApp` builds and archives: the actions a target scheme gave it (run and analyze
+  # Debug, profile and archive Release), and a Release test action of ReleaseSmokeTests alone, the release smoke
+  # (`npm run ios:smoke`, gulnya's ios-smoke.mjs, which builds smoke.memory.json's Release configuration). The other UI
+  # tests open screens through the capture handle, which a Release build does not have: they run on iosApp-capture.
+  iosApp:
+    build:
+      targets:
+        iosApp: all
+    run:
+      config: Debug
+    test:
+      config: Release
+      targets:
+        - name: iosAppUITests
+          selectedTests:
+            - ReleaseSmokeTests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+
   # The capture build (CLAUDE.md, "The capture build"): what zdymak builds for the store screenshots, and where the
   # UI tests run, since they reach each screen through the capture handle (Harness.swift). Every action is Capture.
+  # The release smoke is skipped here: it vouches for the store build, which ios-smoke.mjs runs on the iosApp scheme.
   iosApp-capture:
     build:
       targets:
@@ -265,7 +292,9 @@ schemes:
     test:
       config: Capture
       targets:
-        - iosAppUITests
+        - name: iosAppUITests
+          skippedTests:
+            - ReleaseSmokeTests
     profile:
       config: Capture
     analyze:
