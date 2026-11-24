@@ -37,9 +37,29 @@
   const gate = await import("../gulnya/tools/legacy-gate.mjs").catch(() => null);
   const uploading = process.argv.includes("prerelease") && process.argv.includes("google") &&
     (process.argv.includes("--apply") || process.env.VYDANNE_COMMIT === "1");
-  if (gate) gate.guardRelease({ aab: "./dist" });
+  // journey: the receipt must also show smoke.journey.mjs played on this bundle (open on a fresh install, one solo round
+  // per tier; owner, 2026-10-07; Vinto since gulnya/perf-regression-and-field-metrics S-53).
+  if (gate) gate.guardRelease({ aab: "./dist", journey: true });
   else if (uploading) {
     console.error("legacy gate: ../gulnya is not checked out, so the API 24 gate cannot run — refusing to upload.");
+    process.exit(1);
+  }
+}
+
+// REQUIRED RELEASE GATE (owner, 2026-10-07; Vinto since gulnya/perf-regression-and-field-metrics S-53). `prerelease
+// --apply` to the App Store is refused unless this checkout has a passing release smoke test on an iPhone and an iPad
+// (open on a fresh install, idle, open the share sheet once, one solo round per tier with a trip to the background,
+// read how it ended): ../gulnya/tools/ios-smoke.mjs, `npm run ios:smoke`, and the .ipa carries the build number it
+// passed on. Niva 1.5 crashed on every iPad at Share because nothing had ever tapped it there. Fails CLOSED: with
+// ../gulnya absent the upload is refused, not skipped. The only valve is IOS_SMOKE_WAIVER="<reason>" (logged).
+{
+  const smoke = await import("../gulnya/tools/ios-smoke.mjs").catch(() => null);
+  const si = process.argv.indexOf("--store");
+  const uploading = process.argv.includes("prerelease") && (si < 0 || process.argv[si + 1] === "apple") &&
+    (process.argv.includes("--apply") || process.env.VYDANNE_COMMIT === "1");
+  if (smoke) smoke.guardRelease({ ipa: "./dist" });
+  else if (uploading) {
+    console.error("ios smoke: ../gulnya is not checked out, so the release smoke test cannot be checked — refusing to upload.");
     process.exit(1);
   }
 }
