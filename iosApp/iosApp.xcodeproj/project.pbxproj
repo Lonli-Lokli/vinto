@@ -10,8 +10,10 @@
 		06DD18DEF90ED7C5D3781B3B /* SoloRound.swift in Sources */ = {isa = PBXBuildFile; fileRef = 321232AC15C3803A1E978559 /* SoloRound.swift */; };
 		09FED4B446BD58DF150C455A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C6D2DD7FE2E0BF5DB2A96B4B /* PrivacyInfo.xcprivacy */; };
 		1A152E41CC9E3ACEBA0D4A64 /* SmokeMarks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F52BBB095FEFFF4B60B0480 /* SmokeMarks.swift */; };
+		1C81D6F669B7BB6D2FFCCEB3 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = BD22E08C2C1AA8ABB84B57D2 /* Sentry */; };
 		22EA1CB33A17DCC6FC82406D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F543015C899423D4B01CEB2E /* Assets.xcassets */; };
 		307C2654CD5972A25FB7FD87 /* iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 668CECA83ACC03A83C85A623 /* iOSApp.swift */; };
+		3A9035C5A24585A69424DFD5 /* PhoneReportsOptionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8F339E126BFBE959CD20171 /* PhoneReportsOptionsTests.swift */; };
 		564BFDAF02E96CF9BD1164DD /* ReleaseSmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDB92A2EEE8682CD75EB8588 /* ReleaseSmokeTests.swift */; };
 		56B0305B5D3847FC6B326502 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE8509E5A49E4A5CAAEB3ADB /* ContentView.swift */; };
 		79878E23EC823B6B0A25D515 /* VoiceControlTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61EFFC697151F11D90F6B078 /* VoiceControlTests.swift */; };
@@ -20,10 +22,19 @@
 		9FA125F46C44E2D0DFE87FFC /* AccessibilityAuditTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 012BAD7098CD9533676ACAD5 /* AccessibilityAuditTests.swift */; };
 		A6F01DBE5A8EC49348A4807A /* LargerTextTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 032096B7536F35D826F1AB92 /* LargerTextTests.swift */; };
 		BBA20C83AA48E75CE0E4AD88 /* SmokeShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB03F41E247C6DE637B8FA67 /* SmokeShareSheet.swift */; };
+		C2FAB67B2DA7497D7FCEEA7A /* KotlinReports.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEE63C80C60C97F70392747A /* KotlinReports.swift */; };
+		C464886C2A71FD1306B2523E /* PhoneReports.swift in Sources */ = {isa = PBXBuildFile; fileRef = C215792727CC5E2C2B028C26 /* PhoneReports.swift */; };
 		F947D27257C3B8B478E132C7 /* CommonTaskTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23EF3EC37252F524E393E7A /* CommonTaskTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		0FBF91AC48015D09643FAF6B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 242FB5348943441C388468CE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 78B53CC79860CBFC2F5543C6;
+			remoteInfo = iosApp;
+		};
 		AF7B34C8ADC44424B579AC0A /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 242FB5348943441C388468CE /* Project object */;
@@ -40,11 +51,14 @@
 		321232AC15C3803A1E978559 /* SoloRound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloRound.swift; sourceTree = "<group>"; };
 		323906AFB18147ABEDEBDB38 /* iosAppUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = iosAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3F52BBB095FEFFF4B60B0480 /* SmokeMarks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeMarks.swift; sourceTree = "<group>"; };
+		56583BC252B5F01ED9DEA19D /* iosAppTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = iosAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		61EFFC697151F11D90F6B078 /* VoiceControlTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceControlTests.swift; sourceTree = "<group>"; };
 		668CECA83ACC03A83C85A623 /* iOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSApp.swift; sourceTree = "<group>"; };
 		86038AE1032E284E79B32AD6 /* iosApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = iosApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B8F339E126BFBE959CD20171 /* PhoneReportsOptionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneReportsOptionsTests.swift; sourceTree = "<group>"; };
 		BFC80E3B55DBE1927B1E5F54 /* ReducedMotionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReducedMotionTests.swift; sourceTree = "<group>"; };
 		C117AD187833E2513BD2F553 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C215792727CC5E2C2B028C26 /* PhoneReports.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneReports.swift; sourceTree = "<group>"; };
 		C49B0B02429FBBC9F867DDE1 /* iosApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = iosApp.entitlements; sourceTree = "<group>"; };
 		C6D2DD7FE2E0BF5DB2A96B4B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		CB03F41E247C6DE637B8FA67 /* SmokeShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeShareSheet.swift; sourceTree = "<group>"; };
@@ -52,7 +66,19 @@
 		D23EF3EC37252F524E393E7A /* CommonTaskTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommonTaskTests.swift; sourceTree = "<group>"; };
 		F543015C899423D4B01CEB2E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		FDB92A2EEE8682CD75EB8588 /* ReleaseSmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReleaseSmokeTests.swift; sourceTree = "<group>"; };
+		FEE63C80C60C97F70392747A /* KotlinReports.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KotlinReports.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		EF8A6E9BFD470986D9D5C9B5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1C81D6F669B7BB6D2FFCCEB3 /* Sentry in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		10DDF8BA43B22D1C6758CC9C /* sources */ = {
@@ -72,6 +98,8 @@
 				C117AD187833E2513BD2F553 /* Info.plist */,
 				C49B0B02429FBBC9F867DDE1 /* iosApp.entitlements */,
 				668CECA83ACC03A83C85A623 /* iOSApp.swift */,
+				FEE63C80C60C97F70392747A /* KotlinReports.swift */,
+				C215792727CC5E2C2B028C26 /* PhoneReports.swift */,
 				C6D2DD7FE2E0BF5DB2A96B4B /* PrivacyInfo.xcprivacy */,
 			);
 			path = iosApp;
@@ -81,16 +109,26 @@
 			isa = PBXGroup;
 			children = (
 				1DB4B685CAEE8BEFEBBAEF94 /* iosApp */,
+				407F741E7FEBA273A8579B0E /* iosAppTests */,
 				FC16215C5E8EEAF655CB992F /* iosAppUITests */,
 				10DDF8BA43B22D1C6758CC9C /* sources */,
 				94C98B8B3A2BFC1966447269 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
+		407F741E7FEBA273A8579B0E /* iosAppTests */ = {
+			isa = PBXGroup;
+			children = (
+				B8F339E126BFBE959CD20171 /* PhoneReportsOptionsTests.swift */,
+			);
+			path = iosAppTests;
+			sourceTree = "<group>";
+		};
 		94C98B8B3A2BFC1966447269 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				86038AE1032E284E79B32AD6 /* iosApp.app */,
+				56583BC252B5F01ED9DEA19D /* iosAppTests.xctest */,
 				323906AFB18147ABEDEBDB38 /* iosAppUITests.xctest */,
 			);
 			name = Products;
@@ -148,6 +186,7 @@
 				C263BE7E68B1B2B41CE2771C /* Build Kotlin framework */,
 				297B59D9CE634556D6007C40 /* Sources */,
 				1623B02D10928C8101C1F806 /* Resources */,
+				EF8A6E9BFD470986D9D5C9B5 /* Frameworks */,
 				9933EE9E45B584065BEFBA17 /* Stamp build number */,
 				6C64E10F13BE52722A0D4B09 /* Upload dSYMs to Sentry */,
 				EF7EA739DC64A7BA31F4004B /* Capture check */,
@@ -158,6 +197,7 @@
 			);
 			name = iosApp;
 			packageProductDependencies = (
+				BD22E08C2C1AA8ABB84B57D2 /* Sentry */,
 			);
 			productName = iosApp;
 			productReference = 86038AE1032E284E79B32AD6 /* iosApp.app */;
@@ -181,6 +221,24 @@
 			productReference = 323906AFB18147ABEDEBDB38 /* iosAppUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		EDDC9037D014CD9DDCA653AC /* iosAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D61171475B3FE2835E331C49 /* Build configuration list for PBXNativeTarget "iosAppTests" */;
+			buildPhases = (
+				3CB0F17B3E63CC78541E1D6D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D6369A31B29DDC1641D6E6F0 /* PBXTargetDependency */,
+			);
+			name = iosAppTests;
+			packageProductDependencies = (
+			);
+			productName = iosAppTests;
+			productReference = 56583BC252B5F01ED9DEA19D /* iosAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -199,6 +257,10 @@
 						ProvisioningStyle = Automatic;
 						TestTargetID = 78B53CC79860CBFC2F5543C6;
 					};
+					EDDC9037D014CD9DDCA653AC = {
+						DevelopmentTeam = JNHFD8PCM8;
+						ProvisioningStyle = Automatic;
+					};
 				};
 			};
 			buildConfigurationList = FF7CA1CA754D017066F1822F /* Build configuration list for PBXProject "iosApp" */;
@@ -210,12 +272,16 @@
 			);
 			mainGroup = 38B69C3F79CD97858CF7B609;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				1F07300E0B2F66BD951A6987 /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 94C98B8B3A2BFC1966447269 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				78B53CC79860CBFC2F5543C6 /* iosApp */,
+				EDDC9037D014CD9DDCA653AC /* iosAppTests */,
 				C6FCE5742C7A4D59A165E213 /* iosAppUITests */,
 			);
 		};
@@ -354,7 +420,17 @@
 			buildActionMask = 2147483647;
 			files = (
 				56B0305B5D3847FC6B326502 /* ContentView.swift in Sources */,
+				C2FAB67B2DA7497D7FCEEA7A /* KotlinReports.swift in Sources */,
+				C464886C2A71FD1306B2523E /* PhoneReports.swift in Sources */,
 				307C2654CD5972A25FB7FD87 /* iOSApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3CB0F17B3E63CC78541E1D6D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3A9035C5A24585A69424DFD5 /* PhoneReportsOptionsTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -365,6 +441,11 @@
 			isa = PBXTargetDependency;
 			target = 78B53CC79860CBFC2F5543C6 /* iosApp */;
 			targetProxy = AF7B34C8ADC44424B579AC0A /* PBXContainerItemProxy */;
+		};
+		D6369A31B29DDC1641D6E6F0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 78B53CC79860CBFC2F5543C6 /* iosApp */;
+			targetProxy = 0FBF91AC48015D09643FAF6B /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -431,6 +512,27 @@
 			};
 			name = Release;
 		};
+		24229CBC853481EF040BD930 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../composeApp/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.kupalinka.vinto.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Vinto.app/Vinto";
+			};
+			name = Debug;
+		};
 		32EC881E0093BF4C3C503886 /* Capture */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -494,6 +596,27 @@
 				SWIFT_VERSION = 6.0;
 			};
 			name = Capture;
+		};
+		658C518871404178F6E62E6C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../composeApp/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.kupalinka.vinto.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Vinto.app/Vinto";
+			};
+			name = Release;
 		};
 		68B872497F35811E133D4018 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -685,6 +808,27 @@
 			};
 			name = Release;
 		};
+		C953A967DDF385B93EC96D5C /* Capture */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../composeApp/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.kupalinka.vinto.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Vinto.app/Vinto";
+			};
+			name = Capture;
+		};
 		EB1ABA7B4FCAF5DF202DAFFA /* Capture */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -726,6 +870,16 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		D61171475B3FE2835E331C49 /* Build configuration list for PBXNativeTarget "iosAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C953A967DDF385B93EC96D5C /* Capture */,
+				24229CBC853481EF040BD930 /* Debug */,
+				658C518871404178F6E62E6C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		FF7CA1CA754D017066F1822F /* Build configuration list for PBXProject "iosApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -737,6 +891,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		1F07300E0B2F66BD951A6987 /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/getsentry/sentry-cocoa";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.35.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		BD22E08C2C1AA8ABB84B57D2 /* Sentry */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1F07300E0B2F66BD951A6987 /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
+			productName = Sentry;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 242FB5348943441C388468CE /* Project object */;
 }
