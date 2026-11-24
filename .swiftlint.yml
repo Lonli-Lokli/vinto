@@ -44,6 +44,11 @@ disabled_rules:
   # the `body` describes, and reading it second reads the file out of order.
   - type_contents_order
 
+  # Wants Swift value types for Objective-C ones. sentry-cocoa's model and options are Objective-C and take
+  # `NSNumber` (a frame's in-app flag, a mechanism's `handled`, `tracesSampleRate`), and an `NSException` subclass is
+  # the only way to hand its crash handler Kotlin's stack (KotlinReports.swift): there is no value type to prefer.
+  - legacy_objc_type
+
 line_length:
   # The Swift here is mostly comment, and the comments explain decisions rather than restating
   # signatures — which runs long. Warn late, never error.
