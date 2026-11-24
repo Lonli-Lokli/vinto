@@ -77,12 +77,22 @@ settings:
       CODE_SIGNING_ALLOWED[sdk=iphonesimulator*]: NO
       CODE_SIGNING_REQUIRED[sdk=iphonesimulator*]: NO
 
+# sentry-cocoa, which iOS reports through (gulnya/perf-regression-and-field-metrics S-65; the change
+# report-through-the-sentry-sdk, D3). 9.35.0 is the floor, as games-core's: the version the MetricKit metric reports
+# were checked against (`enabledMetricReports`, first in 9.32.0). Package.resolved pins what a build takes.
+packages:
+  Sentry:
+    url: https://github.com/getsentry/sentry-cocoa
+    from: "9.35.0"
+
 targets:
   iosApp:
     type: application
     platform: iOS
     sources:
       - path: iosApp
+    dependencies:
+      - package: Sentry
     settings:
       base:
         PRODUCT_NAME: Vinto
@@ -256,6 +266,28 @@ targets:
         TEST_TARGET_NAME: iosApp
         TARGETED_DEVICE_FAMILY: "1,2"
 
+  # The Swift half's unit tests (PhoneReportsOptionsTests): the sentry-cocoa settings and beforeSend, read back
+  # without starting the SDK. Hosted by the app, which links Sentry and ComposeApp; this bundle links neither (the
+  # static framework is in the app already) and finds ComposeApp's headers alone.
+  iosAppTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: iosAppTests
+    dependencies:
+      - target: iosApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.kupalinka.vinto.tests
+        # The app's PRODUCT_NAME is Vinto, so XcodeGen's default test host (the target's name, iosApp) is never built.
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Vinto.app/Vinto
+        BUNDLE_LOADER: $(TEST_HOST)
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        FRAMEWORK_SEARCH_PATHS:
+          - $(inherited)
+          - $(SRCROOT)/../composeApp/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
+
 schemes:
   # The scheme `xcodebuild -scheme iosApp` builds and archives: the actions a target scheme gave it (run and analyze
   # Debug, profile and archive Release), and a Release test action of ReleaseSmokeTests alone, the release smoke
@@ -301,3 +333,17 @@ schemes:
       config: Capture
     archive:
       config: Capture
+
+  # The unit tests of the Swift half (iosAppTests), Debug: `xcodebuild test -scheme iosApp-tests`. Apart from the iosApp
+  # scheme, whose test action is the Release smoke alone.
+  iosApp-tests:
+    build:
+      targets:
+        iosApp: all
+        iosAppTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - iosAppTests
