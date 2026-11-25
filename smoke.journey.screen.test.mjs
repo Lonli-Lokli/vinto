@@ -178,3 +178,14 @@ test('our cards are read by slot whether the dump gives the face after the name 
   const cards = ownCards(await ui.nodes());
   assert.deepEqual(cards.map((c) => [c.slot, c.face]), [[1, false], [2, true], [10, true]]);
 });
+
+test('a card named inside a nameless button is ours to touch, and a named card no button holds is not (S-29, Android 16)', () => {
+  const at = (label, left, top, right, bottom, clickable) => ({
+    label, clickable, bounds: { left, top, right, bottom },
+    centre: { x: Math.round((left + right) / 2), y: Math.round((top + bottom) / 2) },
+  });
+  const frame = at('', 250, 1460, 350, 1626, true); // the dump's button around "You, card 1"
+  const label = at('You, card 1', 262, 1472, 338, 1614, false);
+  const loose = at('You, card 2', 400, 1472, 476, 1614, false); // drawn, no button under it
+  assert.deepEqual(ownCards([frame, label, loose]).map((c) => [c.slot, c.node]), [[1, label]]);
+});

@@ -74,12 +74,18 @@ export const onHome = (ui, nodes) => homeTier(nodes) !== null && Boolean(ui.find
 /** Whether the table asks this: a line on screen holding the prompt. */
 export const asked = (nodes, prompt) => nodes.some((n) => n.label.toLowerCase().includes(prompt.toLowerCase()));
 
-/** Our own cards on screen that a tap reaches, by slot. */
+/**
+ * Our own cards on screen that a tap reaches, by slot: the card's own node when it is the button, or its label inside
+ * a nameless button (Compose on Android 16 names the card's inner node and makes its frame the button; S-29's dump).
+ */
 export function ownCards(nodes) {
   const found = new Map();
+  const buttons = nodes.filter((b) => b.clickable && b.bounds);
+  const within = (n, b) => n.centre.x >= b.bounds.left && n.centre.x <= b.bounds.right
+    && n.centre.y >= b.bounds.top && n.centre.y <= b.bounds.bottom;
   for (const n of nodes) {
     const m = OWN.exec(n.label);
-    if (!m || !n.centre || !n.clickable) continue;
+    if (!m || !n.centre || !(n.clickable || buttons.some((b) => within(n, b)))) continue;
     const slot = Number(m[1]);
     if (!found.has(slot)) found.set(slot, { slot, node: n, face: /\bworth\b/.test(n.label) });
   }

@@ -55,7 +55,9 @@ async function chooseTier(ui, tier) {
   await ui.tap(tier.label, { scroll: true });
   await ui.tap('Brisk', { scroll: true });
   ui.back(); // the Game page to the settings' front page
-  await ui.waitFor('About', { timeout: 10_000, what: 'the settings\' front page' });
+  // About is below the fold on a small phone (pixel_2gb, S-29): the Game page gone, About is scrolled to.
+  await ui.until((n) => !ui.find(n, 'Brisk'), { timeout: 10_000, what: 'the Game page to close' });
+  if (!(await ui.reveal('About', { swipes: 4 }))) throw new Error('the settings\' front page has no About');
   ui.back();
   await ui.until((nodes) => homeTier(nodes) === tier.label, { timeout: 15_000, what: `Home's line to say ${tier.label}` });
 }
