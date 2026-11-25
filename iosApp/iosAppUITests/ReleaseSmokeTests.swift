@@ -184,5 +184,15 @@ final class ReleaseSmokeTests: XCTestCase {
             from.press(forDuration: 0.05, thenDragTo: to)
             drags += 1
         }
+        // A drag leaves Compose's list flinging, and a tap on a moving list only stops it (S-29: the candidate's
+        // About was tapped mid-fling on ios.low and never opened). Wait until the element holds still.
+        guard drags > 0 else { return }
+        var last = element.frame
+        for _ in 0..<15 {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.2))
+            let now = element.frame
+            if now == last { return }
+            last = now
+        }
     }
 }
