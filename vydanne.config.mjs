@@ -64,6 +64,29 @@
   }
 }
 
+// REQUIRED RELEASE GATE (owner, 2026-11-18; gulnya/perf-regression-and-field-metrics AC-6, AC-7, AC-11). `prerelease
+// --apply` (the App Store, or Play with --store google) is refused unless dist/perf-compare.json holds a passing lab
+// comparison of THIS file with the store build kept in ~/.portfolio/releases/vinto: `npm run perf:ios` or
+// `npm run perf:android`, one heavy job per lab device, each playing the store build and then the candidate on the
+// same journey. In a release it runs after the build and its smoke or legacy gate, before the upload (play:closed and
+// play:internal chain it so). A first release, with no kept build, passes and says so (E-1). Fails CLOSED: with
+// ../gulnya absent the upload is refused, not skipped.
+{
+  const perf = await import("../gulnya/tools/perf-compare.mjs").catch(() => null);
+  const uploading = process.argv.includes("prerelease") &&
+    (process.argv.includes("--apply") || process.env.VYDANNE_COMMIT === "1");
+  if (perf) perf.guardRelease({ ipa: "./dist", aab: "./dist" });
+  else if (uploading) {
+    console.error("perf compare: ../gulnya is not checked out, so the lab comparison cannot be checked — refusing to upload.");
+    process.exit(1);
+  }
+}
+
+// KEEPS THE STORE BUILD (gulnya/perf-regression-and-field-metrics AC-5). Once `prerelease --apply` succeeds, the file
+// it uploaded is kept in ~/.portfolio/releases/vinto/<version>-<build>/ by ../gulnya/tools/release-keep.mjs (the
+// `middleware` below), the store build the next release's lab comparison plays against.
+const keep = await import("../gulnya/tools/release-keep.mjs").catch(() => null);
+
 // REQUIRED RELEASE GATE (owner, 2026-10-04). Every store upload is refused while the text it ships has a voice ERROR:
 // `prerelease` checks the in-app strings and release notes, `fill`/`push`/`prepare` the listing. The rules and why:
 // ../gulnya/claude/skills/portfolio-voice. Fails CLOSED: with ../gulnya absent the upload is refused, not skipped.
@@ -504,4 +527,7 @@ export default {
    * What is left is ordinary and named by `preflight`: the review contact (PII, so it lives in the
    * gitignored `fastlane/metadata/review_information/`) and the screenshots.
    */
+
+  // The KEEPS THE STORE BUILD block at the top: each successful `prerelease --apply` keeps the file it uploaded.
+  middleware: [...(keep ? [keep.releaseKeep({ app: 'vinto' })] : [])],
 };
