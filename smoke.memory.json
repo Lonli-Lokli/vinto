@@ -1,0 +1,80 @@
+{
+  "provisional": "Vinto had no memory budget before gulnya/perf-regression-and-field-metrics S-53, and no footprint measurement of its smoke exists. Every number here is a loose placeholder (300 MB own footprint, the same at every mark and on every role, as Vodar's first), so the smoke fails only on a runaway. The first lab run (S-29) reads the real numbers; setting them is the owner's call. The marks are D-5's less <tier>-shared (smoke.marks.json); a round prints -won or -lost, whichever way it ended.",
+  "ios": {
+    "configuration": "Release",
+    "roles": {
+      "low": {
+        "ceiling": 300,
+        "marks": {
+          "launch": 300,
+          "idle-30s": 300,
+          "easy-playing": 300,
+          "easy-won": 300,
+          "easy-lost": 300,
+          "easy-paused": 300,
+          "easy-resumed": 300,
+          "moderate-playing": 300,
+          "moderate-won": 300,
+          "moderate-lost": 300,
+          "moderate-paused": 300,
+          "moderate-resumed": 300,
+          "hard-playing": 300,
+          "hard-won": 300,
+          "hard-lost": 300,
+          "hard-paused": 300,
+          "hard-resumed": 300,
+          "hard-then-easy": 300,
+          "hard-then-moderate": 300
+        }
+      },
+      "phone": {
+        "ceiling": 300,
+        "marks": {
+          "launch": 300,
+          "idle-30s": 300,
+          "easy-playing": 300,
+          "easy-won": 300,
+          "easy-lost": 300,
+          "easy-paused": 300,
+          "easy-resumed": 300,
+          "moderate-playing": 300,
+          "moderate-won": 300,
+          "moderate-lost": 300,
+          "moderate-paused": 300,
+          "moderate-resumed": 300,
+          "hard-playing": 300,
+          "hard-won": 300,
+          "hard-lost": 300,
+          "hard-paused": 300,
+          "hard-resumed": 300,
+          "hard-then-easy": 300,
+          "hard-then-moderate": 300
+        }
+      },
+      "tablet": {
+        "ceiling": 300,
+        "marks": {
+          "launch": 300,
+          "idle-30s": 300,
+          "easy-playing": 300,
+          "easy-won": 300,
+          "easy-lost": 300,
+          "easy-paused": 300,
+          "easy-resumed": 300,
+          "moderate-playing": 300,
+          "moderate-won": 300,
+          "moderate-lost": 300,
+          "moderate-paused": 300,
+          "moderate-resumed": 300,
+          "hard-playing": 300,
+          "hard-won": 300,
+          "hard-lost": 300,
+          "hard-paused": 300,
+          "hard-resumed": 300,
+          "hard-then-easy": 300,
+          "hard-then-moderate": 300
+        }
+      }
+    }
+  }
+}
