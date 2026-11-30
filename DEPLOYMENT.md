@@ -153,7 +153,7 @@ To check it worked: `npx wrangler whoami` — it should print the account name.
 
 ```sh
 cd worker/cloudflare
-npx wrangler deploy
+node deploy.mjs            # needs the Sentry key, §7a
 ```
 
 **Step two — check it is alive.** In a browser, go to:
@@ -188,7 +188,7 @@ on the same day. Open `worker/cloudflare/wrangler.jsonc` in a text editor, find 
 Change `"false"` to `"true"`, save, and deploy again:
 
 ```sh
-npx wrangler deploy
+node deploy.mjs
 ```
 
 Then check `https://vinto-room.kupalinka.app/health` again and wait until it says
@@ -580,25 +580,22 @@ why there is no consent banner to add. Results appear under **Analytics & Logs**
 
 When something goes wrong for a player, we want to know. Sentry is where those reports go.
 
-**The room's key is in the repository**, in `worker/cloudflare/wrangler.jsonc` under `vars`.
-There is nothing to type and nothing to remember, and that is the whole point of the change:
-it used to be a `wrangler secret`, which is exactly how it came to not exist. Nothing named it,
-no deploy checked for it, and the live room reported **nowhere** for its whole life — every
-failure it ever caught called a reporter that had no address and returned quietly.
+**The room's key is not in the repository.** vinto is public, and while the key was committed
+every stranger's `wrangler dev` reported into our project as if it were the live room. It is a
+Worker secret now, and `worker/cloudflare/deploy.mjs` sends it with every deploy:
 
-A DSN is not a secret. It can submit a report and it cannot read one, which is why every app in
-this project already carries one in its source. Committing the room's too is what lets a gate
-see it: `gate-sentry.mjs` fails the build if it is missing or malformed, the deploy refuses to
-ship a room that would publish blind, and `/health` answers `"reporting": true` so you can check
-a running deployment from a phone.
+- **CI** takes it from the `room` environment's `SENTRY_DSN` secret (GitHub → Settings →
+  Environments → room).
+- **The Mac** takes it from `SENTRY_DSN` in the shell, or from `worker/cloudflare/.deploy.env`,
+  one line `SENTRY_DSN=https://…`. Git ignores that file.
 
-To point the room at a different Sentry project, change that one string. You get the value from
-Sentry → **Settings** → **Client Keys (DSN)**; it looks like
-`https://<a long string>@<something>.ingest.us.sentry.io/<a number>`.
+Deploy with `node deploy.mjs` in `worker/cloudflare`, never a bare `npx wrangler deploy`. With no
+key, or one that is not a DSN, it refuses and nothing is published. Cloudflare keeps a secret
+across later deploys, so a deploy without the key never empties the one already there.
 
-**With the value emptied, crash reporting is simply off** and everything else works normally —
-which is what a test that must not talk to the network relies on. What is no longer possible is
-being off *by accident*: an empty one stops the deploy rather than the reports.
+You get the value from Sentry → **Settings** → **Client Keys (DSN)**; it looks like
+`https://<a long string>@<something>.ingest.us.sentry.io/<a number>`. `/health` answers
+`"reporting": true` on a room that has it.
 
 ### The apps report too, and they need the same key put somewhere else
 

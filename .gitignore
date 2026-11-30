@@ -123,3 +123,6 @@ fastlane/screenshots/
 fastlane/creative/
 marketing/clips
 marketing/music
+
+# The room's Sentry DSN for a deploy from the Mac (worker/cloudflare/deploy.mjs).
+worker/cloudflare/.deploy.env

@@ -21,7 +21,7 @@ npx wrangler dev --port 8787 --local --var ROOM_DEBUG_KEY:local-harness
 node gate-engine-replay.mjs            # 50/50, 13,900 actions
 
 # against a deployment
-npx wrangler deploy                    # needs `wrangler login` first
+node deploy.mjs                        # needs `wrangler login` and the Sentry key (DEPLOYMENT.md §7a)
 GATE_URL=https://vinto-room.kupalinka.app node gate-engine-replay.mjs
 ```
 
@@ -221,7 +221,7 @@ the client that speaks to it ships; flip it in the same deploy that publishes th
 builds, never before (the flag's comment in `wrangler.jsonc` says the same):
 
 ```sh
-npx wrangler deploy          # then poll:
+node deploy.mjs              # then poll:
 curl https://vinto-room.kupalinka.app/health   # expect roomOpen: true after the flip
 ```
 
