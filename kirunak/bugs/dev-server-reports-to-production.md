@@ -22,7 +22,6 @@ see it: the two Sentry issues; `node worker/cloudflare/gate-sentry.mjs` on maste
 - the DSN is in `vars`, which `wrangler dev` uses as they are [file worker/cloudflare/wrangler.jsonc]
 - the repository is public, no fork, so anyone may run it [command gh repo view --json visibility]
 - nothing in vinto or gulnya names `/opt/vinto-ci` or `/workspace/vinto`: an outside machine [command git grep -n "vinto-ci\|/workspace/vinto"]
-- the owner, 2026-11-30: the DSN is passed in, on the Mac and on CI, never committed, and no deploy goes without it [owner 2026-11-30]
 - the apps already take theirs that way, `VINTO_SENTRY_DSN` or `-Pvinto.sentryDsn` [file composeApp/build.gradle.kts]
 - wrangler 4.127.1 `deploy --secrets-file` binds the value as a hidden secret, and Cloudflare never deletes a secret on a later deploy [command npx wrangler@4.127.1 deploy --dry-run --secrets-file]
 - gate-sentry's "wrangler.jsonc carries no DSN" fails on master's config and passes after; deploy.mjs refuses with no DSN or a malformed one, exit 1 [command node worker/cloudflare/gate-sentry.mjs]
