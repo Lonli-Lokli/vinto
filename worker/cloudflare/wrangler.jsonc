@@ -2,9 +2,6 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "vinto-room",
   "main": "index.mjs",
-  // Before every `deploy` and `dev`: a deploy without a usable SENTRY_DSN is refused, from CI or
-  // a laptop alike (check-sentry.mjs; gate-sentry.mjs proves it).
-  "build": { "command": "node check-sentry.mjs" },
   "compatibility_date": "2026-08-01",
 
   "durable_objects": {

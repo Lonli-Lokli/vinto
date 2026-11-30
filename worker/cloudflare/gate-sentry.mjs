@@ -9,7 +9,6 @@
  * nobody thinks of as telemetry.
  */
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import { parseDsn, scrub, reportError, roomContext } from './sentry.mjs';
 
 let failures = 0;
@@ -212,42 +211,6 @@ let devVars = '';
 try { devVars = readFileSync(new URL('./.dev.vars', import.meta.url), 'utf8'); } catch { /* checked below */ }
 const devDsn = /^SENTRY_DSN=(.*)$/m.exec(devVars)?.[1];
 check('a dev server reports nothing: .dev.vars blanks SENTRY_DSN', devDsn !== undefined && parseDsn(devDsn.replace(/^"|"$/g, '')) === null, devVars || '.dev.vars is missing');
-
-console.log('\nsentry: no deploy without a DSN');
-
-// The room must never be deployed unable to report, by any path: CI, or a bare `npx wrangler
-// deploy` from a laptop, which no workflow step guards. Wrangler runs `build.command` before
-// every `deploy` and `dev`, stops on its failure, and names the command in WRANGLER_COMMAND
-// (measured on wrangler 4.127.1). So check-sentry.mjs refuses anything but `dev` without a DSN.
-check('wrangler runs check-sentry.mjs before every deploy', /node check-sentry\.mjs/.test(config?.build?.command ?? ''), JSON.stringify(config?.build));
-{
-  const { spawnSync } = await import('node:child_process');
-  const { mkdtempSync, writeFileSync } = await import('node:fs');
-  const { tmpdir } = await import('node:os');
-  const { join } = await import('node:path');
-  const dir = mkdtempSync(join(tmpdir(), 'gate-sentry-'));
-  const configWith = (vars) => {
-    const path = join(dir, `wrangler-${Math.random().toString(36).slice(2)}.jsonc`);
-    writeFileSync(path, `{\n  // a comment, as the real one has\n  "name": "x",\n  "vars": ${JSON.stringify(vars)},\n}\n`);
-    return path;
-  };
-  const run = (command, path) => spawnSync(process.execPath, [fileURLToPath(new URL('./check-sentry.mjs', import.meta.url)), path], {
-    env: { ...process.env, WRANGLER_COMMAND: command ?? '' },
-    encoding: 'utf8',
-  }).status;
-  const good = configWith({ SENTRY_DSN: 'https://abc123@o1.ingest.us.sentry.io/456' });
-  const none = configWith({});
-  const blank = configWith({ SENTRY_DSN: '' });
-  const broken = configWith({ SENTRY_DSN: 'not-a-dsn' });
-  check('a deploy with a DSN goes ahead', run('deploy', good) === 0);
-  check('a deploy with no DSN is refused', run('deploy', none) !== 0);
-  check('a deploy with a blank DSN is refused', run('deploy', blank) !== 0);
-  check('a deploy with a DSN the reporter cannot parse is refused', run('deploy', broken) !== 0);
-  check('a versions upload with no DSN is refused', run('versions upload', none) !== 0);
-  check('a run that names no command is held to a deploy', run(undefined, none) !== 0);
-  check('a dev server with no DSN still starts', run('dev', none) === 0);
-  check('and the committed config passes', run('deploy', fileURLToPath(new URL('./wrangler.jsonc', import.meta.url))) === 0);
-}
 
 console.log(failures === 0 ? '\nsentry gate: PASS\n' : `\nsentry gate: ${failures} FAILED\n`);
 process.exit(failures === 0 ? 0 : 1);
