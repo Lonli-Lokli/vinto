@@ -43,6 +43,7 @@ import {
  */
 import { emit } from './analytics.mjs';
 import { parseDsn, reportError, roomContext } from './sentry.mjs';
+import { callObject } from './durable.mjs';
 import { keyMatches } from './secrets.mjs';
 
 const CLIENT_EVENTS = new Set(['funnel', 'solo_round', 'lesson', 'failure']);
@@ -1369,8 +1370,11 @@ async function handle(request, env, ctx) {
       // few objects so a batch of recordings is not serialised through one single-threaded
       // object; they hold no state, so which one answers does not matter.
       const shard = `replay-${Math.floor(Math.random() * REPLAY_SHARDS)}`;
-      const stub = env.ROOM.get(env.ROOM.idFromName(shard));
-      return stub.fetch(new Request(request.url, { method: 'POST', body }));
+      // Stateless, so a transient failure is retried (durable.mjs).
+      return callObject(
+        () => env.ROOM.get(env.ROOM.idFromName(shard)),
+        () => new Request(request.url, { method: 'POST', body }),
+      );
     }
 
     // --- the registry: everything that creates or finds a room ---------------------------
@@ -1484,7 +1488,7 @@ async function handle(request, env, ctx) {
     // to a table that filled while the answer sat in a proxy, and there is nothing here worth
     // saving anybody a round trip for.
     if (url.pathname === '/rooms' && request.method === 'GET') {
-      const listed = await registry().fetch(new Request('https://registry/public'));
+      const listed = await callObject(registry, () => new Request('https://registry/public'));
       return new Response(await listed.text(), {
         headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
       });
@@ -1602,12 +1606,17 @@ async function handle(request, env, ctx) {
     // Attributed, so the registry can count this source's wrong guesses. A private room is
     // reachable by its code and by nothing else, and 31^6 is worth scanning if nothing counts
     // the misses — which, until now, nothing did.
+    //
+    // Retried on a transient failure (durable.mjs): at worst one wrong guess is counted twice.
+    const source = await sourceIdOf(request);
     const resolved = await (
-      await registry().fetch(
-        new Request(
-          `https://registry/resolve?code=${encodeURIComponent(code)}` +
-            `&source=${encodeURIComponent(await sourceIdOf(request))}`,
-        ),
+      await callObject(
+        registry,
+        () =>
+          new Request(
+            `https://registry/resolve?code=${encodeURIComponent(code)}` +
+              `&source=${encodeURIComponent(source)}`,
+          ),
       )
     ).json();
 
@@ -1625,6 +1634,10 @@ async function handle(request, env, ctx) {
     // One Durable Object per room — the unit of isolation (design D9). The Worker does
     // nothing but route, because its ~10 ms CPU budget allows nothing more; the engine work
     // happens inside the object, which is where the real CPU budget is.
+    //
+    // Joining is a GET (the socket's upgrade) with no body, so a transient failure is retried
+    // (durable.mjs); anything else goes once.
     const id = env.ROOM.idFromName(resolved.room.roomId);
+    if (request.method === 'GET') return callObject(() => env.ROOM.get(id), () => request);
     return env.ROOM.get(id).fetch(request);
 }
