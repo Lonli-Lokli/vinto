@@ -202,5 +202,15 @@ const shipped = parseDsn(config?.vars?.SENTRY_DSN);
 check('the room ships with a DSN', Boolean(config?.vars?.SENTRY_DSN), 'vars.SENTRY_DSN is missing');
 check('and it is one the reporter can use', shipped !== null, `${config?.vars?.SENTRY_DSN}`);
 
+// But only a deployed room reports. The DSN above is committed and the repository is public, so
+// without this every `wrangler dev` (CI's gates, a laptop, a stranger's clone) reported into the
+// live project as `production`: VINTO-3A and VINTO-3B (2026-11-30) were miniflare's own rate
+// limiter failing on someone else's machine. `wrangler dev` reads `.dev.vars` over `vars`, and
+// `wrangler deploy` never reads it (both measured on wrangler 4.127.1).
+let devVars = '';
+try { devVars = readFileSync(new URL('./.dev.vars', import.meta.url), 'utf8'); } catch { /* checked below */ }
+const devDsn = /^SENTRY_DSN=(.*)$/m.exec(devVars)?.[1];
+check('a dev server reports nothing: .dev.vars blanks SENTRY_DSN', devDsn !== undefined && parseDsn(devDsn.replace(/^"|"$/g, '')) === null, devVars || '.dev.vars is missing');
+
 console.log(failures === 0 ? '\nsentry gate: PASS\n' : `\nsentry gate: ${failures} FAILED\n`);
 process.exit(failures === 0 ? 0 : 1);
