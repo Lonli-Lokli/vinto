@@ -1,6 +1,6 @@
 ---
 id: vinto/dev-server-reports-to-production
-title: Every wrangler dev run reports into the live Sentry project
+title: The room's committed Sentry DSN lets any dev server report into the live project
 written: 2026-11-30
 quad-damage: yes
 ---
@@ -22,25 +22,23 @@ see it: the two Sentry issues; `node worker/cloudflare/gate-sentry.mjs` on maste
 - the DSN is in `vars`, which `wrangler dev` uses as they are [file worker/cloudflare/wrangler.jsonc]
 - the repository is public, no fork, so anyone may run it [command gh repo view --json visibility]
 - nothing in vinto or gulnya names `/opt/vinto-ci` or `/workspace/vinto`: an outside machine [command git grep -n "vinto-ci\|/workspace/vinto"]
-- `.dev.vars` with `SENTRY_DSN=""` blanks the DSN in `wrangler dev`, and `wrangler deploy --dry-run` still binds the committed one; probed on a scratch worker with wrangler 4.127.1, CI's version [command npx wrangler@4.127.1 dev / deploy --dry-run]
-- the new gate-sentry check failed before the fix (.dev.vars missing) and passes after [command node worker/cloudflare/gate-sentry.mjs]
-- the owner's rule, 2026-11-30: the room is never deployed when its code has no Sentry; a bare `npx wrangler deploy` from a laptop (the way DEPLOYMENT.md and ROOM.md deploy) checked nothing, only CI's workflow did [file .github/workflows/deploy-room.yml]
-- wrangler runs `build.command` before every `deploy` and `dev`, stops when it fails, builds nothing, and names its command in `WRANGLER_COMMAND` (`deploy`, `dev`); probed with wrangler 4.127.1 [command npx wrangler@4.127.1 deploy --dry-run]
-- a dry-run deploy of the room's real config with the DSN line removed is refused by check-sentry.mjs, exit 1; with it the check passes [command npx wrangler@4.127.1 deploy --dry-run]
-- gate-sentry's eight deploy-guard checks: four failed before check-sentry.mjs existed, all pass after [command node worker/cloudflare/gate-sentry.mjs]
+- the owner, 2026-11-30: the DSN is passed in, on the Mac and on CI, never committed, and no deploy goes without it [owner 2026-11-30]
+- the apps already take theirs that way, `VINTO_SENTRY_DSN` or `-Pvinto.sentryDsn` [file composeApp/build.gradle.kts]
+- wrangler 4.127.1 `deploy --secrets-file` binds the value as a hidden secret, and Cloudflare never deletes a secret on a later deploy [command npx wrangler@4.127.1 deploy --dry-run --secrets-file]
+- gate-sentry's "wrangler.jsonc carries no DSN" fails on master's config and passes after; deploy.mjs refuses with no DSN or a malformed one, exit 1 [command node worker/cloudflare/gate-sentry.mjs]
+- the old DSN stays in the public history, so old clones still report until its key is replaced in Sentry [command git log -p -- worker/cloudflare/wrangler.jsonc]
 
 ## Fix written
-- a committed `worker/cloudflare/.dev.vars` blanks `SENTRY_DSN` for every dev server; gate-sentry.mjs checks it; wrangler.jsonc says why [commit a1412de3]
-- `check-sentry.mjs`, wrangler.jsonc's `build.command`, refuses any wrangler command but `dev` when the config has no DSN the reporter can parse; gate-sentry.mjs proves it [commit 197038cb]
+- the DSN leaves wrangler.jsonc; `worker/cloudflare/deploy.mjs` takes it from `SENTRY_DSN` (CI: the `room` environment's secret) or the git-ignored `.deploy.env`, refuses without a usable one, and deploys with it as a secret; CI and the docs deploy through it; an earlier try (a `.dev.vars`, a wrangler build command) is reverted [commit 1bb6bf7f]
 
 ## Questions
-1. Take the fix: a dev server never reports, and no deploy goes without a DSN?
-   Proposed: yes; the owner's rule (2026-11-30), held before the deploy by wrangler itself.
-2. Drop deploy-room.yml's check after the deploy (`/health` `reporting`) and its own step before it, now that wrangler refuses first?
-   Proposed: drop the one after the deploy (the owner, 2026-11-30: Sentry is not verified after a deploy); keep the step before it until the guard is merged and seen refusing once.
-3. A deploy run with `--config <other file>` or `--var SENTRY_DSN:` is not seen by the check: leave it?
-   Proposed: yes; both are deliberate overrides typed by hand, and nothing in the repository runs either.
+1. Take the fix: the DSN outside the repository, passed in by deploy.mjs, and no deploy without it?
+   Proposed: yes, the owner's own design (2026-11-30).
+2. Before the first deploy from it, add `SENTRY_DSN` to the GitHub `room` environment's secrets and put `.deploy.env` on the Mac?
+   Proposed: yes, by the owner; without it the CI deploy is refused, as meant.
+3. Replace the Sentry client key the old DSN carries, since it stays in the public history?
+   Proposed: yes, by the owner in Sentry → Client Keys, then the new one into both places of question 2; until then old clones can still report.
 4. Resolve VINTO-3A and VINTO-3B in Sentry as noise once merged?
    Proposed: yes, by the owner; neither came from the live room.
 5. Done when?
-   Proposed: gate-sentry passes on master and no new event comes with miniflare or `.wrangler/tmp` frames.
+   Proposed: gate-sentry passes on master, a deploy through deploy.mjs answers `"reporting": true` on /health, and no new event comes with miniflare or `.wrangler/tmp` frames.
