@@ -64,13 +64,16 @@
   }
 }
 
-// REQUIRED RELEASE GATE (owner, 2026-11-18; gulnya/perf-regression-and-field-metrics AC-6, AC-7, AC-11). `prerelease
-// --apply` (the App Store, or Play with --store google) is refused unless dist/perf-compare.json holds a passing lab
-// comparison of THIS file with the store build kept in ~/.portfolio/releases/vinto: `npm run perf:ios` or
-// `npm run perf:android`, one heavy job per lab device, each playing the store build and then the candidate on the
-// same journey. In a release it runs after the build and its smoke or legacy gate, before the upload (play:closed and
-// play:internal chain it so). A first release, with no kept build, passes and says so (E-1). Fails CLOSED: with
-// ../gulnya absent the upload is refused, not skipped.
+// REQUIRED RELEASE GATE (owner, 2026-11-18, 2026-11-30; gulnya/perf-regression-and-field-metrics AC-6, AC-7, AC-11,
+// D-10). `prerelease --apply` (the App Store, or Play with --store google) is refused unless dist/perf-compare.json
+// holds a passing lab comparison of THIS file with the store build kept in ~/.portfolio/releases/vinto. The comparison
+// is its own command, run during a release and never chained into an upload script: once the release's file is built
+// and through its smoke or legacy gate, run `npm run perf:android` or `npm run perf:ios` (or the per-device ones,
+// perf:android:pixel_2gb, perf:android:pixel7, perf:ios:low, perf:ios:phone: one heavy job per lab device, each playing
+// the store build and then the candidate on the same journey) on that file, and then upload that same file. The gate
+// knows the file by its sha256, so a file built after the comparison is refused. On CI, a runner with no lab, the gate
+// prints that no comparison was run and passes; a comparison there that failed still refuses. A first release, with no
+// kept build, passes and says so (E-1). Fails CLOSED: with ../gulnya absent the upload is refused, not skipped.
 {
   const perf = await import("../gulnya/tools/perf-compare.mjs").catch(() => null);
   const uploading = process.argv.includes("prerelease") &&
