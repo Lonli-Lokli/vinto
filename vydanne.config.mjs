@@ -64,16 +64,15 @@
   }
 }
 
-// REQUIRED RELEASE GATE (owner, 2026-11-18, 2026-11-30; gulnya/perf-regression-and-field-metrics AC-6, AC-7, AC-11,
-// D-10). `prerelease --apply` (the App Store, or Play with --store google) is refused unless dist/perf-compare.json
-// holds a passing lab comparison of THIS file with the store build kept in ~/.portfolio/releases/vinto. The comparison
-// is its own command, run during a release and never chained into an upload script: once the release's file is built
-// and through its smoke or legacy gate, run `npm run perf:android` or `npm run perf:ios` (or the per-device ones,
-// perf:android:pixel_2gb, perf:android:pixel7, perf:ios:low, perf:ios:phone: one heavy job per lab device, each playing
-// the store build and then the candidate on the same journey) on that file, and then upload that same file. The gate
-// knows the file by its sha256, so a file built after the comparison is refused. On CI, a runner with no lab, the gate
-// prints that no comparison was run and passes; a comparison there that failed still refuses. A first release, with no
-// kept build, passes and says so (E-1). Fails CLOSED: with ../gulnya absent the upload is refused, not skipped.
+// THE LAB COMPARISON AT UPLOAD (owner, 2026-11-18, 2026-11-30; gulnya/perf-regression-and-field-metrics AC-6, AC-7,
+// D-10 as amendment A-2 has it). The comparison of a file with the store build kept in ~/.portfolio/releases/vinto is
+// its own command, run during a release and never chained into an upload script: `npm run perf:android` or
+// `npm run perf:ios` (or the per-device ones, perf:android:pixel_2gb, perf:android:pixel7, perf:ios:low,
+// perf:ios:phone: one heavy job per lab device, each playing the store build and then the candidate on the same
+// journey) on the release's file, before its upload. No upload needs one, from this Mac or from CI:
+// `prerelease --apply` (the App Store, or Play with --store google) uploads a file dist/perf-compare.json has no
+// comparison for with a printed notice that none was run, and refuses a file whose comparison failed. A first release,
+// with no kept build, passes and says so (E-1). Fails CLOSED: with ../gulnya absent the upload is refused, not skipped.
 {
   const perf = await import("../gulnya/tools/perf-compare.mjs").catch(() => null);
   const uploading = process.argv.includes("prerelease") &&
