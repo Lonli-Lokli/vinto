@@ -18,9 +18,10 @@
 // `<tier>-playing` (after our first Discard) and `<tier>-won` or `<tier>-lost` (whichever the felt says); and after Hard
 // `hard-then-<tier>` (Easy's and Moderate's new game dealt in the same process, left on its first question).
 // `<tier>-shared` is unreachable (smoke.marks.json: a solo round has no result to share). `<tier>-paused` and
-// `<tier>-resumed` are NOT reached here: the gate's driver cannot send the game to the background (android-journey.mjs's
-// makeUi has no `ui.pause` or `ui.resume`), so only the iOS smoke prints them. A mark that cannot be taken is left out
-// and said in a `SMOKE ... left out:` line, never printed under another name.
+// `<tier>-resumed` are taken where the iOS smoke takes them, the first time our turn is offered: Home and 10 s in the
+// background, the game brought back to its own task with the turn offered again (android-journey.mjs's `ui.pause` and
+// `ui.resume`). A mark that cannot be taken is left out and said in a `SMOKE ... left out:` line, never printed under
+// another name.
 //
 // How it reads the screen and plays a round is in smoke.journey.screen.mjs.
 
@@ -112,14 +113,36 @@ async function play(ui) {
   await home(ui, 'after the share sheet');
 }
 
+/**
+ * D-5's `<tier>-paused` and `-resumed`, where the iOS smoke's midBoard takes them, the first time our turn is offered:
+ * Home and 10 s in the background, the paused mark read there; then the game brought back to its own task in the same
+ * process, the turn offered again (Draw Card or Call Vinto), 2 s for the picture to settle, and the resumed mark
+ * (android-journey.mjs). False on a driver that cannot send the game to the background.
+ */
+async function pausedAndResumed(ui, tier) {
+  if (typeof ui.pause !== 'function' || typeof ui.resume !== 'function') return false;
+  await ui.pause(`${tier.id}-paused`);
+  await ui.resume(`${tier.id}-resumed`, { board: (nodes) => ui.find(nodes, 'Draw Card') ?? ui.find(nodes, 'Call Vinto') });
+  return true;
+}
+
 /** [tier]'s round from Home to its verdict and score sheet, with the tier's marks, and back Home. */
 async function playTier(ui, tier) {
   const started = Date.now();
   await chooseTier(ui, tier);
   await deal(ui, tier);
   ui.screenshot(`journey-table-${tier.id}`); // the table, as the smallest supported screen draws it
-  const round = await playRound(ui, { onPlaying: () => shared(ui, `${tier.id}-playing`) });
+  let paused = false;
+  const round = await playRound(ui, {
+    onPlaying: () => shared(ui, `${tier.id}-playing`),
+    onOwnTurn: async () => { paused = await pausedAndResumed(ui, tier); },
+  });
   if (round.discards === 0) leftOut(`${tier.id}-playing`, 'the round ended before our first turn');
+  if (!paused) {
+    const why = round.draws === 0 && !round.called ? 'the round ended before our first turn' : 'the driver cannot send the game to the background';
+    leftOut(`${tier.id}-paused`, why);
+    leftOut(`${tier.id}-resumed`, why);
+  }
   ui.screenshot(`journey-end-${tier.id}`);
   if (round.verdict) {
     await shared(ui, `${tier.id}-${round.verdict}`);
@@ -129,8 +152,6 @@ async function playTier(ui, tier) {
     leftOut(`${tier.id}-lost`, 'nobody called, so the felt said neither');
   }
   leftOut(`${tier.id}-shared`, 'unreachable (smoke.marks.json: a solo round has no result to share)');
-  leftOut(`${tier.id}-paused`, 'the driver cannot send the game to the background');
-  leftOut(`${tier.id}-resumed`, 'the driver cannot send the game to the background');
   const how = round.verdict ? `${round.verdict}` : 'ended with no verdict';
   const who = round.called ? `we called on turn ${round.draws}` : `a bot called (${round.draws} turns of ours)`;
   console.log(`        ${tier.label}: ${how}, ${who}, ${Math.round((Date.now() - started) / 1000)} s`);

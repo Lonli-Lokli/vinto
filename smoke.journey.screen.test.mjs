@@ -96,9 +96,13 @@ test('a round is dealt, played Draw then Discard, called on our second turn, and
     over: { show: ['Round over', 'You won this round', 'You take -3, and the others take +1 each.', ['See the score']] },
   }, 'deal');
   let playing = 0;
-  const round = await playRound(ui, { ...FAST, onPlaying: async () => { playing += 1; } });
+  const own = [];
+  const round = await playRound(ui, {
+    ...FAST, onPlaying: async () => { playing += 1; }, onOwnTurn: async () => { own.push([...tapped]); },
+  });
   assert.deepEqual(round, { verdict: 'won', draws: 2, discards: 2, called: true });
   assert.equal(playing, 1, 'the playing mark is taken once, after the first Discard');
+  assert.deepEqual(own, [['You, card 1', 'You, card 2', 'Start the round']], 'the pause once, at our first turn, before Draw Card is pressed');
   assert.deepEqual(tapped, ['You, card 1', 'You, card 2', 'Start the round', 'Draw Card', 'Discard', 'Continue',
     'Draw Card', 'Discard', 'Call Vinto']);
 });

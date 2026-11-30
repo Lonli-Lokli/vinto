@@ -135,13 +135,16 @@ const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 /**
  * One solo round from the deal to its verdict: answers the table until "See the score" is up, then watches the felt
  * for the verdict. `onPlaying` runs once, after our first Discard (the table in play, our first turn behind us).
+ * `onOwnTurn` runs once, the first time our turn is offered (Draw Card or Call Vinto), before anything is pressed, and
+ * the screen is read again after it: where the iOS smoke's SoloRound takes its mid-board pause.
  * Returns `{ verdict: 'won' | 'lost' | null, draws, discards, called }`; null only where nobody called (the deck ran out).
  */
 export async function playRound(ui, {
-  onPlaying = async () => {}, callOnTurn = CALL_ON_TURN, roundMs = ROUND_MS, stallMs = STALL_MS, watch = VERDICT_MS,
+  onPlaying = async () => {}, onOwnTurn = async () => {}, callOnTurn = CALL_ON_TURN, roundMs = ROUND_MS, stallMs = STALL_MS, watch = VERDICT_MS,
   maxTaps = MAX_TAPS, idleMs = 500, now = Date.now, sleep = pause,
 } = {}) {
   const state = { draws: 0, called: false, touched: new Set(), discards: 0 };
+  let ownTurn = false;
   const started = now();
   let moved = started;
   let taps = 0;
@@ -150,6 +153,12 @@ export async function playRound(ui, {
     if (onHome(ui, nodes)) throw new Error('the round left the table for Home');
     const act = next(ui, nodes, state, { callOnTurn });
     if (act?.end) return { verdict: await roundEnd(ui, { watch }), draws: state.draws, discards: state.discards, called: state.called };
+    if (act && !ownTurn && (act.tap === 'Draw Card' || act.tap === 'Call Vinto')) {
+      ownTurn = true;
+      await onOwnTurn();
+      moved = now();
+      continue;
+    }
     if (act) {
       if (++taps > maxTaps) throw new Error(`the round took ${maxTaps} taps without ending (the last: ${act.tap ?? `card ${act.card}`})`);
       await ui.tap(act.node);
