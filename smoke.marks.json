@@ -1,0 +1,6 @@
+{
+  "tiers": ["easy", "moderate", "hard"],
+  "hardest": "hard",
+  "unreachable": ["shared"],
+  "note": "The tiers are the bots' difficulty (shapes Enums.kt Difficulty: easy, moderate, hard; chosen in Settings, shown on Home's single-player line), one solo round each against three bots. Online rooms need the room service and are left out of the lab. A round ends won or lost (\"You won this round\", \"You lost this round\"), which the bots decide as much as the journey, so a run reaches what its rounds give. <tier>-shared is unreachable: a solo round has no result to share; the only share sheets are Settings' \"Tell somebody\" and an online room's code."
+}

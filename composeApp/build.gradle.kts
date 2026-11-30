@@ -91,6 +91,12 @@ kotlin {
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_17)
         }
+
+        // Host tests (`:composeApp:testAndroidHostTest`), plain JVM against android.jar's
+        // constants and `sentry-android`'s options, no device and no Robolectric: what only
+        // `SentryAndroidOptions` and `ApplicationExitInfo` can say, which the JVM suites cannot
+        // see (`src/androidHostTest`, as games-core's).
+        withHostTest {}
     }
 
     @OptIn(ExperimentalWasmDsl::class)
@@ -200,6 +206,10 @@ kotlin {
         // `named("iosMain")` here fails the configuration (KGP 2.4, KatyaFM's S-7).
         matching { it.name == "iosMain" && captureFramework }.configureEach {
             kotlin.srcDirs("src/captureMain/kotlin", "src/captureIos/kotlin")
+        }
+        // Matched lazily, as iosMain is: the host test's source set comes from `withHostTest`.
+        matching { it.name == "androidHostTest" }.configureEach {
+            dependencies { implementation(kotlin("test")) }
         }
         jvmTest.dependencies {
             implementation(kotlin("test"))

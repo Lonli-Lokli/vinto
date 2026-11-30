@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- The size export, never uploaded: a second `xcodebuild -exportArchive` of the same archive as ExportOptions.plist's
+     App Store export, for its App Thinning Size Report (download and install size per device, gulnya
+     tools/app-size.mjs ios; gulnya/perf-regression-and-field-metrics D-6). Xcode writes the report only for a
+     non-App Store export, hence ad hoc (`release-testing`): the same Apple Distribution certificate, an ad hoc profile
+     made by automatic signing with -allowProvisioningUpdates (which needs a registered device on the team). From the
+     repo root, after the archive ExportOptions.plist describes:
+       xcodebuild -exportArchive -archivePath build/Vinto.xcarchive \
+         -exportOptionsPlist iosApp/ExportOptions-size.plist -exportPath dist/size -allowProvisioningUpdates
+       node ../gulnya/tools/app-size.mjs ios --ipa dist/Vinto.ipa \
+         --report "dist/size/App Thinning Size Report.txt" --out dist/size.json -->
+<plist version="1.0">
+<dict>
+    <key>method</key>
+    <string>release-testing</string>
+    <key>teamID</key>
+    <string>JNHFD8PCM8</string>
+    <key>signingStyle</key>
+    <string>automatic</string>
+    <key>thinning</key>
+    <string>&lt;thin-for-all-variants&gt;</string>
+    <key>destination</key>
+    <string>export</string>
+</dict>
+</plist>

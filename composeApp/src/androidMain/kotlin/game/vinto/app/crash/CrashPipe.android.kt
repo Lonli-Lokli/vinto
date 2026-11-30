@@ -46,13 +46,13 @@ private fun startSentry(
             surface = surface,
             place = place,
         )
-        // Android's own two, which the SDK's JVM core does not have and so `PhoneReports.kt` cannot
-        // set: no picture of the screen and no tree of what is on it, either of which can show a
-        // room code. Both are off by default in 8.55.0; said here so a future default cannot turn
-        // them on.
-        options.isAttachScreenshot = false
-        options.isAttachViewHierarchy = false
+        // Android's own: no screenshot, no view hierarchy, app start and slow and frozen frames.
+        vintoAndroidOptions(options)
     }
+
+    // Why the last run ended, on Android 11 and later: only where the SDK has started, after
+    // storage, which keeps the newest record handled.
+    ExitReasons.sendInBackground(context, AndroidStorage.vault())
 
     // The same handful per process as the hand-built reporter, each failure once: a socket loop
     // that throws every second must not spend the project's quota.

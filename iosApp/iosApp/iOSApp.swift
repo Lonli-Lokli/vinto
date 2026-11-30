@@ -77,6 +77,9 @@ struct iOSApp: App {
         // main thread. Niva (NIVA-6) and Vodar (1.0+108) both stalled 2 s there. FirstFrameWarmUp (composeApp,
         // a copy of games-core's) has the reasoning and its honest limits.
         MainViewControllerKt.WarmUpFirstFrame()
+        // Then crash reporting, before the first view, where Kotlin installs its half: sentry-cocoa on a phone, never
+        // on the simulator (PhoneReports.swift).
+        PhoneReports.start()
     }
 
     var body: some Scene {

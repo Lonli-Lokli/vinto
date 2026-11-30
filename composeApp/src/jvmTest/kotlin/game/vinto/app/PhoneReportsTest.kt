@@ -2,7 +2,10 @@ package game.vinto.app
 
 import game.vinto.app.crash.CrashPlace
 import game.vinto.app.crash.CrashSurface
+import game.vinto.app.crash.EXIT_SOURCE
+import game.vinto.app.crash.EXIT_SOURCE_TAG
 import game.vinto.app.crash.SdkBuild
+import game.vinto.app.crash.TRACES_SAMPLE_RATE
 import game.vinto.app.crash.vintoSentryOptions
 import io.sentry.Breadcrumb
 import io.sentry.Hint
@@ -10,7 +13,11 @@ import io.sentry.SentryEvent
 import io.sentry.SentryOptions
 import io.sentry.hints.Backfillable
 import io.sentry.protocol.Device
+import io.sentry.protocol.MeasurementValue
 import io.sentry.protocol.Message
+import io.sentry.protocol.SentrySpan
+import io.sentry.protocol.SentryTransaction
+import io.sentry.protocol.TransactionInfo
 import io.sentry.protocol.User
 import io.sentry.util.HintUtils
 import java.util.Date
@@ -59,14 +66,55 @@ class PhoneReportsTest {
         assertFalse(options.isAttachServerName, "the SDK names the machine")
     }
 
+    /**
+     * App starts and screen loads, at the rate every game sends (AC-2 and AC-4 of the task
+     * gulnya/perf-regression-and-field-metrics, the quota arithmetic in its notes.md): Android's
+     * app-start and frame switches ride on these traces.
+     */
     @Test
-    fun theSdkTracesNothingAndRecordsNoScreen() {
+    fun theSdkTracesAtThePortfoliosRate() {
         val options = configured()
-        assertFalse(options.isTracingEnabled, "tracing is on")
-        assertNull(options.tracesSampleRate)
+        assertEquals(1.0, TRACES_SAMPLE_RATE, "the rate the quota arithmetic was done for")
+        assertEquals(TRACES_SAMPLE_RATE, options.tracesSampleRate)
+        assertTrue(options.isTracingEnabled, "app starts and frames ride on traces")
+    }
+
+    /** The plan's profile quota is 0, and a replay records the screen. */
+    @Test
+    fun theSdkProfilesNothingAndRecordsNoScreen() {
+        val options = configured()
         assertNull(options.profilesSampleRate)
+        assertNull(options.profileSessionSampleRate)
         assertNull(options.sessionReplay.sessionSampleRate, "session replay records the screen")
         assertNull(options.sessionReplay.onErrorSampleRate, "session replay records the screen")
+    }
+
+    /**
+     * A transaction gets the same per-install ids as an event, and never passes through
+     * `beforeSend`, so tracing would carry them out unless its own hook takes them.
+     */
+    @Test
+    fun aTraceLeavesWithNothingThatNamesAPhoneOrAPerson() {
+        val sent = sendTrace(aTraceAsAndroidBuildsIt())
+
+        assertNull(sent.user, "the per-install user.id left the phone on a trace")
+        val device = assertNotNull(sent.contexts.device)
+        assertNull(device.id, "the per-install device.id left the phone on a trace")
+        assertNull(device.name, "the phone's name left it on a trace")
+        assertNull(device.bootTime, "the boot time left the phone on a trace")
+        assertNull(sent.serverName, "the machine's name left it on a trace")
+        val crumbs = sent.breadcrumbs.orEmpty().joinToString { it.message.orEmpty() }
+        assertFalse(crumbs.contains(CODE), "a room code left the phone on a trace: $crumbs")
+    }
+
+    /** And what the trace is for stays: the screen, the model and the frame counts. */
+    @Test
+    fun aTraceKeepsWhatItMeasures() {
+        val sent = sendTrace(aTraceAsAndroidBuildsIt())
+
+        assertEquals("MainActivity", sent.transaction)
+        assertEquals("Pixel 8", sent.contexts.device?.model)
+        assertEquals(SLOW_FRAMES, sent.measurements["frames_slow"]?.value)
     }
 
     /**
@@ -158,6 +206,20 @@ class PhoneReportsTest {
         assertNull(sent.user, "the scrubbing skipped an earlier run's crash")
     }
 
+    /**
+     * Why the last run ended is made in this process, about the one before it (ExitReasons): the
+     * screen showing now is not where that run ended.
+     */
+    @Test
+    fun whyTheLastRunEndedIsNotFiledWhereTheAppIsNow() {
+        val exit = SentryEvent().apply { setTag(EXIT_SOURCE_TAG, EXIT_SOURCE) }
+
+        val sent = send(exit)
+
+        assertNull(sent.getTag("surface"), "the last run's end was filed under today's screen")
+        assertNull(sent.contexts[DEAL], "the last run's end was filed under today's deal")
+    }
+
     private class EarlierRun : Backfillable {
         override fun shouldEnrich() = true
     }
@@ -191,6 +253,39 @@ class PhoneReportsTest {
         return assertNotNull(beforeSend.execute(kept, hint), "beforeSend dropped the event")
     }
 
+    /** Every event processor the options carry, then `beforeSendTransaction`: a trace's path. */
+    private fun sendTrace(transaction: SentryTransaction, options: SentryOptions = configured()): SentryTransaction {
+        val hint = Hint()
+        val processed = options.eventProcessors.fold<_, SentryTransaction?>(transaction) { current, processor ->
+            current?.let { processor.process(it, hint) }
+        }
+        val kept = assertNotNull(processed, "an event processor dropped the trace")
+        val beforeSend = assertNotNull(options.beforeSendTransaction, "nothing scrubs a trace before it leaves")
+        return assertNotNull(beforeSend.execute(kept, hint), "beforeSendTransaction dropped the trace")
+    }
+
+    /** A first screen's load as `sentry-android` 8.55.0 builds it, with the ids it merges in. */
+    private fun aTraceAsAndroidBuildsIt() = SentryTransaction(
+        "MainActivity",
+        0.0,
+        1.0,
+        emptyList<SentrySpan>(),
+        mapOf("frames_slow" to MeasurementValue(SLOW_FRAMES, "none")),
+        TransactionInfo("component"),
+    ).apply {
+        user = User().apply { id = INSTALL_ID }
+        serverName = "localhost"
+        contexts.setDevice(
+            Device().apply {
+                id = INSTALL_ID
+                name = "Somebody's Pixel"
+                model = "Pixel 8"
+                bootTime = Date(BOOTED_AT)
+            },
+        )
+        addBreadcrumb(Breadcrumb("socket closed for ?room=$CODE"))
+    }
+
     /** What `sentry-android` 8.55.0 has put on an event by the time `beforeSend` sees it. */
     private fun anEventAsAndroidBuildsIt() = SentryEvent(IllegalStateException("lost the room=$CODE")).apply {
         user = User().apply { id = INSTALL_ID }
@@ -218,5 +313,6 @@ class PhoneReportsTest {
         /** The shape `Installation.id` writes: a random UUID, kept for the life of the install. */
         const val INSTALL_ID = "4f1d2b8e-9c3a-4e7f-8a61-2d5c0b9e7f13"
         const val BOOTED_AT = 1_791_700_000_000L
+        const val SLOW_FRAMES = 3
     }
 }
