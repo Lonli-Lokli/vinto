@@ -1,0 +1,32 @@
+{
+  "source": "RECORDED 2026-11-10: xcrun dwarfdump --uuid of every Mach-O under build/Asilak-mac-1191.xcarchive/Products/Applications/Asilak.app and of every dSYM (paths relative to the archive), and Sentry's GET /api/0/projects/<org>/<project>/files/dsyms/?query=<debug id> for each slice, trimmed to the fields the check reads (no credentials).",
+  "archive": "Asilak-mac-1191.xcarchive",
+  "dwarfdump": [
+    "UUID: 6726456F-7EDB-3A73-9D83-FAFD3BDE1075 (x86_64) Products/Applications/Asilak.app/Contents/MacOS/Asilak",
+    "UUID: EFEEB08E-C234-3B35-905C-06D7C3BCA043 (arm64) Products/Applications/Asilak.app/Contents/MacOS/Asilak",
+    "UUID: 07A3E5ED-95A2-3CE5-A799-C12EA16A9C3C (x86_64) Products/Applications/Asilak.app/Contents/Frameworks/libswiftCompatibilitySpan.dylib",
+    "UUID: 7EFEE732-163E-32B8-9F4A-1ED36F225EF9 (arm64) Products/Applications/Asilak.app/Contents/Frameworks/libswiftCompatibilitySpan.dylib",
+    "UUID: B07062E1-CCF7-30C2-A9C5-BF8AC3BC217E (arm64e) Products/Applications/Asilak.app/Contents/Frameworks/libswiftCompatibilitySpan.dylib",
+    "UUID: 1359B789-B2F1-3398-8C98-7FBE9E8CE0CF (x86_64) Products/Applications/Asilak.app/Contents/Frameworks/Sentry.framework/Versions/A/Sentry",
+    "UUID: FEE15600-3340-3618-AEDD-2A71B5FEF7B7 (arm64) Products/Applications/Asilak.app/Contents/Frameworks/Sentry.framework/Versions/A/Sentry",
+    "UUID: 6726456F-7EDB-3A73-9D83-FAFD3BDE1075 (x86_64) dSYMs/Asilak.app.dSYM/Contents/Resources/DWARF/Asilak",
+    "UUID: EFEEB08E-C234-3B35-905C-06D7C3BCA043 (arm64) dSYMs/Asilak.app.dSYM/Contents/Resources/DWARF/Asilak"
+  ],
+  "sentry": {
+    "1359b789-b2f1-3398-8c98-7fbe9e8ce0cf": [
+      {"debugId":"1359b789-b2f1-3398-8c98-7fbe9e8ce0cf","objectName":"Sentry","cpuName":"x86_64","symbolType":"macho","dateCreated":"2026-09-29T22:03:19.795599Z","data":{"type":"lib","features":["symtab"]}}
+    ],
+    "fee15600-3340-3618-aedd-2a71b5fef7b7": [
+      {"debugId":"fee15600-3340-3618-aedd-2a71b5fef7b7","objectName":"Sentry","cpuName":"arm64","symbolType":"macho","dateCreated":"2026-09-29T22:03:19.774756Z","data":{"type":"lib","features":["symtab"]}}
+    ],
+    "07a3e5ed-95a2-3ce5-a799-c12ea16a9c3c": [],
+    "7efee732-163e-32b8-9f4a-1ed36f225ef9": [],
+    "b07062e1-ccf7-30c2-a9c5-bf8ac3bc217e": [],
+    "6726456f-7edb-3a73-9d83-fafd3bde1075": [
+      {"debugId":"6726456f-7edb-3a73-9d83-fafd3bde1075","objectName":"Asilak","cpuName":"x86_64","symbolType":"macho","dateCreated":"2026-09-29T22:03:20.555532Z","data":{"type":"exe","features":["unwind","symtab"]}}
+    ],
+    "efeeb08e-c234-3b35-905c-06d7c3bca043": [
+      {"debugId":"efeeb08e-c234-3b35-905c-06d7c3bca043","objectName":"Asilak","cpuName":"arm64","symbolType":"macho","dateCreated":"2026-09-29T22:03:20.599995Z","data":{"type":"exe","features":["unwind","symtab"]}}
+    ]
+  }
+}

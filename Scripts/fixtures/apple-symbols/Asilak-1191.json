@@ -1,0 +1,55 @@
+{
+  "source": "RECORDED 2026-11-10: xcrun dwarfdump --uuid of every Mach-O under build/Asilak-1191.xcarchive/Products/Applications/Asilak.app and of every dSYM (paths relative to the archive), and Sentry's GET /api/0/projects/<org>/<project>/files/dsyms/?query=<debug id> for each slice, trimmed to the fields the check reads (no credentials).",
+  "archive": "Asilak-1191.xcarchive",
+  "dwarfdump": [
+    "UUID: BE1D23AB-204C-32F8-B42B-C292A830E785 (arm64) Products/Applications/Asilak.app/Asilak",
+    "UUID: CDCE7BFB-7113-3099-A6E7-931F7AF49F96 (arm64) Products/Applications/Asilak.app/Frameworks/libswiftCompatibilitySpan.dylib",
+    "UUID: 9D976D64-B74D-36E8-A66E-93CD3BF73D48 (arm64e) Products/Applications/Asilak.app/Frameworks/libswiftCompatibilitySpan.dylib",
+    "UUID: 761704F3-60F1-3BA4-B247-D08A8B5178EE (arm64) Products/Applications/Asilak.app/Frameworks/Sentry.framework/Sentry",
+    "UUID: 87920C0F-5171-3A2A-87EF-A46865DF48B5 (arm64) Products/Applications/Asilak.app/Watch/WatchStudy Watch App.app/WatchStudy Watch App",
+    "UUID: E3B435F4-75BD-381B-8F81-1FF292B1841A (arm64_32) Products/Applications/Asilak.app/Watch/WatchStudy Watch App.app/WatchStudy Watch App",
+    "UUID: 6FD94B61-7A12-3CCF-9A8D-8AB5D00D3863 (arm64) Products/Applications/Asilak.app/PlugIns/StudyWidgetExtension.appex/StudyWidgetExtension",
+    "UUID: 959CDDC4-665C-3022-ACB6-0EB25649CF33 (arm64) Products/Applications/Asilak.app/PlugIns/ShareExtension.appex/ShareExtension",
+    "UUID: 2B627243-F7B6-3F46-B088-F85AE4CEF5A6 (arm64) Products/Applications/Asilak.app/Watch/WatchStudy Watch App.app/PlugIns/WatchComplicationExtension.appex/WatchComplicationExtension",
+    "UUID: BB787C1C-4FAD-3858-A2E4-5895467FB6C9 (arm64_32) Products/Applications/Asilak.app/Watch/WatchStudy Watch App.app/PlugIns/WatchComplicationExtension.appex/WatchComplicationExtension",
+    "UUID: BE1D23AB-204C-32F8-B42B-C292A830E785 (arm64) dSYMs/Asilak.app.dSYM/Contents/Resources/DWARF/Asilak",
+    "UUID: 959CDDC4-665C-3022-ACB6-0EB25649CF33 (arm64) dSYMs/ShareExtension.appex.dSYM/Contents/Resources/DWARF/ShareExtension",
+    "UUID: 6FD94B61-7A12-3CCF-9A8D-8AB5D00D3863 (arm64) dSYMs/StudyWidgetExtension.appex.dSYM/Contents/Resources/DWARF/StudyWidgetExtension",
+    "UUID: 2B627243-F7B6-3F46-B088-F85AE4CEF5A6 (arm64) dSYMs/WatchComplicationExtension.appex.dSYM/Contents/Resources/DWARF/WatchComplicationExtension",
+    "UUID: BB787C1C-4FAD-3858-A2E4-5895467FB6C9 (arm64_32) dSYMs/WatchComplicationExtension.appex.dSYM/Contents/Resources/DWARF/WatchComplicationExtension",
+    "UUID: 87920C0F-5171-3A2A-87EF-A46865DF48B5 (arm64) dSYMs/WatchStudy Watch App.app.dSYM/Contents/Resources/DWARF/WatchStudy Watch App",
+    "UUID: E3B435F4-75BD-381B-8F81-1FF292B1841A (arm64_32) dSYMs/WatchStudy Watch App.app.dSYM/Contents/Resources/DWARF/WatchStudy Watch App"
+  ],
+  "sentry": {
+    "be1d23ab-204c-32f8-b42b-c292a830e785": [
+      {"debugId":"be1d23ab-204c-32f8-b42b-c292a830e785","objectName":"Asilak","cpuName":"arm64","symbolType":"macho","dateCreated":"2026-09-29T21:47:45.287587Z","data":{"type":"exe","features":["unwind","symtab"]}}
+    ],
+    "761704f3-60f1-3ba4-b247-d08a8b5178ee": [
+      {"debugId":"761704f3-60f1-3ba4-b247-d08a8b5178ee","objectName":"Sentry","cpuName":"arm64","symbolType":"macho","dateCreated":"2026-09-29T21:47:44.416928Z","data":{"type":"lib","features":["symtab"]}}
+    ],
+    "cdce7bfb-7113-3099-a6e7-931f7af49f96": [],
+    "9d976d64-b74d-36e8-a66e-93cd3bf73d48": [],
+    "959cddc4-665c-3022-acb6-0eb25649cf33": [
+      {"debugId":"959cddc4-665c-3022-acb6-0eb25649cf33","objectName":"ShareExtension","cpuName":"arm64","symbolType":"macho","dateCreated":"2026-09-29T21:47:44.405133Z","data":{"type":"exe","features":["unwind","symtab"]}},
+      {"debugId":"959cddc4-665c-3022-acb6-0eb25649cf33","objectName":"ShareExtension","cpuName":"arm64","symbolType":"sourcebundle","dateCreated":"2026-09-29T19:27:36.292583Z","data":{"type":"src","features":["sources"]}},
+      {"debugId":"959cddc4-665c-3022-acb6-0eb25649cf33","objectName":"ShareExtension","cpuName":"arm64","symbolType":"macho","dateCreated":"2026-09-29T19:27:36.118553Z","data":{"type":"dbg","features":["symtab","debug"]}}
+    ],
+    "6fd94b61-7a12-3ccf-9a8d-8ab5d00d3863": [
+      {"debugId":"6fd94b61-7a12-3ccf-9a8d-8ab5d00d3863","objectName":"StudyWidgetExtension","cpuName":"arm64","symbolType":"macho","dateCreated":"2026-09-29T21:47:44.465157Z","data":{"type":"exe","features":["symtab","unwind"]}},
+      {"debugId":"6fd94b61-7a12-3ccf-9a8d-8ab5d00d3863","objectName":"StudyWidgetExtension","cpuName":"arm64","symbolType":"macho","dateCreated":"2026-09-29T19:27:36.231525Z","data":{"type":"dbg","features":["debug","unwind","symtab"]}},
+      {"debugId":"6fd94b61-7a12-3ccf-9a8d-8ab5d00d3863","objectName":"StudyWidgetExtension","cpuName":"arm64","symbolType":"sourcebundle","dateCreated":"2026-09-29T19:27:36.163138Z","data":{"type":"src","features":["sources"]}}
+    ],
+    "2b627243-f7b6-3f46-b088-f85ae4cef5a6": [
+      {"debugId":"2b627243-f7b6-3f46-b088-f85ae4cef5a6","objectName":"WatchComplicationExtension","cpuName":"arm64","symbolType":"macho","dateCreated":"2026-09-29T21:47:44.457757Z","data":{"type":"exe","features":["symtab","unwind"]}}
+    ],
+    "bb787c1c-4fad-3858-a2e4-5895467fb6c9": [
+      {"debugId":"bb787c1c-4fad-3858-a2e4-5895467fb6c9","objectName":"WatchComplicationExtension","cpuName":"arm64_32_v8","symbolType":"macho","dateCreated":"2026-09-29T21:47:44.458285Z","data":{"type":"exe","features":["unwind","symtab"]}}
+    ],
+    "87920c0f-5171-3a2a-87ef-a46865df48b5": [
+      {"debugId":"87920c0f-5171-3a2a-87ef-a46865df48b5","objectName":"WatchStudy Watch App","cpuName":"arm64","symbolType":"macho","dateCreated":"2026-09-29T21:47:44.431033Z","data":{"type":"exe","features":["unwind","symtab"]}}
+    ],
+    "e3b435f4-75bd-381b-8f81-1ff292b1841a": [
+      {"debugId":"e3b435f4-75bd-381b-8f81-1ff292b1841a","objectName":"WatchStudy Watch App","cpuName":"arm64_32_v8","symbolType":"macho","dateCreated":"2026-09-29T21:47:44.449717Z","data":{"type":"exe","features":["unwind","symtab"]}}
+    ]
+  }
+}

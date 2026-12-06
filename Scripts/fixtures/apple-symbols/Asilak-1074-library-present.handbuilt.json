@@ -1,0 +1,55 @@
+{
+  "source": "HAND-BUILT, not recorded: the 1074 archive is gone from build/ (task O-5). Built from design.md D1 (openspec/changes/every-shipped-binary-has-its-dsym, read 2026-10-11): 1191's slice layout, invented debug ids (the app's starts 442cf43b, the rest are placeholders), every slice built here with its dSYM in Sentry as a dbg file, Sentry.framework with a symbol table, and libswiftCompatibilitySpan.dylib's symbol table present too (the 'library present' case of design.md D3).",
+  "archive": "Asilak-1074.xcarchive",
+  "dwarfdump": [
+    "UUID: 442CF43B-0000-4000-8000-000000000001 (arm64) Products/Applications/Asilak.app/Asilak",
+    "UUID: 10740000-0000-4000-8000-000000000002 (arm64) Products/Applications/Asilak.app/Frameworks/libswiftCompatibilitySpan.dylib",
+    "UUID: 10740000-0000-4000-8000-000000000003 (arm64e) Products/Applications/Asilak.app/Frameworks/libswiftCompatibilitySpan.dylib",
+    "UUID: 10740000-0000-4000-8000-000000000004 (arm64) Products/Applications/Asilak.app/Frameworks/Sentry.framework/Sentry",
+    "UUID: 10740000-0000-4000-8000-000000000005 (arm64) Products/Applications/Asilak.app/Watch/WatchStudy Watch App.app/WatchStudy Watch App",
+    "UUID: 10740000-0000-4000-8000-000000000006 (arm64_32) Products/Applications/Asilak.app/Watch/WatchStudy Watch App.app/WatchStudy Watch App",
+    "UUID: 10740000-0000-4000-8000-000000000007 (arm64) Products/Applications/Asilak.app/PlugIns/StudyWidgetExtension.appex/StudyWidgetExtension",
+    "UUID: 10740000-0000-4000-8000-000000000008 (arm64) Products/Applications/Asilak.app/PlugIns/ShareExtension.appex/ShareExtension",
+    "UUID: 10740000-0000-4000-8000-000000000009 (arm64) Products/Applications/Asilak.app/Watch/WatchStudy Watch App.app/PlugIns/WatchComplicationExtension.appex/WatchComplicationExtension",
+    "UUID: 10740000-0000-4000-8000-000000000010 (arm64_32) Products/Applications/Asilak.app/Watch/WatchStudy Watch App.app/PlugIns/WatchComplicationExtension.appex/WatchComplicationExtension",
+    "UUID: 442CF43B-0000-4000-8000-000000000001 (arm64) dSYMs/Asilak.app.dSYM/Contents/Resources/DWARF/Asilak",
+    "UUID: 10740000-0000-4000-8000-000000000008 (arm64) dSYMs/ShareExtension.appex.dSYM/Contents/Resources/DWARF/ShareExtension",
+    "UUID: 10740000-0000-4000-8000-000000000007 (arm64) dSYMs/StudyWidgetExtension.appex.dSYM/Contents/Resources/DWARF/StudyWidgetExtension",
+    "UUID: 10740000-0000-4000-8000-000000000009 (arm64) dSYMs/WatchComplicationExtension.appex.dSYM/Contents/Resources/DWARF/WatchComplicationExtension",
+    "UUID: 10740000-0000-4000-8000-000000000010 (arm64_32) dSYMs/WatchComplicationExtension.appex.dSYM/Contents/Resources/DWARF/WatchComplicationExtension",
+    "UUID: 10740000-0000-4000-8000-000000000005 (arm64) dSYMs/WatchStudy Watch App.app.dSYM/Contents/Resources/DWARF/WatchStudy Watch App",
+    "UUID: 10740000-0000-4000-8000-000000000006 (arm64_32) dSYMs/WatchStudy Watch App.app.dSYM/Contents/Resources/DWARF/WatchStudy Watch App"
+  ],
+  "sentry": {
+    "442cf43b-0000-4000-8000-000000000001": [
+      {"debugId":"442cf43b-0000-4000-8000-000000000001","objectName":"Asilak","cpuName":"arm64","symbolType":"macho","data":{"type":"dbg","features":["debug","symtab","unwind"]}}
+    ],
+    "10740000-0000-4000-8000-000000000002": [
+      {"debugId":"10740000-0000-4000-8000-000000000002","objectName":"libswiftCompatibilitySpan.dylib","cpuName":"arm64","symbolType":"macho","data":{"type":"lib","features":["symtab","unwind"]}}
+    ],
+    "10740000-0000-4000-8000-000000000003": [
+      {"debugId":"10740000-0000-4000-8000-000000000003","objectName":"libswiftCompatibilitySpan.dylib","cpuName":"arm64e","symbolType":"macho","data":{"type":"lib","features":["symtab","unwind"]}}
+    ],
+    "10740000-0000-4000-8000-000000000004": [
+      {"debugId":"10740000-0000-4000-8000-000000000004","objectName":"Sentry","cpuName":"arm64","symbolType":"macho","data":{"type":"lib","features":["symtab","unwind"]}}
+    ],
+    "10740000-0000-4000-8000-000000000005": [
+      {"debugId":"10740000-0000-4000-8000-000000000005","objectName":"WatchStudy Watch App","cpuName":"arm64","symbolType":"macho","data":{"type":"dbg","features":["debug","symtab","unwind"]}}
+    ],
+    "10740000-0000-4000-8000-000000000006": [
+      {"debugId":"10740000-0000-4000-8000-000000000006","objectName":"WatchStudy Watch App","cpuName":"arm64_32","symbolType":"macho","data":{"type":"dbg","features":["debug","symtab","unwind"]}}
+    ],
+    "10740000-0000-4000-8000-000000000007": [
+      {"debugId":"10740000-0000-4000-8000-000000000007","objectName":"StudyWidgetExtension","cpuName":"arm64","symbolType":"macho","data":{"type":"dbg","features":["debug","symtab","unwind"]}}
+    ],
+    "10740000-0000-4000-8000-000000000008": [
+      {"debugId":"10740000-0000-4000-8000-000000000008","objectName":"ShareExtension","cpuName":"arm64","symbolType":"macho","data":{"type":"dbg","features":["debug","symtab","unwind"]}}
+    ],
+    "10740000-0000-4000-8000-000000000009": [
+      {"debugId":"10740000-0000-4000-8000-000000000009","objectName":"WatchComplicationExtension","cpuName":"arm64","symbolType":"macho","data":{"type":"dbg","features":["debug","symtab","unwind"]}}
+    ],
+    "10740000-0000-4000-8000-000000000010": [
+      {"debugId":"10740000-0000-4000-8000-000000000010","objectName":"WatchComplicationExtension","cpuName":"arm64_32","symbolType":"macho","data":{"type":"dbg","features":["debug","symtab","unwind"]}}
+    ]
+  }
+}

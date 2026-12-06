@@ -1,0 +1,26 @@
+{
+  "source": "RECORDED 2026-12-06 (vinto/ios-crash-frames-have-no-lines S-1): xcrun dwarfdump --uuid of every Mach-O under ~/sources/vinto/build/Vinto.xcarchive/Products and of every dSYM in its dSYMs/ (Vinto 1.5 (694), archived 2026-10-13; paths relative to the archive), and Sentry's GET /api/0/projects/echo-xl/vinto/files/dsyms/?query=<debug id> for each slice, trimmed to the fields the check reads (no credentials).",
+  "archive": "Vinto.xcarchive",
+  "dwarfdump": [
+    "UUID: 3F025F28-B359-350F-B2FC-78F92D3866A3 (arm64) Products/Applications/Vinto.app/Vinto",
+    "UUID: 3F025F28-B359-350F-B2FC-78F92D3866A3 (arm64) dSYMs/Vinto.app.dSYM/Contents/Resources/DWARF/Vinto"
+  ],
+  "sentry": {
+    "3f025f28-b359-350f-b2fc-78f92d3866a3": [
+      {
+        "debugId": "3f025f28-b359-350f-b2fc-78f92d3866a3",
+        "objectName": "Vinto",
+        "cpuName": "arm64",
+        "symbolType": "macho",
+        "dateCreated": "2026-10-13T06:38:10.611254Z",
+        "data": {
+          "type": "exe",
+          "features": [
+            "symtab",
+            "unwind"
+          ]
+        }
+      }
+    ]
+  }
+}
