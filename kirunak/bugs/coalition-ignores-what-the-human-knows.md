@@ -20,6 +20,8 @@ quad-damage: no
 
 > Maybe the easiest approach is to make those cards visible for everyone and not only for player? And also keep mark with card on the card, like we see during coalition play?
 
+> Can we make sure that every none or queen during coalition is shared between all.teammates regardless of who made the call, human or bot, and who is listening, human or bot? They might use different mechanisms but outcome should be same
+
 owner, 2026-12-06, session 56babde8-df4f-4090-ba6c-9e1436a9a373
 
 ## Why
@@ -51,6 +53,9 @@ Nine peeks on it, and Tide's Queen then took Ember's Ace instead of the Joker.
 - a Nine or a Ten shows its card in the owner's hand in the actor's view (`revealedByCurrentAction`), not on the pending target, so a claim built from the view reads the hand first [file shared/engine/src/commonMain/kotlin/game/vinto/engine/PlayerView.kt]
 - red before the peek fix: `AFinalRoundPeekIsSaidAloudTest` 3 of 4 failed (the Nine, the Queen's two cards, the online claim leaving first), the pre-call peek staying private passed, `HumanCoalitionMemberTest` 23 of 23 [file /private/tmp/claude-501/s/703872683481/scratchpad/peek-red.log]
 - green after it: `:shared:client:jvmTest` 468 tests, 0 failed, 77 suites; detekt clean in the hooks of both commits [file /private/tmp/claude-501/s/703872683481/scratchpad/peek-green.log]
+- of the four pairs (a person or a bot looking, a person or a bot listening) one was missing: a bot's look reached its bot teammates through the pool, but a person hears only claims, and `seenElsewhereAction` skips every seat the bot has already said something about, so a later Nine or Queen at that hand was never said to the person [file shared/bot/src/commonMain/kotlin/game/vinto/bot/BotRunner.kt]
+- red before the bot fix: `ABotsFinalRoundPeekIsSaidAloudTest` 2 of 3 failed (a Nine at a hand bot-3 had spoken about, a Queen's two cards: neither claimed), the pre-call peek staying private passed; `CoalitionHumanMemberTest` 19 of 19 [file /private/tmp/claude-501/s/703872683481/scratchpad/botpeek-red.log]
+- green after it: `:shared:bot:jvmTest` 224, `:shared:client:jvmTest` 468, `:shared:room:jvmTest` 152, 0 failed, `:shared:bot:detekt` clean; the client task was marked failed only for `EverySeatsOwnHandTest.onlyTheSeatThatFinishedLowestBanksAWin` at 10.0 s against the 10 s limit under three suites' load, 2.84 s alone [file /private/tmp/claude-501/s/703872683481/scratchpad/botpeek-green.log] [file /private/tmp/claude-501/s/703872683481/scratchpad/botpeek-slow.log]
 
 ## Fix written
 - `buildCoalitionPlanInput` takes a `PlanSight`: `POOLED` reads every coalition seat's sightings from the engine's record (own read cards and `opponentKnowledge`, the human's included); `SPOKEN`, the default, reads claims and the acting seat's own hand, as before, for everything sent to a person (talk, answers, the board); docs in `docs/bot/MCTS-REVIEW.md` §4 [commit 11fc2777]
@@ -58,6 +63,8 @@ Nine peeks on it, and Tide's Queen then took Ember's Ace instead of the Joker.
 - the pool is the bot members' records only: the human's record is never read, the human shares by declaring (owner, 2026-12-06) [commit 2ce41c72]
 - in the final round a person's client says aloud what a 7, 8, 9, 10 or Queen look showed them, a `DECLARE_CARDS` sent before the move that ends the look (`peekSaidAloud` in `LocalGameSession` and `RemoteGameSession`), so the card wears the claim badge for every seat and the next bot plans on it; never before the call, never from the caller, nothing on a skipped peek; no engine or hash change; docs in `docs/game-engine/VISIBILITY.md` [commit f04beef1]
 - `AFinalRoundPeekIsSaidAloudTest`: a Nine, a Queen's two cards, a pre-call peek saying nothing, and the claim leaving the phone before the move online [commit 9a856303]
+- a coalition bot ending a final-round look declares the card it looked at first, one `DECLARE_CARDS` per hand, before the move that ends it (`BotRunner.peekSaidAloud`), so local games and rooms alike give every teammate the same claim whoever looked; nothing said twice; `docs/game-engine/VISIBILITY.md` names both mechanisms [commit d1788784]
+- `ABotsFinalRoundPeekIsSaidAloudTest`: a Nine at a hand already spoken about, a Queen's two cards, a bot's pre-call peek saying nothing [commit 5081e53f]
 
 ## Questions
 1. Whose knowledge does the coalition share?
@@ -73,8 +80,8 @@ Nine peeks on it, and Tide's Queen then took Ember's Ace instead of the Joker.
 6. The spec of record?
    Proposed: `openspec/specs/kmp-bot/spec.md` line 15 says a bot "reads only what its own seat has been shown", no longer true in the final round, where it reads its bot teammates' records; line 16, that it speaks through the one channel a person can also speak on, still holds. openspec is frozen, so this file and `docs/bot/MCTS-REVIEW.md` §4 carry the new rule until a kirunak task rewrites the spec.
 7. Done when?
-   Proposed: `CoalitionHumanMemberTest`, `BoardProposalsTest` and `AFinalRoundPeekIsSaidAloudTest` hold every finding (the Joker known, no wasted peek, the Queen takes the Joker, a private peek out of everything said, the human's own sightings only through their word, a final-round peek said aloud), red first; `:shared:bot:jvmTest`, `:shared:client:jvmTest` and `:shared:bot:detekt` green.
+   Proposed: `CoalitionHumanMemberTest`, `BoardProposalsTest`, `AFinalRoundPeekIsSaidAloudTest` and `ABotsFinalRoundPeekIsSaidAloudTest` hold every finding (the Joker known, no wasted peek, the Queen takes the Joker, a private peek out of everything said, the human's own sightings only through their word, a final-round peek said aloud, a person's or a bot's), red first; `:shared:bot:jvmTest`, `:shared:client:jvmTest` and `:shared:bot:detekt` green.
 8. How does this meet vinto/coalition-ignores-human-toss-in?
    Proposed: they compose; with both, Ember's swap over its 6 in this game is a finish on the human's known Joker, and the toss-in fix counts on the human throwing the named 6.
 9. Should a bot's own final-round peek be said aloud the same way?
-   Proposed: no: a bot's sightings already reach its teammates' moves through the pool, and a bot already declares what it saw of other hands (`seenElsewhereAction`), so it would only say twice what it says now.
+   Proposed: decided (owner, 2026-12-06): yes, "every nine or queen during coalition is shared between all teammates regardless of who made the call, human or bot, and who is listening, human or bot"; the person's client and the bot's runner are two mechanisms with one outcome, a claim every seat sees.
