@@ -26,10 +26,13 @@ import kotlin.test.assertTrue
 /**
  * The coalition with a person in it, and the declaration model that makes that fair.
  *
- * The planner knows what the coalition knows: every card any member has seen (its own read
- * cards, and what it saw of anybody else's, the human member's sightings included), and what
- * the table has declared. A card nobody in the coalition has seen or named is exactly as
- * opaque to the bots as it is to everyone else — that is the rule these tests pin.
+ * For the bots' moves the planner knows what the coalition has shared: every card any **bot**
+ * member has seen (its own read cards, and what it saw of anybody else's), and what the table
+ * has declared. The human member's record is never read: a person shares by declaring, right
+ * or wrong, so a card only they have seen waits for their word (owner, 2026-12-06). Anything
+ * sent to a person (talk, answers, the board) reads only the claims and the speaker's own hand.
+ * A card no bot has seen and nobody has named is as opaque to the bots as to everyone else;
+ * those are the rules these tests pin.
  */
 class CoalitionHumanMemberTest {
 

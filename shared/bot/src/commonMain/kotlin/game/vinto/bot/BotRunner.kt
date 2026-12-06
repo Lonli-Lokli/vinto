@@ -558,7 +558,7 @@ class BotRunner(
             // In the final round the coalition plans its toss-ins together: shed everything
             // the coalition can afford to lose, which is not the same as what this seat would
             // shed for itself.
-            val coalition = buildCoalitionPlanInput(state, player.id, PlanSight.POOLED)
+            val coalition = planForAMove(state, player)
             val positions = when {
                 barred -> emptyList()
 
@@ -683,7 +683,7 @@ class BotRunner(
      * is the only thing left that moves the game forward.
      */
     private fun turnStartAction(state: GameState, player: PlayerState): GameAction? {
-        val coalition = buildCoalitionPlanInput(state, player.id, PlanSight.POOLED)
+        val coalition = planForAMove(state, player)
         val wantsDiscard = if (coalition != null) {
             planCoalitionTurnStart(coalition) == CoalitionTurnStart.TAKE_DISCARD
         } else {
@@ -732,7 +732,7 @@ class BotRunner(
         val context = buildContext(state, player)
         val drawnCard = pending.card
 
-        buildCoalitionPlanInput(state, player.id, PlanSight.POOLED)?.let { coalition ->
+        planForAMove(state, player)?.let { coalition ->
             return coalitionDrawnCardAction(coalition, player, drawnCard)
         }
 
@@ -786,7 +786,7 @@ class BotRunner(
         pending: PendingAction,
     ): GameAction? {
         val selected = pending.targets.size
-        val coalition = buildCoalitionPlanInput(state, player.id, PlanSight.POOLED)
+        val coalition = planForAMove(state, player)
         val plan = if (coalition != null) {
             planCoalitionActionTargets(coalition, pending.card)
         } else {
@@ -1011,6 +1011,19 @@ class BotRunner(
     }
 
     // ---------------------------------------------------------------- context
+
+    /**
+     * The coalition's plan for one of a bot's own moves (turn start, a drawn card, a target, a
+     * toss-in), or `null` outside the final round.
+     *
+     * The one place that pools every bot member's sightings ([PlanSight.POOLED]), so the four
+     * moves cannot drift apart and one test holds them all (`ABotsMoveReadsWhatItsTeammatesSawTest`).
+     * Without it the default spoken picture comes back silently, and a bot peeks a Joker a
+     * teammate watched land (the owner's game, 2026-12-06). Talk, answers and the board never
+     * come here: they are sent to people, and keep the spoken default.
+     */
+    private fun planForAMove(state: GameState, player: PlayerState): CoalitionPlanInput? =
+        buildCoalitionPlanInput(state, player.id, PlanSight.POOLED)
 
     /**
      * What the bot is allowed to see.
