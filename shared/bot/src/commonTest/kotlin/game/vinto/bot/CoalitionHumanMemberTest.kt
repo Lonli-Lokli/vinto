@@ -26,10 +26,10 @@ import kotlin.test.assertTrue
 /**
  * The coalition with a person in it, and the declaration model that makes that fair.
  *
- * The planner may only know what the table has been told: the acting bot's own read cards,
- * teammates' *declared* ranks, and pooled sightings of the caller. A human teammate's unread,
- * undeclared cards are exactly as opaque to the bots as they are to everyone else — that is
- * the rule these tests pin.
+ * The planner knows what the coalition knows: every card any member has seen (its own read
+ * cards, and what it saw of anybody else's, the human member's sightings included), and what
+ * the table has declared. A card nobody in the coalition has seen or named is exactly as
+ * opaque to the bots as it is to everyone else — that is the rule these tests pin.
  */
 class CoalitionHumanMemberTest {
 
@@ -120,10 +120,10 @@ class CoalitionHumanMemberTest {
     }
 
     @Test
-    fun aBotsPrivateSightingOfATeammateDoesNotEnterThePlan() {
-        // bot-1 once peeked the human's card, so its opponentKnowledge holds the truth. The
-        // plan still may not use it: teammate knowledge travels as declarations only, so the
-        // whole coalition argues from the same public record.
+    fun aTeammatesPeekIsKnownToTheWholeCoalition() {
+        // bot-1 peeked the human's card, so its opponentKnowledge holds the truth. In the final
+        // round what one member sees with a Nine or a Queen is the coalition's (owner,
+        // 2026-12-06): it used to travel only if bot-1 declared it, and bot-1 may have forgotten.
         val human = seat("human-2", isHuman = true, ranks = listOf(Rank.JOKER))
         val state = finalRound(
             players = listOf(
@@ -139,8 +139,164 @@ class CoalitionHumanMemberTest {
             callerId = "caller",
         )
 
-        val input = buildCoalitionPlanInput(state, "bot-1")!!
-        assertTrue(input.members.first { it.id == "human-2" }.cards.none { it.rankKnown })
+        val joker = buildCoalitionPlanInput(state, "bot-1", PlanSight.POOLED)!!
+            .members
+            .first { it.id == "human-2" }
+            .cards[0]
+        assertTrue(joker.rankKnown, "the Joker bot-1 peeked stayed unknown to the plan")
+        assertEquals(Rank.JOKER, joker.rank)
+    }
+
+    @Test
+    fun aPeekABotMadeStaysOutOfThePictureItSpeaksFrom() {
+        // The same peek, read for words instead of moves. The engine's record cannot tell a
+        // public draw from a Nine peeked before the call, and that peek must never reach another
+        // person's socket (owner, 2026-12-06): talk, answers and the board read this picture.
+        val human = seat("human-2", isHuman = true, ranks = listOf(Rank.JOKER))
+        val state = finalRound(
+            players = listOf(
+                seat("caller", isHuman = false, ranks = listOf(Rank.KING)),
+                seat("bot-1", isHuman = false, ranks = listOf(Rank.FIVE)).copy(
+                    opponentKnowledge = mapOf("human-2" to SerializedOpponentKnowledge(mapOf(0 to human.cards[0]))),
+                ),
+                human,
+                seat("bot-3", isHuman = false, ranks = listOf(Rank.TWO)),
+            ),
+            callerId = "caller",
+        )
+
+        for (speaker in listOf("bot-1", "bot-3")) {
+            val input = buildCoalitionPlanInput(state, speaker)!!
+            val joker = input.members.first { it.id == "human-2" }.cards[0]
+            assertTrue(!joker.rankKnown, "$speaker would speak from the Joker bot-1 saw privately")
+            assertEquals(2, input.unseenCounts[Rank.JOKER], "$speaker counted the private Joker as seen")
+            val own = input.members.first { it.id == speaker }.cards[0]
+            assertTrue(own.rankKnown, "$speaker lost its own read card from what it may say")
+        }
+    }
+
+    // ---------------------------------------------- what the human member knows, the plan knows
+    //
+    // Reported 2026-12-06: the owner drew a Joker in front of the whole table and swapped it
+    // into their row, and the coalition planned as if the card were unknown, so Ember never set
+    // up the finish on that Joker and Tide peeked it three times. The owner's rule: in the final
+    // round, whatever the human teammate saw or knows, every bot in the coalition knows.
+
+    @Test
+    fun aCardTheHumanMemberHasReadIsKnownToThePlan() {
+        val state = finalRound(
+            players = listOf(
+                seat("caller", isHuman = false, ranks = listOf(Rank.KING)),
+                seat("bot-1", isHuman = false, ranks = listOf(Rank.FIVE), declared = mapOf(0 to Rank.FIVE)),
+                seat(
+                    "human-2",
+                    isHuman = true,
+                    ranks = listOf(Rank.SIX, Rank.JOKER),
+                    knownPositions = listOf(1),
+                ),
+            ),
+            callerId = "caller",
+        )
+
+        val input = buildCoalitionPlanInput(state, "bot-1", PlanSight.POOLED)!!
+        val human = input.members.first { it.id == "human-2" }
+
+        assertTrue(human.cards[1].rankKnown, "the Joker the human holds and knows stayed unknown")
+        assertEquals(Rank.JOKER, human.cards[1].rank)
+        assertEquals(-1, human.cards[1].value)
+        assertTrue(!human.cards[0].rankKnown, "a card the human never read entered the plan")
+        assertEquals(1, input.unseenCounts[Rank.JOKER], "the Joker the human knows still counts as a draw")
+    }
+
+    @Test
+    fun whatTheHumanMemberSawOfTheCallerAndATeammateIsKnownToThePlan() {
+        val caller = seat("caller", isHuman = false, ranks = listOf(Rank.KING, Rank.TEN))
+        val bot3 = seat("bot-3", isHuman = false, ranks = listOf(Rank.TWO))
+        val state = finalRound(
+            players = listOf(
+                caller,
+                seat("bot-1", isHuman = false, ranks = listOf(Rank.FIVE), declared = mapOf(0 to Rank.FIVE)),
+                seat("human-2", isHuman = true, ranks = listOf(Rank.NINE)).copy(
+                    opponentKnowledge = mapOf(
+                        "caller" to SerializedOpponentKnowledge(mapOf(1 to caller.cards[1])),
+                        "bot-3" to SerializedOpponentKnowledge(mapOf(0 to bot3.cards[0])),
+                    ),
+                ),
+                bot3,
+            ),
+            callerId = "caller",
+        )
+
+        val input = buildCoalitionPlanInput(state, "bot-1", PlanSight.POOLED)!!
+
+        assertEquals(listOf(10), input.callerKnownValues, "the caller's Ten the human saw stayed unknown")
+        assertEquals(1, input.callerUnknownCount)
+        val teammate = input.members.first { it.id == "bot-3" }.cards[0]
+        assertTrue(teammate.rankKnown, "the teammate's Two the human saw stayed unknown")
+        assertEquals(Rank.TWO, teammate.rank)
+    }
+
+    @Test
+    fun aBotDoesNotPeekACardItsHumanTeammateKnows() {
+        // The report's three peeks: the human drew the Joker and swapped it in, so it is known
+        // to them, and the table has named their other card. With nothing in the coalition left
+        // to look at, bot-1's Nine must not be spent on the Joker.
+        val state = finalRound(
+            players = listOf(
+                seat("caller", isHuman = false, ranks = listOf(Rank.TWO, Rank.TWO, Rank.ACE)),
+                seat("bot-1", isHuman = false, ranks = listOf(Rank.FIVE), declared = mapOf(0 to Rank.FIVE)),
+                seat(
+                    "human-2",
+                    isHuman = true,
+                    ranks = listOf(Rank.SIX, Rank.JOKER),
+                    knownPositions = listOf(1),
+                ).copy(claims = listOf(Claim("bot-1", listOf(0), listOf(Rank.SIX)))),
+            ),
+            callerId = "caller",
+        )
+
+        val input = buildCoalitionPlanInput(state, "bot-1", PlanSight.POOLED)!!
+        val decision = planCoalitionActionTargets(input, card(Rank.NINE))
+
+        assertTrue(
+            decision.targets.none { it.playerId == "human-2" && it.position == 1 },
+            "the bot peeked the Joker its teammate holds and knows: $decision",
+        )
+    }
+
+    @Test
+    fun aQueenTakesTheJokerTheHumanDrewInFrontOfTheTable() {
+        // The report's last turn: Tide's Queen took Ember's Ace and finished on 1, when the Joker
+        // the whole table watched the owner draw would have finished it on -1. Both beat the
+        // caller's 5; the lower hand is the safer win and the one the plan should take.
+        val state = finalRound(
+            players = listOf(
+                seat("caller", isHuman = false, ranks = listOf(Rank.TWO, Rank.TWO, Rank.ACE)).copy(
+                    claims = listOf(Rank.TWO, Rank.TWO, Rank.ACE).mapIndexed { at, rank ->
+                        Claim("bot-1", listOf(at), listOf(rank))
+                    },
+                ),
+                seat("bot-1", isHuman = false, ranks = listOf(Rank.ACE), declared = mapOf(0 to Rank.ACE)),
+                seat("bot-2", isHuman = false, ranks = listOf(Rank.FIVE), declared = mapOf(0 to Rank.FIVE)),
+                seat(
+                    "human-2",
+                    isHuman = true,
+                    ranks = listOf(Rank.SIX, Rank.JOKER),
+                    knownPositions = listOf(1),
+                ).copy(claims = listOf(Claim("bot-1", listOf(0), listOf(Rank.SIX)))),
+            ),
+            callerId = "caller",
+            leaderId = "bot-2",
+        )
+
+        val input = buildCoalitionPlanInput(state, "bot-2", PlanSight.POOLED)!!
+        val decision = planCoalitionActionTargets(input, card(Rank.QUEEN))
+
+        assertTrue(
+            decision.targets.any { it.playerId == "human-2" && it.position == 1 } &&
+                decision.shouldSwap == true,
+            "the Queen left the Joker where it was: $decision",
+        )
     }
 
     // ------------------------------------------------------------ what the plan may count on

@@ -169,9 +169,10 @@ class BotRunner(
      *    ranks are probably right, the pairing is a coin toss;
      *  - **decayed** — nothing. Silence is a better teammate than a confident guess.
      *
-     * A bot also says what it has seen of **other** hands, the caller's included. That closes
-     * the one thing the bots used to share that a person could not say: the planner pooled
-     * every seat's private sighting of the caller, and now it reads claims like everyone else.
+     * A bot also says what it has seen of **other** hands, the caller's included, so the person
+     * in the coalition hears it too. The bots' own moves read every member's sightings pooled
+     * (owner, 2026-12-06); everything a bot sends a person reads only the claims and its own
+     * hand ([PlanSight]), so a card a seat saw privately never travels as words.
      */
     private fun coalitionDeclarationAction(state: GameState): GameAction? {
         if (state.phase != GamePhase.FINAL || state.vintoCallerId == null) return null
@@ -513,7 +514,7 @@ class BotRunner(
             // In the final round the coalition plans its toss-ins together: shed everything
             // the coalition can afford to lose, which is not the same as what this seat would
             // shed for itself.
-            val coalition = buildCoalitionPlanInput(state, player.id)
+            val coalition = buildCoalitionPlanInput(state, player.id, PlanSight.POOLED)
             val positions = when {
                 barred -> emptyList()
 
@@ -638,7 +639,7 @@ class BotRunner(
      * is the only thing left that moves the game forward.
      */
     private fun turnStartAction(state: GameState, player: PlayerState): GameAction? {
-        val coalition = buildCoalitionPlanInput(state, player.id)
+        val coalition = buildCoalitionPlanInput(state, player.id, PlanSight.POOLED)
         val wantsDiscard = if (coalition != null) {
             planCoalitionTurnStart(coalition) == CoalitionTurnStart.TAKE_DISCARD
         } else {
@@ -687,7 +688,7 @@ class BotRunner(
         val context = buildContext(state, player)
         val drawnCard = pending.card
 
-        buildCoalitionPlanInput(state, player.id)?.let { coalition ->
+        buildCoalitionPlanInput(state, player.id, PlanSight.POOLED)?.let { coalition ->
             return coalitionDrawnCardAction(coalition, player, drawnCard)
         }
 
@@ -741,7 +742,7 @@ class BotRunner(
         pending: PendingAction,
     ): GameAction? {
         val selected = pending.targets.size
-        val coalition = buildCoalitionPlanInput(state, player.id)
+        val coalition = buildCoalitionPlanInput(state, player.id, PlanSight.POOLED)
         val plan = if (coalition != null) {
             planCoalitionActionTargets(coalition, pending.card)
         } else {
