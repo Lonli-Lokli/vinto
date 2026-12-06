@@ -181,52 +181,19 @@ targets:
           else
             echo "warning: no build number; $CONFIGURATION keeps CFBundleVersion=$CURRENT_PROJECT_VERSION"
           fi
-      - name: Upload dSYMs to Sentry
+      - name: Release archives only through Scripts/archive-ios.mjs
         basedOnDependencyAnalysis: false
         script: |
-          # What makes an iOS crash report readable. A Kotlin/Native frame reaches Sentry as an
-          # ADDRESS — `instruction_addr`, see composeApp's CrashFrame.kt — and Sentry turns that
-          # into a function and a line by looking it up in the dSYM uploaded from here. One dSYM
-          # covers the Swift entry point and the whole ComposeApp framework.
-          #
-          # Neither half works alone, and that is worth knowing before debugging either: without
-          # the addresses the dSYM has nothing to match, and without the dSYM the addresses stay
-          # hexadecimal. The first real report (issue 7710776149) had neither.
-          #
-          # --org and --project are EXPLICIT and must stay so. sentry-cli does NOT infer them from
-          # the DSN; with no flags it takes the global `[defaults]`, and in this portfolio that
-          # has already sent one game's symbols into another game's project. `~/.sentryclirc`
-          # here sets an org and deliberately no project.
-          #
-          # ONE MECHANISM FOR A LAPTOP AND A RUNNER. sentry-cli reads its token from
-          # SENTRY_AUTH_TOKEN or from ~/.sentryclirc, whichever it finds — so a developer keeps
-          # using the rc file and CI sets the environment variable, and neither needs its own
-          # branch here. Testing only for the rc file, as this did first, silently skipped every
-          # upload on CI: the build stayed green and the symbols never arrived.
-          #
-          # A RELEASE THAT CANNOT BE SYMBOLICATED DOES NOT GET BUILT. This used to warn and carry
-          # on, so that a contributor without credentials could still build; the cost of that is a
-          # shipped build whose every crash is hexadecimal, produced by a green build that said
-          # nothing was wrong. THERE IS NO WAIVER: a client build whose symbols cannot reach Sentry
-          # fails, whatever the reason. The Android and web halves follow the same rule.
-          #
-          # RELEASE ONLY. A debug build's dSYMs describe a binary nobody but us runs, and
-          # uploading them on every simulator build is how a Sentry project fills with symbols for
-          # binaries that never shipped. Capture is one of those too: it sends no crash report.
-          if [ "$CONFIGURATION" != "Release" ]; then
-            echo "note: $CONFIGURATION build — no dSYM upload"
-          elif ! which sentry-cli >/dev/null 2>&1; then
-            echo "error: sentry-cli absent, so this Release build's crashes would stay hexadecimal."
-            echo "error: install it."
+          # This phase uploaded the dSYMs to Sentry from inside the build, and Vinto 1.5 (694) still reached
+          # Sentry as its executable alone: every iOS crash came back with no file and no line. The upload now
+          # reads the finished archive in Scripts/archive-ios.mjs, which then asks Sentry whether it holds
+          # every slice and exports nothing until it does (vinto/ios-crash-frames-have-no-lines). So a Release
+          # archive that script did not start fails here; Debug, Capture and a plain build (tests) pass.
+          if [ "$ACTION" = "install" ] && [ "$CONFIGURATION" = "Release" ] \
+            && [ "${VINTO_SYMBOLS_AFTER_ARCHIVE:-}" != "1" ]; then
+            echo "error: a Release archive is made by \`node Scripts/archive-ios.mjs\`, which uploads" >&2
+            echo "error: its dSYMs to Sentry and checks Sentry holds them before any export (VERSIONING.md)." >&2
             exit 1
-          elif [ -z "$SENTRY_AUTH_TOKEN" ] && [ ! -f "$HOME/.sentryclirc" ]; then
-            echo "error: no SENTRY_AUTH_TOKEN and no ~/.sentryclirc, so the dSYMs cannot be uploaded."
-            echo "error: set one of them."
-            exit 1
-          else
-            # No `|| true`: an upload that fails is exactly the case this phase exists to catch.
-            sentry-cli debug-files upload --org echo-xl --project vinto \
-              --include-sources "$DWARF_DSYM_FOLDER_PATH"
           fi
       - name: Capture check
         basedOnDependencyAnalysis: false
