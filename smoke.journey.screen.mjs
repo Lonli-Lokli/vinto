@@ -20,9 +20,13 @@ export const TIERS = [{ id: 'easy', label: 'Easy' }, { id: 'moderate', label: 'M
  */
 export const CALL_ON_TURN = 2;
 
-/** The verdict on the felt (strings.xml table_round_you_won, table_round_you_lost). */
-export const WON = 'You won this round';
-export const LOST = 'You lost this round';
+/**
+ * The verdict on the felt, as the caller reads it (strings.xml table_round_you_won, table_round_you_lost) and as a
+ * coalition member does (table_round_coalition_won, table_round_coalition_lost). Our side is the coalition whenever a
+ * bot called, so its result is ours: the coalition winning is our round won.
+ */
+export const WON = ['You won this round', 'The coalition won this round'];
+export const LOST = ['You lost this round', 'The coalition lost this round'];
 
 /**
  * How long the felt is watched for the verdict once "See the score" is up. The strip can draw its button before the
@@ -94,8 +98,8 @@ export function ownCards(nodes) {
 
 /** 'won' or 'lost' once the felt says so, else null. */
 export function verdict(ui, nodes) {
-  if (ui.find(nodes, WON)) return 'won';
-  if (ui.find(nodes, LOST)) return 'lost';
+  if (WON.some((line) => ui.find(nodes, line))) return 'won';
+  if (LOST.some((line) => ui.find(nodes, line))) return 'lost';
   return null;
 }
 

@@ -9,18 +9,21 @@ import XCTest
 /// falls (`smoke.marks.json`'s note); calling first with an unseen hand mostly loses. The answers to the table's other
 /// questions are `CommonTaskTests`' (a bot's call, the coalition's plan, a King's rank).
 ///
-/// The end is read from the felt's verdict, "You won this round" or "You lost this round", and only once it still
-/// stands a few seconds later, never from a score or a waiting line, which change before a round ends (Vodar's lab
-/// faults, gulnya/perf-regression-and-field-metrics S-27-split).
+/// The end is read from the felt's verdict, "You won this round" or "You lost this round" where we called and "The
+/// coalition won this round" or "The coalition lost this round" where a bot did, and only once it still stands a few
+/// seconds later, never from a score or a waiting line, which change before a round ends (Vodar's lab faults,
+/// gulnya/perf-regression-and-field-metrics S-27-split).
 @MainActor
 enum SoloRound {
     enum Verdict: String {
         case won, lost
     }
 
-    /// The felt's verdict lines (`table_round_you_won`, `table_round_you_lost`).
-    static let wonLine = "You won this round"
-    static let lostLine = "You lost this round"
+    /// The felt's verdict lines: the caller's (`table_round_you_won`, `table_round_you_lost`) and a coalition
+    /// member's (`table_round_coalition_won`, `table_round_coalition_lost`). Where a bot called we are in the
+    /// coalition, so its result is ours: the coalition winning is our round won.
+    static let wonLines = ["You won this round", "The coalition won this round"]
+    static let lostLines = ["You lost this round", "The coalition lost this round"]
 
     /// A round at the brisk pace takes about a minute (`CommonTaskTests`); five gives a busy shared Mac room and still
     /// stops a table that offers nothing well inside a test's allowance.
@@ -88,8 +91,8 @@ enum SoloRound {
 
     /// The verdict [labels] show, if any.
     static func verdict(in labels: [String]) -> Verdict? {
-        let won = labels.contains { $0 == wonLine }
-        let lost = labels.contains { $0 == lostLine }
+        let won = labels.contains { wonLines.contains($0) }
+        let lost = labels.contains { lostLines.contains($0) }
         if won == lost { return nil }
         return won ? .won : .lost
     }
