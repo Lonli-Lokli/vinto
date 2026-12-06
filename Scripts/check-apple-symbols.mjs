@@ -170,3 +170,108 @@ function judge(slice, files) {
   return has("symtab") ? null : "no symbol table in Sentry";
 }
 
+/**
+ * The check. Everything outside is injected: the archive's binaries, `dwarfdump`, `fetch`, the retry
+ * clock (`sleep`, `retryMs`, `pollMs`) and Sentry's config. Returns { ok, slices, lines, error }.
+ */
+export async function runCheck({
+  archive,
+  binaries = archiveBinaries,
+  dwarfdump = xcrunDwarfdump,
+  fetch: fetchImpl = globalThis.fetch,
+  sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
+  config,
+  retryMs = 30_000,
+  pollMs = 5_000,
+}) {
+  const name = basename(archive);
+  const refused = (error) =>
+    ({ ok: false, slices: [], error, lines: [`${name}: refused, Sentry cannot be read: ${error}`] });
+  const { products, dsyms } = binaries(archive);
+  const built = new Set(parseDwarfdump(dwarfdump(dsyms), archive).map((s) => s.uuid));
+  const apps = join(archive, "Products", "Applications");
+  const slices = parseDwarfdump(dwarfdump(products), apps).map((s) => ({
+    ...s,
+    hasDsym: built.has(s.uuid),
+    needsDsym: isOwnBundle(s.path),
+  }));
+  // A Mach-O with no LC_UUID (or one dwarfdump says nothing about) cannot be matched in Sentry: refuse it by
+  // name.
+  const seen = new Set(slices.map((s) => (s.path.startsWith("/") ? s.path : join(apps, s.path))));
+  const silent = products.filter((p) => !seen.has(join(p)));
+  if (silent.length) {
+    const relative = (p) => (p.startsWith(`${apps}/`) ? p.slice(apps.length + 1) : p);
+    const lines = silent.map((p) => `${name}: refused, no debug id: ${relative(p)}`);
+    return { ok: false, slices, error: `no debug id: ${silent.join(", ")}`, lines };
+  }
+  if (!slices.length) {
+    return { ok: false, slices, error: "no slices", lines: [`${name}: refused, no Mach-O slices found`] };
+  }
+
+  try {
+    let cfg = config;
+    if (!cfg) cfg = sentryConfig();
+    const files = new Map();
+    for (const s of slices) files.set(s.uuid, await listFiles(fetchImpl, cfg, s.uuid));
+    // A slice whose Sentry-side rule is unmet may still be processing; ask again for about retryMs.
+    // A missing dSYM in the archive is never retried: Sentry cannot change it.
+    for (let waited = 0; waited < retryMs; waited += pollMs) {
+      const pending = slices.filter((s) => {
+        const reason = judge(s, files.get(s.uuid));
+        return reason !== null && reason !== NO_DSYM;
+      });
+      if (!pending.length) break;
+      await sleep(pollMs);
+      for (const s of pending) files.set(s.uuid, await listFiles(fetchImpl, cfg, s.uuid));
+    }
+    for (const s of slices) {
+      s.holds = describe(files.get(s.uuid));
+      s.reason = judge(s, files.get(s.uuid));
+      s.ok = !s.reason;
+    }
+  } catch (e) {
+    if (e instanceof Unreadable || /no Sentry/.test(e.message)) return { ...refused(e.message), slices };
+    throw e;
+  }
+
+  const width = Math.max(...slices.map((s) => s.arch.length));
+  const lines = slices.map((s) => {
+    const verdict = s.ok ? "ok   " : "short";
+    const why = s.ok ? "" : `  (${s.reason})`;
+    const dsym = s.hasDsym ? "yes" : "no";
+    const arch = s.arch.padEnd(width);
+    return `${verdict}  ${arch}  ${s.uuid}  ${s.path}  dSYM: ${dsym}  Sentry: ${s.holds}${why}`;
+  });
+  const bad = slices.filter((s) => !s.ok).length;
+  const verdict = bad ? "refused" : "passed";
+  lines.push(`${name}: ${slices.length} slices, ${slices.length - bad} ok, ${bad} short: ${verdict}`);
+  return { ok: bad === 0, slices, lines };
+}
+
+async function main(argv) {
+  const archive = argv[0];
+  if (!archive || argv.length !== 1) {
+    console.error("usage: node check-apple-symbols.mjs <path/to/App.xcarchive>");
+    return 2;
+  }
+  const r = await runCheck({ archive: archive.replace(/\/+$/, "") });
+  for (const line of r.lines) console.log(line);
+  return r.ok ? 0 : 1;
+}
+
+/** Run as a command? Real paths on both sides: Node resolves symlinks in import.meta.url, not in argv[1]. */
+function isMain() {
+  try {
+    const self = realpathSync(fileURLToPath(import.meta.url));
+    return !!process.argv[1] && realpathSync(process.argv[1]) === self;
+  } catch {
+    return false;
+  }
+}
+
+if (isMain()) {
+  main(process.argv.slice(2)).then((code) => { process.exitCode = code; }, (e) => {
+    console.error(`check-apple-symbols: ${e.message}`);
+    process.exitCode = 1;
+  });
+}
