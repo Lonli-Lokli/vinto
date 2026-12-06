@@ -58,14 +58,17 @@ the two are split).
 **Stamp the build number** — always from `Scripts/build-number.sh`, never by hand:
 
 ```sh
-# iOS — App Store archive (needs a full clone, not a shallow checkout). Xcode 27.1 or later:
-# the app reads the iPhone Duo hinge (`onHingeChange`, iOS 27.1 SDK; ContentView.swift), and
-# this Mac keeps 27.0 as the default for other projects, so name the 27.1 one:
-DEVELOPER_DIR=/Applications/Xcode-27.1.app/Contents/Developer xcodebuild archive \
-  -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Release \
-  -destination 'generic/platform=iOS' -archivePath build/Vinto.xcarchive \
-  -allowProvisioningUpdates \
-  CURRENT_PROJECT_VERSION="$(Scripts/build-number.sh)"
+# iOS — App Store archive (needs a full clone, not a shallow checkout), and only through the
+# script: it archives to build/Vinto.xcarchive, uploads the archive's dSYMs to Sentry, asks Sentry
+# whether it holds them, and exports only after that check passes. Build 694 shipped without its
+# dSYMs in Sentry, so its iOS crashes had no file and no line; the Xcode phase in project.yml now
+# refuses a Release archive the script did not start. It runs Xcode 27.1 unless DEVELOPER_DIR says
+# otherwise: the app reads the iPhone Duo hinge (`onHingeChange`, iOS 27.1 SDK; ContentView.swift),
+# and this Mac keeps 27.0 as the default for other projects. Underneath it is
+#   xcodebuild archive -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Release
+#     -destination 'generic/platform=iOS' -archivePath build/Vinto.xcarchive -allowProvisioningUpdates
+#     CURRENT_PROJECT_VERSION="$(Scripts/build-number.sh)" VINTO_SYMBOLS_AFTER_ARCHIVE=1
+node Scripts/archive-ios.mjs --export app-store dist     # npm run ios:export; ios:archive skips the export
 
 # Android — the bundle Play takes:
 ./gradlew :androidApp:bundleRelease -PversionCode="$(Scripts/build-number.sh)"

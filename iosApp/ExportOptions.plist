@@ -8,13 +8,11 @@
      command creates both on a paid account, including the Associated Domains capability the
      entitlements file asks for.
 
-         xcodebuild -project iosApp.xcodeproj -scheme iosApp -configuration Release \
-           -destination 'generic/platform=iOS' -archivePath build/Vinto.xcarchive \
-           -allowProvisioningUpdates archive
-         xcodebuild -exportArchive -archivePath build/Vinto.xcarchive \
-           -exportOptionsPlist ExportOptions.plist -exportPath ../dist
+         node Scripts/archive-ios.mjs --export app-store dist      (npm run ios:export)
 
-     `../dist` is where `vydanne.config.mjs` looks for the .ipa (`ios.ipa`). -->
+     The script archives to build/Vinto.xcarchive, uploads its dSYMs to Sentry and checks them, and
+     exports with this file only after the check passes. `dist` is where `vydanne.config.mjs`
+     looks for the .ipa (`ios.ipa`). -->
 <plist version="1.0">
 <dict>
     <key>method</key>
