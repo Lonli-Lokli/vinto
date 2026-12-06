@@ -101,6 +101,9 @@ try {
   await reportError({ SENTRY_DSN: 'https://abc123@o1.ingest.us.sentry.io/456' }, err, { surface: 'worker' });
   check('the sent envelope carries no room code', !body.includes('7KQ2MP'), body.slice(0, 200));
   check('the sent envelope names no user', !/"user"\s*:/.test(body));
+  // Sentry fills `user.ip_address` from the sender for a 'javascript' event unless told not to:
+  // VINTO-3A (2026-11-30) arrived carrying an IP although nothing here sends one.
+  check('the sent envelope tells Sentry not to infer an IP', /"infer_ip":"never"/.test(body), body.slice(0, 300));
   check('the sent envelope carries the surface', body.includes('worker'));
 
   globalThis.fetch = async () => { throw new Error('network down'); };

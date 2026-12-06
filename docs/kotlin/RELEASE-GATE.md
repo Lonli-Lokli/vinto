@@ -56,7 +56,7 @@ cd worker/cloudflare && npx wrangler dev --port 8787 \
 node gate-real-room.mjs && node gate-sessions.mjs && node gate-lobby.mjs \
   && node gate-lifecycle.mjs && node gate-limits.mjs && node gate-registry.mjs \
   && node gate-room-codes.mjs && node gate-two-clients.mjs && node gate-engine-replay.mjs \
-  && node gate-analytics.mjs && node gate-sentry.mjs && node gate-dashboard.mjs
+  && node gate-analytics.mjs && node gate-sentry.mjs && node gate-durable.mjs && node gate-dashboard.mjs
 npx wrangler deploy --dry-run --outdir /tmp/w    # and check the gzipped size budget
 ```
 

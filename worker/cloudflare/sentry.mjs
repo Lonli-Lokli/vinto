@@ -91,6 +91,9 @@ export function reportError(env, error, context = {}) {
     server_name: 'vinto-room',
     environment: env.SENTRY_ENV ?? 'production',
     // No `user`, ever. There is no account system and a seat is not a person.
+    // Nor one Sentry makes up: for a 'javascript' event it fills `user.ip_address` from the
+    // sender unless the SDK says not to, and VINTO-3A (2026-11-30) arrived carrying an IP.
+    sdk: { name: 'vinto-room', version: '1', settings: { infer_ip: 'never' } },
     tags: {
       // Deliberately coarse: which entry point failed, not which room.
       surface: typeof context.surface === 'string' ? context.surface : 'worker',

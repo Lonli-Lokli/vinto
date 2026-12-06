@@ -444,6 +444,10 @@ jobs:
         working-directory: worker/cloudflare
         run: node gate-sentry.mjs
 
+      - name: 'Gate: a transient Durable Object failure is retried once'
+        working-directory: worker/cloudflare
+        run: node gate-durable.mjs
+
       # The remaining three need a running Worker: sockets and hibernation
       # (gate-two-clients), the room-code HTTP surface (gate-room-codes) and the corpus
       # replayed through workerd (gate-engine-replay). `wrangler dev` runs the real runtime
