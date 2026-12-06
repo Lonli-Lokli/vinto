@@ -208,11 +208,10 @@ fun GameScreen(
                 // On the shown table, not the live one: the round is over when the player has
                 // seen it end, which is a second or two after the engine says so.
                 if (shown.phase == GamePhase.SCORING) {
+                    val result = game.result
                     RoundOver(
-                        verdict = game.result?.let { verdictFor(it, session.playerId) },
-                        caller = game.result?.callerId?.let { id ->
-                            game.result?.seats?.firstOrNull { it.first == id }?.second
-                        },
+                        verdict = result?.let { verdictFor(it, session.playerId) },
+                        caller = result?.let { calledBy(it, session.playerId) },
                         onSee = { scoreOpen = true },
                     )
                 }
@@ -324,10 +323,10 @@ private val DialogGap = 6.dp
  * best hand still won when the coalition beat the call, and gets the fireworks for it — that
  * is what being in a coalition means, and `verdictFor` is where it is decided.
  *
- * **And the words are the side's too.** A member who held 12 read "You won this round" beside a
- * teammate's 1 and took it for a mistake ("Can we use word Coalition instead of you?", the owner,
- * 2026-12-06): a member is told what the coalition did, the caller what they did, and both are
- * shown the two hands that decided it.
+ * **And the words are the side's too.** A member who held 5, level with the caller's 5, read "You
+ * won this round" while a teammate's 1 had won it, and took it for a tie scored as a win ("Can we
+ * use word Coalition instead of you?", the owner, 2026-12-06): a member is told what the
+ * coalition did, the caller what they did, and both are shown the two hands that decided it.
  */
 @Composable
 internal fun RoundOver(verdict: RoundVerdict?, caller: String?, onSee: () -> Unit) {
@@ -358,8 +357,8 @@ internal fun RoundOver(verdict: RoundVerdict?, caller: String?, onSee: () -> Uni
 
 /**
  * The round's fact, from the side of whoever is reading it: the sign, who won, the points, and
- * the two hands that settled it. `caller` is null when the reader made the call, so the
- * headline is theirs; otherwise it is the coalition's, which a level round counts as lost.
+ * the two hands that settled it. `caller` is null when the reader made the call ([calledBy]), so
+ * the headline is theirs; otherwise it is the coalition's, which a level round counts as lost.
  *
  * Nothing at all where nobody called — there were no sides, so a fireworks or a sad face would
  * both be a lie, and `score_deck_ended` in the sheet is the honest account of that round.
@@ -421,6 +420,18 @@ private fun Won(verdict: RoundVerdict, caller: String?) {
         textAlign = TextAlign.Center,
         modifier = Modifier.padding(bottom = DialogGap),
     )
+}
+
+/**
+ * The name of whoever called, or null when nobody did or [viewerId] did.
+ *
+ * By id, never by name: the human's seat is called "You", so a lookup that only asked for the
+ * caller's name handed the strip "You" for the reader's own call, and the player who called and
+ * won was told the coalition had (review of `round-strip-hides-deciding-hand`, 2026-12-06).
+ */
+private fun calledBy(result: RoundResult, viewerId: String): String? {
+    val id = result.callerId?.takeIf { it != viewerId } ?: return null
+    return result.seats.firstOrNull { it.first == id }?.second
 }
 
 private val VerdictSize = 20.sp
