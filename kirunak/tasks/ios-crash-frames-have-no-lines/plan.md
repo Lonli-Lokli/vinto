@@ -32,8 +32,9 @@ Reading of the task (this plan's, for the review to judge):
   from the App Store (S-9). Nothing else about the iPhone needs the owner (D-3).
 - **Edge cases, where each is proven.** E-1 (a simulator sends nothing) and E-2 (the Capture build sends nothing):
   S-5 runs the proof build's uncaught trigger once on a simulator, and S-7 reads that no event with the simulator's
-  device model arrived. E-2 by the code path alone: `CaptureViewController` installs no reporter (CLAUDE.md), which
-  S-2's report quotes with its line; the capture build is not run. E-3 (before Kotlin starts) and E-4 (in Swift): the
+  device model arrived. E-2 was to hold by the code path alone, and S-2 found it does not: the Kotlin half installs no reporter,
+  but Swift's `PhoneReports.start()` runs in every configuration, so a Capture build on a real phone starts
+  sentry-cocoa. S-10 (added 2026-12-06) fixes that before the proof branch is cut. E-3 (before Kotlin starts) and E-4 (in Swift): the
   proof build has a Swift trap trigger read in `iOSApp.init` before Kotlin's framework is first called, and S-7 reads
   both events back. E-5: AC-7's surface tag and deal address, on the device. E-6 (offline): a fatal crash is always
   sent on the next launch, so the uncaught exception and the Swift trap, both read back after a relaunch, show a
@@ -54,7 +55,7 @@ outputs: steps/S-2/report.md, evidence/S-2-tests.txt
 what: the `builder` agent, in vinto's main checkout, with asilak's `Scripts/apple-symbols.sh` and `apple-symbols.test.mjs` as the pattern. `Scripts/check-apple-symbols.mjs` and its test copied from S-1's gulnya commit, the header naming it. `Scripts/archive-ios.mjs` (Node), its test written first with a stub `xcodebuild`, `sentry-cli` and check on PATH and seen failing: `xcodebuild archive` exactly as VERSIONING.md gives it (Xcode 27.1, the build number from `Scripts/build-number.sh`, `build/Vinto-<N>.xcarchive`) with `VINTO_SYMBOLS_AFTER_ARCHIVE=1`, then `sentry-cli debug-files upload --include-sources --wait --org echo-xl --project vinto <archive>`, then the check, any failure non-zero and no skip; `--export development <dir>` exports the archive with a development method plist for a device install (S-5), `--export app-store <dir>` with `iosApp/ExportOptions.plist`, both only after the check passes. `npm run ios:archive` calls it; VERSIONING.md points to it. In `iosApp/project.yml` the "Upload dSYMs to Sentry" phase stops uploading and becomes the guard: a Release archive (`ACTION = install`) without `VINTO_SYMBOLS_AFTER_ARCHIVE=1` fails, naming `Scripts/archive-ios.mjs`; Debug, a plain Release build and Capture pass; `xcodegen generate` and the regenerated project committed. `node --test` of both test files into the evidence. The report quotes CaptureViewController's line showing no reporter is installed (E-2), and returns S-4's archive command
 
 ### S-3 The proof branch [agent, opus, high]
-needs: S-2
+needs: S-2, S-10
 covers: AC-5, E-3, E-4
 inputs: task, plan.md, steps/S-2/report.md, iosApp/iosApp/PhoneReports.swift, iosApp/iosApp/KotlinReports.swift, composeApp/src/iosMain/kotlin/game/vinto/app/crash/CrashBridge.kt, composeApp/src/jvmTest/kotlin/game/vinto/app/AReportSaysWhereItHappenedTest.kt
 outputs: steps/S-3/report.md
@@ -105,3 +106,10 @@ covers: all
 inputs: task, review.md
 outputs: steps/S-9/report.md
 what: the owner reinstalls Vinto from the App Store on their iPhone. This session removes the worktree `~/sources/vinto-proof-ios-crash` and deletes the branch `proof/ios-crash-frames` (its commit sha kept in the report), `build/proof-export` and `build/proof-sim`
+
+### S-10 The Capture build starts no reporter [agent, opus, high]
+needs: S-2
+covers: E-2
+inputs: task, plan.md, steps/S-2/report.md, iosApp/iosApp/iOSApp.swift, iosApp/iosApp/PhoneReports.swift, iosApp/project.yml
+outputs: steps/S-10/report.md, evidence/S-10-tests.txt
+what: the `builder` agent, in vinto's main checkout. Test first, seen failing: the strongest check that runs here without a device (a Swift test in a target the Capture configuration builds, if one exists, else a Node test over the Swift source and project.yml that pins it), then the fix: `PhoneReports.start()` starts nothing in a build compiled with `CAPTURE` (inside `start` itself, so no caller can miss it). Any Xcode build or test it needs is returned as an exact command for this session to queue, never run by the agent. Small commits naming the step; the report gives the commits, the test and its red and green runs
