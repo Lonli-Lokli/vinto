@@ -36,46 +36,6 @@ import kotlin.test.assertTrue
  */
 class CoalitionHumanMemberTest {
 
-    private var cardCounter = 0
-
-    private fun card(rank: Rank) = testCard(rank, "${rank.serialName}-${cardCounter++}")
-
-    private fun seat(
-        id: String,
-        isHuman: Boolean,
-        ranks: List<Rank>,
-        declared: Map<Int, Rank>? = null,
-        knownPositions: List<Int>? = null,
-    ): PlayerState = testPlayer(
-        id,
-        id,
-        isHuman = isHuman,
-        cards = ranks.map(::card),
-        knownCardPositions = knownPositions ?: if (isHuman) emptyList() else ranks.indices.toList(),
-    ).copy(claims = declared?.map { Claim(id, listOf(it.key), listOf(it.value)) })
-
-    private fun finalRound(
-        players: List<PlayerState>,
-        callerId: String,
-        leaderId: String? = players.firstOrNull { it.isBot && it.id != callerId }?.id,
-        subPhase: GameSubPhase = GameSubPhase.IDLE,
-    ): GameState {
-        val marked = players.map { player ->
-            if (player.id == callerId) {
-                player.copy(isVintoCaller = true)
-            } else {
-                player.copy(coalitionWith = players.map { it.id } - player.id)
-            }
-        }
-        return testState(
-            players = marked,
-            phase = GamePhase.FINAL,
-            subPhase = subPhase,
-            vintoCallerId = callerId,
-            coalitionLeaderId = leaderId,
-        )
-    }
-
     // ------------------------------------------------------------ what the plan may know
 
     @Test
@@ -464,6 +424,15 @@ class CoalitionHumanMemberTest {
             "the Queen should hand the person bot-1's two for certain, not bet on their throw",
         )
     }
+}
+
+/**
+ * The coalition bots as the runner drives them with a person at the table: they never wait on
+ * a nomination, declare once, say what their memory holds, toss only what they have read, and
+ * weigh a suggestion with their own planner. A class of its own beside the plan's rules above,
+ * on the same table.
+ */
+class CoalitionRunnerMannersTest {
 
     // ------------------------------------------------------------ the runner's manners
 
@@ -525,7 +494,7 @@ class CoalitionHumanMemberTest {
             val action = runner.nextAction(state)
             assertTrue(action is GameAction.DeclareCards, "expected $expected to declare, got $action")
             assertEquals(expected, action.payload.playerId)
-            state = (GameEngineFacade.reduce(state, action))
+            state = GameEngineFacade.reduce(state, action)
         }
 
         // Everybody has spoken; the next action is play, not more talk.
@@ -882,4 +851,46 @@ private object GameEngineFacade {
             is game.vinto.engine.ReduceResult.Success -> result.state
             is game.vinto.engine.ReduceResult.Failure -> error("engine refused ${action.type}: ${result.reason}")
         }
+}
+
+// The table both classes deal: a card is named for its rank and a running number, so every
+// card dealt in this file is unique.
+private var cardCounter = 0
+
+private fun card(rank: Rank) = testCard(rank, "${rank.serialName}-${cardCounter++}")
+
+private fun seat(
+    id: String,
+    isHuman: Boolean,
+    ranks: List<Rank>,
+    declared: Map<Int, Rank>? = null,
+    knownPositions: List<Int>? = null,
+): PlayerState = testPlayer(
+    id,
+    id,
+    isHuman = isHuman,
+    cards = ranks.map(::card),
+    knownCardPositions = knownPositions ?: if (isHuman) emptyList() else ranks.indices.toList(),
+).copy(claims = declared?.map { Claim(id, listOf(it.key), listOf(it.value)) })
+
+private fun finalRound(
+    players: List<PlayerState>,
+    callerId: String,
+    leaderId: String? = players.firstOrNull { it.isBot && it.id != callerId }?.id,
+    subPhase: GameSubPhase = GameSubPhase.IDLE,
+): GameState {
+    val marked = players.map { player ->
+        if (player.id == callerId) {
+            player.copy(isVintoCaller = true)
+        } else {
+            player.copy(coalitionWith = players.map { it.id } - player.id)
+        }
+    }
+    return testState(
+        players = marked,
+        phase = GamePhase.FINAL,
+        subPhase = subPhase,
+        vintoCallerId = callerId,
+        coalitionLeaderId = leaderId,
+    )
 }
