@@ -82,9 +82,9 @@ class CoalitionPlannerTest {
             )
         }
 
-        // What the coalition has seen of the caller, **said out loud**. It used to ride on
-        // bot1's private `opponentKnowledge`, which the plan pooled — the one thing the bots
-        // shared that a person had no way to say. A bot declares it now, like anyone else.
+        // What the coalition knows of the caller, here **said out loud**. The bots' moves would
+        // know it as well from any bot member's `opponentKnowledge` (`PlanSight.POOLED`); a claim
+        // is what every picture reads, so it is the channel these tests drive.
         val knownIndices = knownHumanCards ?: caller.cards.indices.toList()
         val told = caller.copy(
             claims = knownIndices.map { Claim(BOT1, listOf(it), listOf(caller.cards[it].rank)) },

@@ -424,6 +424,26 @@ class LocalGameSession(
             conferred = true
         }
 
+        // What a final-round peek showed the person is said aloud before the move that ends it,
+        // with no bot moving in between, so the next bot already plans on it ([peekSaidAloud]).
+        peekSaidAloud(_view.value, action).forEach { play(it) }
+        play(action)?.let { return it }
+
+        val bots = playBots()
+
+        // **The frames before the view.** They are how the screen catches up to it, so handing
+        // them over first means the stage has something to hold the table with before the view
+        // that would jump it past every bot's turn arrives. It narrows a race rather than
+        // closing one — the hold in `CardStage` is what actually closes it, and
+        // `ThinkingAheadTest` is the report both halves answer.
+        if (bots.isNotEmpty()) _frames.trySend(bots)
+        // After the bots, because opening the confer window is something `playBots` decides.
+        _view.value = myView()
+        return null
+    }
+
+    /** One of this seat's own moves: refused, or played, recorded and sent to the screen alone. */
+    private fun play(action: GameAction): String? {
         // Retired moves, refused at the door rather than in the validator — `reduce` validates
         // before it dispatches, so a rule there would refuse the frozen corpus too. The room's
         // door reads the same `retired`.
@@ -494,17 +514,6 @@ class LocalGameSession(
         // `doneConferring` above already emits the bots' turns as a batch of their own, so this
         // is the shape the stream was built for rather than a new one.
         _frames.trySend(seen.toList())
-
-        val bots = playBots()
-
-        // **The frames before the view.** They are how the screen catches up to it, so handing
-        // them over first means the stage has something to hold the table with before the view
-        // that would jump it past every bot's turn arrives. It narrows a race rather than
-        // closing one — the hold in `CardStage` is what actually closes it, and
-        // `ThinkingAheadTest` is the report both halves answer.
-        if (bots.isNotEmpty()) _frames.trySend(bots)
-        // After the bots, because opening the confer window is something `playBots` decides.
-        _view.value = myView()
         return null
     }
 

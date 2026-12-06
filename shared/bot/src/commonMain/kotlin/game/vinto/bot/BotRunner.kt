@@ -27,6 +27,7 @@ import game.vinto.shapes.Rank
 import game.vinto.shapes.SelectActionTargetPayload
 import game.vinto.shapes.SwapCardPayload
 import game.vinto.shapes.TableTalk
+import game.vinto.shapes.TargetType
 import game.vinto.shapes.actorId
 import game.vinto.shapes.believedAt
 import kotlin.random.Random
@@ -122,6 +123,7 @@ class BotRunner(
         state.phase == GamePhase.SCORING -> null
         state.phase == GamePhase.SETUP -> setupAction(state)
         else -> coalitionDeclarationAction(state)
+            ?: peekSaidAloud(state)
             ?: if (state.subPhase == GameSubPhase.TOSS_QUEUE_ACTIVE && state.activeTossIn != null) {
                 tossInAction(state, state.activeTossIn!!)
             } else {
@@ -169,9 +171,11 @@ class BotRunner(
      *    ranks are probably right, the pairing is a coin toss;
      *  - **decayed** — nothing. Silence is a better teammate than a confident guess.
      *
-     * A bot also says what it has seen of **other** hands, the caller's included. That closes
-     * the one thing the bots used to share that a person could not say: the planner pooled
-     * every seat's private sighting of the caller, and now it reads claims like everyone else.
+     * A bot also says what it has seen of **other** hands, the caller's included, so the person
+     * in the coalition hears it too. The bots' own moves read every bot member's sightings pooled,
+     * and the human's only as they declare them (owner, 2026-12-06); everything a bot sends a
+     * person reads only the claims and its own hand ([PlanSight]), so a card a seat saw privately
+     * never travels as words.
      */
     private fun coalitionDeclarationAction(state: GameState): GameAction? {
         if (state.phase != GamePhase.FINAL || state.vintoCallerId == null) return null
@@ -179,6 +183,47 @@ class BotRunner(
         return speakers.firstNotNullOfOrNull { ownHandAction(state, it) }
             ?: speakers.firstNotNullOfOrNull { seenElsewhereAction(state, it) }
             ?: speakers.firstNotNullOfOrNull { contradictionAction(state, it) }
+    }
+
+    /**
+     * A coalition bot ending a look in the final round says first what the look showed: one
+     * `DECLARE_CARDS` per hand it looked into, before the `CONFIRM_PEEK` or the Queen's decision.
+     *
+     * The owner, 2026-12-06: "make sure that every nine or queen during coalition is shared
+     * between all teammates regardless of who made the call, human or bot, and who is listening,
+     * human or bot ... They might use different mechanisms but outcome should be same". A
+     * person's client does the same for their own look (`peekSaidAloud` in `shared/client`).
+     * The bots' moves pooled a bot's sighting already; what this adds is the person beside them,
+     * who hears only claims. [seenElsewhereAction] speaks once a seat, so a Nine aimed later at a
+     * hand the bot had already talked about used to reach no person at all.
+     *
+     * It says the real card, not its memory: the look is happening now. Never before the call,
+     * never from the caller, and nothing it has said already.
+     */
+    private fun peekSaidAloud(state: GameState): GameAction? {
+        val pending = state.pendingAction ?: return null
+        val peeker = state.players.firstOrNull { it.id == pending.playerId } ?: return null
+        if (state.phase != GamePhase.FINAL || state.vintoCallerId == null) return null
+        if (!peeker.isBot || peeker.id == state.vintoCallerId) return null
+        val looks = when (pending.targetType) {
+            TargetType.OWN_CARD, TargetType.OPPONENT_CARD -> 1
+            TargetType.PEEK_THEN_SWAP -> 2
+            TargetType.SWAP_CARDS, TargetType.FORCE_DRAW, TargetType.DECLARE_ACTION, null -> return null
+        }
+        if (pending.targets.size < looks) return null
+        return pending.targets
+            .mapNotNull { target ->
+                val owner = state.players.firstOrNull { it.id == target.playerId }
+                val card = owner?.cards?.getOrNull(target.position) ?: return@mapNotNull null
+                val claim = Claim(peeker.id, listOf(target.position), listOf(card.rank))
+                claim.takeUnless { it in owner.claims.orEmpty() }?.let { owner.id to it }
+            }
+            .groupBy({ it.first }, { it.second })
+            .entries
+            .firstOrNull()
+            ?.let { (owner, claims) ->
+                GameAction.DeclareCards(DeclareCardsPayload(peeker.id, owner, claims))
+            }
     }
 
     /**
@@ -513,7 +558,7 @@ class BotRunner(
             // In the final round the coalition plans its toss-ins together: shed everything
             // the coalition can afford to lose, which is not the same as what this seat would
             // shed for itself.
-            val coalition = buildCoalitionPlanInput(state, player.id)
+            val coalition = planForAMove(state, player)
             val positions = when {
                 barred -> emptyList()
 
@@ -638,7 +683,7 @@ class BotRunner(
      * is the only thing left that moves the game forward.
      */
     private fun turnStartAction(state: GameState, player: PlayerState): GameAction? {
-        val coalition = buildCoalitionPlanInput(state, player.id)
+        val coalition = planForAMove(state, player)
         val wantsDiscard = if (coalition != null) {
             planCoalitionTurnStart(coalition) == CoalitionTurnStart.TAKE_DISCARD
         } else {
@@ -687,7 +732,7 @@ class BotRunner(
         val context = buildContext(state, player)
         val drawnCard = pending.card
 
-        buildCoalitionPlanInput(state, player.id)?.let { coalition ->
+        planForAMove(state, player)?.let { coalition ->
             return coalitionDrawnCardAction(coalition, player, drawnCard)
         }
 
@@ -741,7 +786,7 @@ class BotRunner(
         pending: PendingAction,
     ): GameAction? {
         val selected = pending.targets.size
-        val coalition = buildCoalitionPlanInput(state, player.id)
+        val coalition = planForAMove(state, player)
         val plan = if (coalition != null) {
             planCoalitionActionTargets(coalition, pending.card)
         } else {
@@ -966,6 +1011,19 @@ class BotRunner(
     }
 
     // ---------------------------------------------------------------- context
+
+    /**
+     * The coalition's plan for one of a bot's own moves (turn start, a drawn card, a target, a
+     * toss-in), or `null` outside the final round.
+     *
+     * The one place that pools every bot member's sightings ([PlanSight.POOLED]), so the four
+     * moves cannot drift apart and one test holds them all (`ABotsMoveReadsWhatItsTeammatesSawTest`).
+     * Without it the default spoken picture comes back silently, and a bot peeks a Joker a
+     * teammate watched land (the owner's game, 2026-12-06). Talk, answers and the board never
+     * come here: they are sent to people, and keep the spoken default.
+     */
+    private fun planForAMove(state: GameState, player: PlayerState): CoalitionPlanInput? =
+        buildCoalitionPlanInput(state, player.id, PlanSight.POOLED)
 
     /**
      * What the bot is allowed to see.

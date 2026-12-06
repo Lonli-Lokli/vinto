@@ -159,19 +159,43 @@ internal enum class SearchMode { FULL, GREEDY }
 internal fun Card.toPlanCard() = PlanCard(id = id, rank = rank, value = value, played = played)
 
 /**
+ * Whose sightings a plan may read: the line between what the bots know and what they may say.
+ *
+ * The engine's record of what a seat has seen carries no provenance. A card drawn face up in
+ * front of the table and a Nine peeked before the call look the same in it, and the second must
+ * never reach another person's socket (owner, 2026-12-06). So the pooled picture stays inside
+ * the process: it chooses a bot's own moves, which the table sees as moves and never as words.
+ * Anything sent to a person (table talk, an answer, a step on the board) reads the spoken one.
+ */
+enum class PlanSight {
+    /** Every bot member's sightings, pooled, and the claims: only for the bots' own moves. */
+    POOLED,
+
+    /** The acting seat's own read cards and what the table has been told: for anything sent. */
+    SPOKEN,
+}
+
+/**
  * Builds the planner's input from the authoritative state, or `null` when this is not a
  * coalition final round.
  *
- * What the plan may treat as known is exactly what the table has been **told**, never the real
- * hands: the acting member's own cards where it has actually read them, and what anybody has
- * *said* — about a teammate's hand or the caller's — through `DECLARE_CARDS`. Claims are taken
- * at face value and are only as reliable as the claimant's memory. Everything else rides as a
+ * What the plan may treat as known is what **the coalition** knows, never the real hands, and
+ * it knows two things. First, every card any **bot** in the coalition has seen, as the engine
+ * recorded it: its own read cards (`knownCardPositions`) and what it saw of anybody else's
+ * (`opponentKnowledge`) — a card drawn face up in front of the table, a swap landing, a Nine or
+ * a Queen, before the call or after it. Once Vinto is called the bots share what they know with
+ * their teammates (owner, 2026-12-06), and it is the engine's record, not a bot's memory, so a
+ * bot that would have forgotten a card does not lose it for the team. A public card needs no
+ * one's word, since every seat's record holds it. Second, what anybody has *said* through
+ * `DECLARE_CARDS`, taken at face value and only as reliable as the claimant's memory: the
+ * **human's** way in. What only the human has seen is theirs until they declare it, right or
+ * wrong (owner, 2026-12-06), so their record is never read. Everything else rides as a
  * `rankKnown = false` placeholder carrying the expected value of an unseen card.
  *
- * The caller's cards used to be the exception: the plan pooled every coalition seat's private
- * `opponentKnowledge` of them. That was the one thing the bots shared that a person had no way
- * to say, and it is gone — a bot that has seen one of the caller's cards declares it, and the
- * plan reads the claim like any other. One channel, the same for people and for bots.
+ * This reverses an earlier rule, that a claim was the one channel and a bot's private sighting
+ * stayed out until it was declared. Bots declare from a memory that forgets, so a Joker the
+ * human drew face up in front of everybody stayed unknown to the plan, and a teammate peeked it
+ * three times over (the owner's game of 2026-12-06).
  *
  * A claim need not be exact. An unassigned pair — "these two are a King and an Ace, and I have
  * lost which is which" — prices both positions from its candidates, which is a far tighter
@@ -179,33 +203,57 @@ internal fun Card.toPlanCard() = PlanCard(id = id, rank = rank, value = value, p
  *
  * A wrong claim makes the plan wrong, not the engine: every planner output is position-based,
  * so the real cards move and the line simply fails.
+ *
+ * The pooling is [PlanSight.POOLED] alone, and asked for by name. The default, [PlanSight.SPOKEN],
+ * reads the acting seat's own read cards and the claims, so a caller that forgets to choose
+ * says nothing a seat saw privately.
  */
-fun buildCoalitionPlanInput(state: GameState, actingPlayerId: String): CoalitionPlanInput? {
+fun buildCoalitionPlanInput(
+    state: GameState,
+    actingPlayerId: String,
+    sight: PlanSight = PlanSight.SPOKEN,
+): CoalitionPlanInput? {
     val callerId = state.vintoCallerId ?: return null
     if (state.phase != GamePhase.FINAL || actingPlayerId == callerId) return null
     val caller = state.players.firstOrNull { it.id == callerId } ?: return null
 
     val coalitionSeats = state.players.filter { it.id != callerId }
 
-    // What the **coalition** has said about the caller's hand, and nothing else.
+    // The card at `ownerId`'s `position`, if a seat this plan may read has seen it there.
+    // Pooled, every bot member: once Vinto is called the bots share with their teammates, and a
+    // person shares by declaring, so the human's record is never read. Spoken, only the acting
+    // seat's own hand, which is what it may say aloud.
+    val readers = when (sight) {
+        PlanSight.POOLED -> coalitionSeats.filter { it.isBot }
+        PlanSight.SPOKEN -> coalitionSeats.filter { it.id == actingPlayerId }
+    }
+    fun coalitionSaw(ownerId: String, position: Int): Card? {
+        if (sight == PlanSight.SPOKEN && ownerId != actingPlayerId) return null
+        for (member in readers) {
+            if (member.id == ownerId && position in member.knownCardPositions) {
+                return member.cards.getOrNull(position)
+            }
+            member.opponentKnowledge?.get(ownerId)?.knownCards?.get(position)?.let { return it }
+        }
+        return null
+    }
+
+    // What the coalition has seen of the caller's hand, else what it has said of it; null
+    // where it has neither.
     //
     // The speaker filter is load-bearing and was missing: the validator lets the caller claim
     // their own cards — bluffing is legitimate, and the reveal is what settles it — so without
     // this a caller could tell the coalition their hand was thirty, and pull ranks out of the
     // draw distribution by naming them. A bluff is for the other players to weigh, never an
     // input to their planner.
-    val callerBelief = caller.cards.indices.map { position ->
-        believedAt(caller, position).let { believed ->
-            believed.copy(sources = believed.sources.filter { it.by != callerId })
-        }
-    }.map { believed ->
-        if (believed.sources.isEmpty()) {
-            Believed(ALL_RANKS.toSet(), disputed = false, sources = emptyList())
-        } else {
-            believed
-        }
+    val callerBelief: List<Believed?> = caller.cards.indices.map { position ->
+        coalitionSaw(callerId, position)
+            ?.let { seen -> Believed(setOf(seen.rank), disputed = false, sources = emptyList()) }
+            ?: believedAt(caller, position)
+                .let { believed -> believed.copy(sources = believed.sources.filter { it.by != callerId }) }
+                .takeIf { it.sources.isNotEmpty() }
     }
-    val callerKnownValues = callerBelief.filter { it.sources.isNotEmpty() }.map { it.value }
+    val callerKnownValues = callerBelief.filterNotNull().map { it.value }
     val callerUnknownCount = caller.cards.size - callerKnownValues.size
 
     // Anything the plan treats as seen is no longer a possible draw — and only that. Counting
@@ -218,10 +266,9 @@ fun buildCoalitionPlanInput(state: GameState, actingPlayerId: String): Coalition
     for (seat in coalitionSeats) {
         seat.cards.indices.forEach { position ->
             val believed = believedAt(seat, position)
+            val seen = coalitionSaw(seat.id, position)
             when {
-                // Its own read card is ground truth to the acting member alone.
-                seat.id == actingPlayerId && position in seat.knownCardPositions ->
-                    consume(seat.cards[position].rank)
+                seen != null -> consume(seen.rank)
 
                 // A claim narrow enough to name takes that rank out of the deck. A pair whose
                 // order is lost still names both cards between them, so both come out.
@@ -232,7 +279,7 @@ fun buildCoalitionPlanInput(state: GameState, actingPlayerId: String): Coalition
         }
     }
     callerBelief.forEach { believed ->
-        if (believed.rankKnown) consume(believed.candidates.single())
+        if (believed?.rankKnown == true) consume(believed.candidates.single())
     }
     state.discardPile.cards.forEach { consume(it.rank) }
     state.pendingAction?.card?.let { consume(it.rank) }
@@ -271,18 +318,19 @@ fun buildCoalitionPlanInput(state: GameState, actingPlayerId: String): Coalition
     )
 
     val members = coalitionSeats.map { seat ->
-        val cards = seat.cards.mapIndexed { position, card ->
+        val cards = seat.cards.indices.map { position ->
             val believed = believedAt(seat, position)
+            val seen = coalitionSaw(seat.id, position)
             when {
-                // The acting member's own read cards are ground truth — to it alone. Named to
-                // the table only where it has declared that same rank.
-                seat.id == actingPlayerId && position in seat.knownCardPositions ->
-                    card.toPlanCard().copy(
-                        named = believed.rankKnown && believed.candidates.single() == card.rank,
-                    )
+                // A card some member has seen is the coalition's: the owner's own read card,
+                // or one a teammate drew in front of the table or peeked with a Nine or Queen.
+                // Named to the table only where the table's account of it is that same rank.
+                seen != null -> seen.toPlanCard().copy(
+                    named = believed.rankKnown && believed.candidates.single() == seen.rank,
+                )
 
-                // A standing public claim counts wherever it has not read the card itself: a
-                // Queen swap carries a teammate's claim onto a card its new owner never saw.
+                // A standing public claim counts wherever nobody has seen the card: a Queen swap
+                // carries a teammate's claim onto a card its new owner never saw.
                 believed.sources.isNotEmpty() -> claimedCard(seat.id, position, believed)
 
                 else -> unknownCard(seat.id, position)
