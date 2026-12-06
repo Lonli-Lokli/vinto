@@ -1,0 +1,39 @@
+---
+id: vinto/coalition-ignores-human-toss-in
+title: Coalition bots never set up a human teammate's toss-in
+written: 2026-12-06
+quad-damage: no
+---
+
+## Who raised it
+> Coalition with mods is stupid, bots were making wrong things if no plan specified. For example after I got joker the best outcome was to swap for 6 so I can toss in and leave only joker. Or next could use queen and steel my joker again
+
+owner, 2026-12-06, session 56babde8-df4f-4090-ba6c-9e1436a9a373
+
+## Why
+In the final round a coalition bot will not discard a card whose rank a human teammate holds and can toss in, even
+when that toss-in wins the round outright, because the planner models a human member as never tossing anything. To
+see it: the owner's solo game (moderate, seed 1941468899, reported from the settings on 2026-12-06), final round
+after Dune called on 2+2+A = 5. The owner drew a Joker and kept it, holding 6 + Joker = 5. Ember drew a 3 holding
+6, 6, A, 9, all four ranks known to it, and the owner's 6 known to every seat. Swapping the 3 over a 6 lets the
+owner toss in their 6 and finish on −1, a certain win. Ember swapped over the 9 instead and spent the peek on the
+owner's Joker, which it already knew. The coalition still won, only because Tide's Queen then took Ember's Ace.
+
+## What was found
+- the recording: actions 168 (Dune calls) to 207; Ember's turn is 182-185 (`SWAP_CARD` position 3 declaring 9, then a peek at human-1 position 1); Tide tosses three 9s and peeks the same known Joker three times (187-195), then swaps its 5 for Ember's Ace with the Queen (199-205) [file /Users/volha/.claude/uploads/56babde8-df4f-4090-ba6c-9e1436a9a373/145d78a8-System_UI_shared_text.txt]
+- Ember's own claims before its turn name its 6 at position 1, its A and its 9, the owner's 6 at position 0, and all three of Dune's cards (2, 2, A), so its plan had every number it needed [file /Users/volha/.claude/uploads/56babde8-df4f-4090-ba6c-9e1436a9a373/145d78a8-System_UI_shared_text.txt]
+- `resolveTossIn` skips every member that is not a bot (`if (!memberIsBot[member]) continue`), documented as "Human members are left alone: the planner does not get to decide their turns for them", so a discard that only a human can match scores nothing in the search [file shared/bot/src/commonMain/kotlin/game/vinto/bot/CoalitionSearch.kt]
+- the planner is expectimax over the coalition's pooled hands, recomputed at every decision, not MCTS, so the change is local to how a toss-in window resolves [file shared/bot/src/commonMain/kotlin/game/vinto/bot/CoalitionPlanner.kt]
+- the human's turn is the plan's to talk about, never to control (owner's earlier rule: the plan is information only and speaks only of known cards) [file /Users/volha/.claude/projects/-Users-volha-sources-vinto/memory/plan-is-talk-not-control.md]
+
+## Questions
+1. Should the planner count on a human teammate tossing in a card whose rank that human has seen and the coalition has been told?
+   Proposed: yes, as likely rather than certain: in `resolveTossIn` a human member sheds a card whose rank is known both to the plan and to that human (peeked, or declared to the table), weighted by a probability below 1 (0.8) so a line that depends on the human is still preferred only when it wins clearly. It is still the human's choice; the bot only makes the discard.
+2. Should the bot say so, so the human knows to throw?
+   Proposed: yes, through the plan's existing talk: when a bot discards to set up a human's toss-in, the coalition's message names the rank ("discarding a 6 for your 6"), which is information and stays within the plan-is-talk rule. If the strings are new they go through the translate-game skill.
+3. Every difficulty, or the stronger bots only?
+   Proposed: every difficulty, using only what that bot remembers; forgetting stays the ladder, but a moderate bot that holds both facts and ignores them reads as a fault, not as weaker play.
+4. Also fix the wasted peeks (a peek at a card every coalition member already knows, three times in a row by Tide)?
+   Proposed: yes, in the same task: when no peek target is unknown to the coalition, the planner should prefer swapping or discarding the action card unused, and it should never peek the same known card twice in one window; one test each.
+5. Done when?
+   Proposed: a `shared/bot` test built from this game's final-round state, Ember to move with the 3 in hand, picks the swap over a 6 (red on master first); a second test where the human's card is unknown to the human keeps today's choice; `SelfPlayGateDeepTest` and the coalition suites stay green; the bot-strength tournament (`-Ptournament`) shows no loss for the coalition side.
