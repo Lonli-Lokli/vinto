@@ -1,0 +1,147 @@
+S-1 evidence: the shared Apple symbol check in gulnya (vinto/ios-crash-frames-have-no-lines)
+
+== 1. Failing first: node --test tools/check-apple-symbols.test.mjs, before tools/check-apple-symbols.mjs existed
+node:internal/modules/esm/resolve:271
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/volha/sources/gulnya/tools/check-apple-symbols.mjs' imported from /Users/volha/sources/gulnya/tools/check-apple-symbols.test.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:992:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+    at #resolve (node:internal/modules/esm/loader:683:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:253:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///Users/volha/sources/gulnya/tools/check-apple-symbols.mjs'
+}
+
+Node.js v24.18.0
+✖ tools/check-apple-symbols.test.mjs (64.47575ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 72.633625
+
+✖ failing tests:
+
+test at tools/check-apple-symbols.test.mjs:1:1
+✖ tools/check-apple-symbols.test.mjs (64.47575ms)
+  'test failed'
+exit 1
+
+== 1b. Failing first, against asilak's check copied verbatim (c54c9fa9d): the two new rules fail, everything
+==     else (Vinto's recorded case included) already holds. Summary lines and the two failures; the second
+==     failure's dump of asilak's source is cut after its first lines.
+✔ Vinto 1.5 (694), recorded: refuses the app, whose id holds only its executable in Sentry (33.384459ms)
+✔ 1191 iOS, recorded: refuses the app, the watch app, the complication and the Swift library (5.523208ms)
+✔ 1191 Mac, recorded: refuses both app slices and the three Swift library slices (2.9385ms)
+✔ 1074 (hand-built from design.md D1): refuses only the two Swift library slices (1.306416ms)
+✔ 1074 with the library's symbol table present (hand-built): passes, a library needs no dSYM (0.931541ms)
+✔ the app with no dSYM in the archive (hand-built) is refused even though Sentry has a debug file (0.810958ms)
+✔ an extension or the watch app with no dSYM (hand-built) is refused like the app (1.255333ms)
+✔ a product binary that prints no debug id (hand-built) is refused by name (0.974916ms)
+✔ Sentry answering 401 (hand-built) refuses at once, with no retry (0.363666ms)
+✔ Sentry timing out or answering 5xx (hand-built) refuses at once (0.573708ms)
+✔ a slice Sentry lists nothing for is asked again for about half a minute, then refused (1.179083ms)
+✔ a slice whose executable is listed before its debug file is asked again, and passes once it appears (0.581083ms)
+✔ a slice with only its executable in Sentry for the whole window is refused after half a minute (1.147708ms)
+✔ the app with no dSYM in the archive is refused without waiting: Sentry cannot change that (0.459041ms)
+✔ it only reads: every call is a GET to the dsyms listing, every slice asked, with the token as a bearer (1.3335ms)
+✔ one line per slice (verdict, arch, debug id, path, dSYM, Sentry) and a summary line (1.721333ms)
+✔ the slices come from every Mach-O under the app and every dSYM's DWARF file (6.575458ms)
+✔ Sentry's org, project and token come from the environment, else ~/.sentryclirc, never a default (0.573667ms)
+✖ no project in the environment or the rc is refused, naming where to set it, and no app is assumed (0.581333ms)
+✖ nothing below the check's header names one app: no app's project, org, script or archive (1.091459ms)
+✔ run through a symlinked repo path, the command line still runs: a missing archive exits non-zero (67.586542ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 19
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 227.94725
+
+✖ failing tests:
+
+test at tools/check-apple-symbols.test.mjs:325:1
+✖ no project in the environment or the rc is refused, naming where to set it, and no app is assumed (0.581333ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /asilak|sentry-env\.sh/i. Input:
+  
+  'no Sentry project: set SENTRY_PROJECT (. Scripts/sentry-env.sh ios) or ~/.sentryclirc'
+  
+      at TestContext.<anonymous> (file:///Users/volha/sources/gulnya/tools/check-apple-symbols.test.mjs:339:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'no Sentry project: set SENTRY_PROJECT (. Scripts/sentry-env.sh ios) or ~/.sentryclirc',
+    expected: /asilak|sentry-env\.sh/i,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tools/check-apple-symbols.test.mjs:342:1
+✖ nothing below the check's header names one app: no app's project, org, script or archive (1.091459ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /asilak|vinto|echo-xl|sentry-env\.sh|Scripts\//i. Input:
+  
+  '\n' +
+    'import { execFileSync } from "node:child_process";\n' +
+    'import { closeSync, openSync, readdirSync, readFileSync, readSync, realpathSync, statSync } from "node:fs";\n' +
+    'import { homedir } from "node:os";\n' +
+    'import { basename, posix } from "node:path";\n' +
+  [... asilak's source, as the assertion's input, cut ...]
+exit 1
+
+== 2. Green: node --test tools/check-apple-symbols.test.mjs, with the check in place
+✔ Vinto 1.5 (694), recorded: refuses the app, whose id holds only its executable in Sentry (21.350708ms)
+✔ 1191 iOS, recorded: refuses the app, the watch app, the complication and the Swift library (5.997042ms)
+✔ 1191 Mac, recorded: refuses both app slices and the three Swift library slices (2.277833ms)
+✔ 1074 (hand-built from design.md D1): refuses only the two Swift library slices (1.106ms)
+✔ 1074 with the library's symbol table present (hand-built): passes, a library needs no dSYM (0.909583ms)
+✔ the app with no dSYM in the archive (hand-built) is refused even though Sentry has a debug file (0.632084ms)
+✔ an extension or the watch app with no dSYM (hand-built) is refused like the app (1.001167ms)
+✔ a product binary that prints no debug id (hand-built) is refused by name (0.405458ms)
+✔ Sentry answering 401 (hand-built) refuses at once, with no retry (0.328875ms)
+✔ Sentry timing out or answering 5xx (hand-built) refuses at once (0.582041ms)
+✔ a slice Sentry lists nothing for is asked again for about half a minute, then refused (1.329292ms)
+✔ a slice whose executable is listed before its debug file is asked again, and passes once it appears (0.659792ms)
+✔ a slice with only its executable in Sentry for the whole window is refused after half a minute (1.215416ms)
+✔ the app with no dSYM in the archive is refused without waiting: Sentry cannot change that (0.47625ms)
+✔ it only reads: every call is a GET to the dsyms listing, every slice asked, with the token as a bearer (2.207084ms)
+✔ one line per slice (verdict, arch, debug id, path, dSYM, Sentry) and a summary line (2.165459ms)
+✔ the slices come from every Mach-O under the app and every dSYM's DWARF file (5.695084ms)
+✔ Sentry's org, project and token come from the environment, else ~/.sentryclirc, never a default (0.630084ms)
+✔ no project in the environment or the rc is refused, naming where to set it, and no app is assumed (0.131542ms)
+✔ nothing below the check's header names one app: no app's project, org, script or archive (0.537667ms)
+✔ run through a symlinked repo path, the command line still runs: a missing archive exits non-zero (51.278291ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 176.24825
+exit 0
+
+== 3. The real check, GET only, on Vinto's existing archive (1.5 (694), archived 2026-10-13):
+==    SENTRY_ORG=echo-xl SENTRY_PROJECT=vinto node ~/sources/gulnya/tools/check-apple-symbols.mjs \
+==      ~/sources/vinto/build/Vinto.xcarchive    (token from ~/.sentryclirc; started at the time below)
+2026-12-06T21:34:48Z
+short  arm64  3f025f28-b359-350f-b2fc-78f92d3866a3  Vinto.app/Vinto  dSYM: yes  Sentry: exe: symtab+unwind  (no debug file in Sentry)
+Vinto.xcarchive: 1 slices, 0 ok, 1 short: refused
+exit 1
