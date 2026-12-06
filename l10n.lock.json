@@ -703,7 +703,9 @@
       "card_help_queen": "d64a21b7c1",
       "card_help_king": "bf7ff894d7",
       "card_help_ace": "8473ef4ae3",
-      "card_help_joker": "2cbcd1357f"
+      "card_help_joker": "2cbcd1357f",
+      "table_round_coalition_won": "4064c38211",
+      "table_round_coalition_lost": "4d9709ac0e"
     },
     "app:composeApp/src/commonMain/composeResources/values-be/strings.xml": {
       "app_name": "3703b52ef3",
@@ -1406,7 +1408,9 @@
       "card_help_queen": "d64a21b7c1",
       "card_help_king": "bf7ff894d7",
       "card_help_ace": "8473ef4ae3",
-      "card_help_joker": "2cbcd1357f"
+      "card_help_joker": "2cbcd1357f",
+      "table_round_coalition_won": "4064c38211",
+      "table_round_coalition_lost": "4d9709ac0e"
     },
     "app:composeApp/src/commonMain/composeResources/values-bn/strings.xml": {
       "app_name": "3703b52ef3",
@@ -2109,7 +2113,9 @@
       "card_help_queen": "d64a21b7c1",
       "card_help_king": "bf7ff894d7",
       "card_help_ace": "8473ef4ae3",
-      "card_help_joker": "2cbcd1357f"
+      "card_help_joker": "2cbcd1357f",
+      "table_round_coalition_won": "4064c38211",
+      "table_round_coalition_lost": "4d9709ac0e"
     },
     "app:composeApp/src/commonMain/composeResources/values-de/strings.xml": {
       "app_name": "3703b52ef3",
@@ -2812,7 +2818,9 @@
       "card_help_queen": "d64a21b7c1",
       "card_help_king": "bf7ff894d7",
       "card_help_ace": "8473ef4ae3",
-      "card_help_joker": "2cbcd1357f"
+      "card_help_joker": "2cbcd1357f",
+      "table_round_coalition_won": "4064c38211",
+      "table_round_coalition_lost": "4d9709ac0e"
     },
     "app:composeApp/src/commonMain/composeResources/values-es/strings.xml": {
       "app_name": "3703b52ef3",
@@ -3515,7 +3523,9 @@
       "card_help_queen": "d64a21b7c1",
       "card_help_king": "bf7ff894d7",
       "card_help_ace": "8473ef4ae3",
-      "card_help_joker": "2cbcd1357f"
+      "card_help_joker": "2cbcd1357f",
+      "table_round_coalition_won": "4064c38211",
+      "table_round_coalition_lost": "4d9709ac0e"
     },
     "app:composeApp/src/commonMain/composeResources/values-fr/strings.xml": {
       "app_name": "3703b52ef3",
@@ -4218,7 +4228,9 @@
       "card_help_queen": "d64a21b7c1",
       "card_help_king": "bf7ff894d7",
       "card_help_ace": "8473ef4ae3",
-      "card_help_joker": "2cbcd1357f"
+      "card_help_joker": "2cbcd1357f",
+      "table_round_coalition_won": "4064c38211",
+      "table_round_coalition_lost": "4d9709ac0e"
     },
     "app:composeApp/src/commonMain/composeResources/values-he/strings.xml": {
       "app_name": "3703b52ef3",
@@ -4921,7 +4933,9 @@
       "card_help_queen": "d64a21b7c1",
       "card_help_king": "bf7ff894d7",
       "card_help_ace": "8473ef4ae3",
-      "card_help_joker": "2cbcd1357f"
+      "card_help_joker": "2cbcd1357f",
+      "table_round_coalition_won": "4064c38211",
+      "table_round_coalition_lost": "4d9709ac0e"
     },
     "app:composeApp/src/commonMain/composeResources/values-hi/strings.xml": {
       "app_name": "3703b52ef3",
@@ -5624,7 +5638,9 @@
       "card_help_queen": "d64a21b7c1",
       "card_help_king": "bf7ff894d7",
       "card_help_ace": "8473ef4ae3",
-      "card_help_joker": "2cbcd1357f"
+      "card_help_joker": "2cbcd1357f",
+      "table_round_coalition_won": "4064c38211",
+      "table_round_coalition_lost": "4d9709ac0e"
     },
     "app:composeApp/src/commonMain/composeResources/values-id/strings.xml": {
       "app_name": "3703b52ef3",
@@ -6327,7 +6343,9 @@
       "card_help_queen": "d64a21b7c1",
       "card_help_king": "bf7ff894d7",
       "card_help_ace": "8473ef4ae3",
-      "card_help_joker": "2cbcd1357f"
+      "card_help_joker": "2cbcd1357f",
+      "table_round_coalition_won": "4064c38211",
+      "table_round_coalition_lost": "4d9709ac0e"
     },
     "app:composeApp/src/commonMain/composeResources/values-it/strings.xml": {
       "app_name": "3703b52ef3",
@@ -7030,7 +7048,9 @@
       "card_help_queen": "d64a21b7c1",
       "card_help_king": "bf7ff894d7",
       "card_help_ace": "8473ef4ae3",
-      "card_help_joker": "2cbcd1357f"
+      "card_help_joker": "2cbcd1357f",
+      "table_round_coalition_won": "4064c38211",
+      "table_round_coalition_lost": "4d9709ac0e"
     },
     "app:composeApp/src/commonMain/composeResources/values-ja/strings.xml": {
       "app_name": "3703b52ef3",
@@ -7733,7 +7753,9 @@
       "card_help_queen": "d64a21b7c1",
       "card_help_king": "bf7ff894d7",
       "card_help_ace": "8473ef4ae3",
-      "card_help_joker": "2cbcd1357f"
+      "card_help_joker": "2cbcd1357f",
+      "table_round_coalition_won": "4064c38211",
+      "table_round_coalition_lost": "4d9709ac0e"
     },
     "app:composeApp/src/commonMain/composeResources/values-ko/strings.xml": {
       "app_name": "3703b52ef3",
@@ -8436,7 +8458,9 @@
       "card_help_queen": "d64a21b7c1",
       "card_help_king": "bf7ff894d7",
       "card_help_ace": "8473ef4ae3",
-      "card_help_joker": "2cbcd1357f"
+      "card_help_joker": "2cbcd1357f",
+      "table_round_coalition_won": "4064c38211",
+      "table_round_coalition_lost": "4d9709ac0e"
     },
     "app:composeApp/src/commonMain/composeResources/values-pl/strings.xml": {
       "app_name": "3703b52ef3",
@@ -9139,7 +9163,9 @@
       "card_help_queen": "d64a21b7c1",
       "card_help_king": "bf7ff894d7",
       "card_help_ace": "8473ef4ae3",
-      "card_help_joker": "2cbcd1357f"
+      "card_help_joker": "2cbcd1357f",
+      "table_round_coalition_won": "4064c38211",
+      "table_round_coalition_lost": "4d9709ac0e"
     },
     "app:composeApp/src/commonMain/composeResources/values-pt/strings.xml": {
       "app_name": "3703b52ef3",
@@ -9842,7 +9868,9 @@
       "card_help_queen": "d64a21b7c1",
       "card_help_king": "bf7ff894d7",
       "card_help_ace": "8473ef4ae3",
-      "card_help_joker": "2cbcd1357f"
+      "card_help_joker": "2cbcd1357f",
+      "table_round_coalition_won": "4064c38211",
+      "table_round_coalition_lost": "4d9709ac0e"
     },
     "app:composeApp/src/commonMain/composeResources/values-ru/strings.xml": {
       "app_name": "3703b52ef3",
@@ -10545,7 +10573,9 @@
       "card_help_queen": "d64a21b7c1",
       "card_help_king": "bf7ff894d7",
       "card_help_ace": "8473ef4ae3",
-      "card_help_joker": "2cbcd1357f"
+      "card_help_joker": "2cbcd1357f",
+      "table_round_coalition_won": "4064c38211",
+      "table_round_coalition_lost": "4d9709ac0e"
     },
     "app:composeApp/src/commonMain/composeResources/values-tr/strings.xml": {
       "app_name": "3703b52ef3",
@@ -11248,7 +11278,9 @@
       "card_help_queen": "d64a21b7c1",
       "card_help_king": "bf7ff894d7",
       "card_help_ace": "8473ef4ae3",
-      "card_help_joker": "2cbcd1357f"
+      "card_help_joker": "2cbcd1357f",
+      "table_round_coalition_won": "4064c38211",
+      "table_round_coalition_lost": "4d9709ac0e"
     },
     "app:composeApp/src/commonMain/composeResources/values-uk/strings.xml": {
       "app_name": "3703b52ef3",
@@ -11951,7 +11983,9 @@
       "card_help_queen": "d64a21b7c1",
       "card_help_king": "bf7ff894d7",
       "card_help_ace": "8473ef4ae3",
-      "card_help_joker": "2cbcd1357f"
+      "card_help_joker": "2cbcd1357f",
+      "table_round_coalition_won": "4064c38211",
+      "table_round_coalition_lost": "4d9709ac0e"
     },
     "app:composeApp/src/commonMain/composeResources/values-ur/strings.xml": {
       "app_name": "3703b52ef3",
@@ -12654,7 +12688,9 @@
       "card_help_queen": "d64a21b7c1",
       "card_help_king": "bf7ff894d7",
       "card_help_ace": "8473ef4ae3",
-      "card_help_joker": "2cbcd1357f"
+      "card_help_joker": "2cbcd1357f",
+      "table_round_coalition_won": "4064c38211",
+      "table_round_coalition_lost": "4d9709ac0e"
     },
     "app:composeApp/src/commonMain/composeResources/values-zh/strings.xml": {
       "app_name": "3703b52ef3",
@@ -13357,7 +13393,9 @@
       "card_help_queen": "d64a21b7c1",
       "card_help_king": "bf7ff894d7",
       "card_help_ace": "8473ef4ae3",
-      "card_help_joker": "2cbcd1357f"
+      "card_help_joker": "2cbcd1357f",
+      "table_round_coalition_won": "4064c38211",
+      "table_round_coalition_lost": "4d9709ac0e"
     },
     "listing:fastlane/metadata/android/ar": {
       "title": "3703b52ef3",
