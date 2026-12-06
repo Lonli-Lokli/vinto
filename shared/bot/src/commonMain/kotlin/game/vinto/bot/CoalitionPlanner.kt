@@ -1,5 +1,6 @@
 package game.vinto.bot
 
+import game.vinto.engine.isBarredFromTossIn
 import game.vinto.shapes.ALL_RANKS
 import game.vinto.shapes.Believed
 import game.vinto.shapes.Card
@@ -48,9 +49,27 @@ data class PlanCard(
      * an unusable rank.
      */
     val rankKnown: Boolean = true,
+    /**
+     * Whether [rank] has been named to the whole table through a claim, so a person holding
+     * the card knows it as well as the plan does. Narrower than [rankKnown]: a card a
+     * simulated peek turns up, or a bot's own read card nobody has declared, is known to the
+     * plan and named to nobody. Only a human member's throws read it — the plan counts on a
+     * person matching a card only when they have been told what it is.
+     */
+    val named: Boolean = false,
 )
 
-data class CoalitionMember(val id: String, val isBot: Boolean, val cards: List<PlanCard>)
+/**
+ * One coalition seat. [canTossIn] is false once the engine has barred the seat from toss-ins
+ * for the rest of the final round (`isBarredFromTossIn`), so the plan does not count on a
+ * throw the validator would refuse.
+ */
+data class CoalitionMember(
+    val id: String,
+    val isBot: Boolean,
+    val cards: List<PlanCard>,
+    val canTossIn: Boolean = true,
+)
 
 data class CoalitionPlanInput(
     val vintoCallerId: String,
@@ -123,6 +142,17 @@ internal const val SCORE_TIE_EPS = 0.001
 
 /** A toss-in cascade this deep has stopped converging; stop rather than loop. */
 internal const val MAX_TOSS_IN_ROUNDS = 6
+
+/**
+ * How far the plan counts on a human teammate throwing a card the table has named into a
+ * window it matches. Below one because it is their choice, and the plan only makes the
+ * discard: a line that needs them is taken when it wins clearly, not on a tie with one that
+ * does not.
+ */
+internal const val HUMAN_TOSS_PROBABILITY = 0.8
+
+/** A human's throw, or not: the two branches [HUMAN_TOSS_PROBABILITY] splits a window into. */
+internal const val HUMAN_TOSS_BRANCHES = 2
 
 internal enum class SearchMode { FULL, GREEDY }
 
@@ -237,15 +267,19 @@ fun buildCoalitionPlanInput(state: GameState, actingPlayerId: String): Coalition
         value = believed.value,
         played = false,
         rankKnown = believed.rankKnown,
+        named = believed.rankKnown,
     )
 
     val members = coalitionSeats.map { seat ->
         val cards = seat.cards.mapIndexed { position, card ->
             val believed = believedAt(seat, position)
             when {
-                // The acting member's own read cards are ground truth — to it alone.
+                // The acting member's own read cards are ground truth — to it alone. Named to
+                // the table only where it has declared that same rank.
                 seat.id == actingPlayerId && position in seat.knownCardPositions ->
-                    card.toPlanCard()
+                    card.toPlanCard().copy(
+                        named = believed.rankKnown && believed.candidates.single() == card.rank,
+                    )
 
                 // A standing public claim counts wherever it has not read the card itself: a
                 // Queen swap carries a teammate's claim onto a card its new owner never saw.
@@ -254,7 +288,7 @@ fun buildCoalitionPlanInput(state: GameState, actingPlayerId: String): Coalition
                 else -> unknownCard(seat.id, position)
             }
         }
-        CoalitionMember(seat.id, seat.isBot, cards)
+        CoalitionMember(seat.id, seat.isBot, cards, canTossIn = !isBarredFromTossIn(state, seat.id))
     }
 
     // Whoever is still to play between here and the caller. A toss-in window suspends the

@@ -21,6 +21,7 @@ internal class CoalitionSearch(input: CoalitionPlanInput) {
 
     private val memberIds: List<String> = input.members.map { it.id }
     private val memberIsBot: List<Boolean> = input.members.map { it.isBot }
+    private val memberCanToss: List<Boolean> = input.members.map { it.canTossIn }
     private val queue: List<Int>
 
     private val winProbCache = mutableMapOf<Int, Double>()
@@ -295,10 +296,12 @@ internal class CoalitionSearch(input: CoalitionPlanInput) {
      * The toss-in window after cards of these ranks hit the pile.
      *
      * Every coalition *bot* sheds what matches, and a tossed Jack, Queen or King plays its
-     * action on the way out — which can open a further window. Human members are left alone:
-     * the planner does not get to decide their turns for them.
+     * action on the way out — which can open a further window. With [humansToss], a human
+     * member sheds too, by [humanThrows]: only a card the table has named, and only while the
+     * engine still lets them throw. Whatever action it carries is theirs to play, so the plan
+     * does not play it for them. [afterDiscard] decides how far to count on that.
      */
-    private fun resolveTossIn(hands: Hands, ranks: List<Rank>): TossInOutcome {
+    private fun resolveTossIn(hands: Hands, ranks: List<Rank>, humansToss: Boolean = false): TossInOutcome {
         val active = ranks.toMutableSet()
         var current = hands
         var tossedAny = false
@@ -311,12 +314,15 @@ internal class CoalitionSearch(input: CoalitionPlanInput) {
             var changed = false
 
             for (member in current.indices) {
-                if (!memberIsBot[member]) continue
+                val isBot = memberIsBot[member]
+                if (!isBot && !humansToss) continue
                 val hand = current[member]
-                val tossed = hand.filter { it.rank in active && shouldTossCard(it) }
+                val tossed = hand.filter {
+                    it.rank in active && if (isBot) shouldTossCard(it) else humanThrows(member, it)
+                }
                 if (tossed.isEmpty()) continue
 
-                tossed.filter { it.rank in COALITION_ACTION_RANKS }.forEach { tossedActions += it.rank }
+                if (isBot) tossedActions += tossed.map { it.rank }.filter { it in COALITION_ACTION_RANKS }
                 afterRound[member] = hand - tossed.toSet()
                 changed = true
             }
@@ -342,10 +348,31 @@ internal class CoalitionSearch(input: CoalitionPlanInput) {
     }
 
     /**
+     * Whether the plan may count on a human member throwing [card] into a window it matches.
+     *
+     * Only a card named to the table: the plan knows the cards a simulated peek turns up, and
+     * a bot's own card a simulated swap hands over, and the person knows neither. And never
+     * once the engine has barred the seat for the rest of the round, where the throw is not a
+     * choice they could make at all.
+     */
+    private fun humanThrows(member: Int, card: PlanCard): Boolean =
+        memberCanToss[member] && card.named && shouldTossCard(card)
+
+    /**
      * A card lands on the pile, the window opens, and this is what is left afterwards.
      *
      * If anything was tossed on top, the discarded card is buried and the next member can no
      * longer take it — which is why [SimpleOutcome.discardTop] goes to null.
+     *
+     * A human teammate who holds a card of the rank, named to the table, can match it unless
+     * the engine has barred them for the round, and a discard that sets that up is often the
+     * best play in the round (reported 2026-12-06: a bot would not put a six down for a person
+     * holding a named six and a Joker). It is still their choice, so it is a chance rather
+     * than a certainty: the window ends with their throw at [HUMAN_TOSS_PROBABILITY] and
+     * without it otherwise, and both the shortlist ([SimpleOutcome.tossSplit]) and the
+     * lookahead ([SimpleOutcome.alternatives]) average the two. Where the human's throw is the
+     * likely branch the card is buried, so the outcome's [SimpleOutcome.hands] and its discard
+     * top are that branch's.
      */
     private fun afterDiscard(
         hands: Hands,
@@ -353,10 +380,24 @@ internal class CoalitionSearch(input: CoalitionPlanInput) {
         played: Boolean,
         tossRanks: List<Rank>,
     ): SimpleOutcome {
-        val resolved = resolveTossIn(hands, tossRanks)
+        val bots = resolveTossIn(hands, tossRanks)
+        val withHumans =
+            if (memberIsBot.all { it }) bots else resolveTossIn(hands, tossRanks, humansToss = true)
+        if (withHumans.hands == bots.hands) {
+            return SimpleOutcome(
+                hands = bots.hands,
+                discardTop = if (bots.tossed) null else discarded.copy(played = played),
+            )
+        }
+        val split = listOf(
+            HUMAN_TOSS_PROBABILITY to withHumans.hands,
+            1.0 - HUMAN_TOSS_PROBABILITY to bots.hands,
+        )
         return SimpleOutcome(
-            hands = resolved.hands,
-            discardTop = if (resolved.tossed) null else discarded.copy(played = played),
+            hands = withHumans.hands,
+            discardTop = null,
+            alternatives = split,
+            tossSplit = split,
         )
     }
 
@@ -368,12 +409,12 @@ internal class CoalitionSearch(input: CoalitionPlanInput) {
     ): List<ActionOutcome> = when (card.rank) {
         Rank.KING -> enumerateKingTargets(hands, mode).map { king ->
             val after = afterDiscard(king.hands, card, played = true, tossRanks = king.tossRanks)
-            ActionOutcome(after.hands, after.discardTop, king.plan)
+            ActionOutcome(after.hands, after.discardTop, king.plan, after.alternatives, after.tossSplit)
         }
 
         Rank.JACK, Rank.QUEEN -> enumerateSwaps(hands, mode).map { swap ->
             val after = afterDiscard(swap.hands, card, played = true, tossRanks = listOf(card.rank))
-            ActionOutcome(after.hands, after.discardTop, swap.plan)
+            ActionOutcome(after.hands, after.discardTop, swap.plan, after.alternatives, after.tossSplit)
         }
 
         Rank.SEVEN, Rank.EIGHT -> enumeratePeeks(hands, card, mode, ownHand = true)
@@ -398,11 +439,15 @@ internal class CoalitionSearch(input: CoalitionPlanInput) {
         if (!hasActor) return emptyList()
         val members = if (ownHand) listOf(actorIndex) else hands.indices.filter { it != actorIndex }
         val outcomes = mutableListOf<ActionOutcome>()
+        // The position as far as it is known before the card is read: the same for every
+        // placeholder, and the only thing the shortlist can rank a peek by. Lazy, because most
+        // positions deep in the lookahead have no placeholder left to read.
+        val unrevealed by lazy { afterDiscard(hands, card, played = true, tossRanks = listOf(card.rank)) }
 
         for (member in members) {
             for (position in hands[member].indices) {
                 if (hands[member][position].rankKnown) continue
-                val alternatives = drawDistribution.map { draw ->
+                val alternatives = drawDistribution.flatMap { draw ->
                     val revealed = PlanCard(
                         id = "peeked-$member-$position-${draw.card.rank.serialName}",
                         rank = draw.card.rank,
@@ -415,15 +460,16 @@ internal class CoalitionSearch(input: CoalitionPlanInput) {
                         played = true,
                         tossRanks = listOf(card.rank),
                     )
-                    draw.probability to after.hands
+                    after.alternatives.map { (chance, branch) -> draw.probability * chance to branch }
                 }
                 outcomes += ActionOutcome(
-                    hands = afterDiscard(hands, card, played = true, tossRanks = listOf(card.rank)).hands,
+                    hands = unrevealed.hands,
                     discardTop = card.copy(played = true),
                     plan = CoalitionActionPlan(
                         targets = listOf(CoalitionActionTarget(memberIds[member], position)),
                     ),
                     alternatives = alternatives,
+                    tossSplit = unrevealed.tossSplit,
                 )
                 if (mode == SearchMode.GREEDY) return outcomes
             }
@@ -442,7 +488,13 @@ internal class CoalitionSearch(input: CoalitionPlanInput) {
 
         // 1. Discard it. Unplayed, so the next member could still take it.
         afterDiscard(hands, card, played = false, tossRanks = listOf(card.rank)).let {
-            options += DrawnOutcome(it.hands, it.discardTop, CoalitionDrawnCardDecision.Discard)
+            options += DrawnOutcome(
+                it.hands,
+                it.discardTop,
+                CoalitionDrawnCardDecision.Discard,
+                it.alternatives,
+                it.tossSplit,
+            )
         }
 
         // 2. Play its action, if it has one worth playing.
@@ -453,6 +505,7 @@ internal class CoalitionSearch(input: CoalitionPlanInput) {
                     it.discardTop,
                     CoalitionDrawnCardDecision.UseAction(it.plan),
                     it.alternatives,
+                    it.tossSplit,
                 )
             }
         }
@@ -478,12 +531,19 @@ internal class CoalitionSearch(input: CoalitionPlanInput) {
                         it.discardTop,
                         CoalitionDrawnCardDecision.Swap(position, displaced.rank),
                         it.alternatives,
+                        it.tossSplit,
                     )
                 }
             }
 
             afterDiscard(swapped, displaced, played = false, tossRanks = listOf(displaced.rank)).let {
-                options += DrawnOutcome(it.hands, it.discardTop, CoalitionDrawnCardDecision.Swap(position))
+                options += DrawnOutcome(
+                    it.hands,
+                    it.discardTop,
+                    CoalitionDrawnCardDecision.Swap(position),
+                    it.alternatives,
+                    it.tossSplit,
+                )
             }
         }
 
@@ -597,7 +657,21 @@ internal class CoalitionSearch(input: CoalitionPlanInput) {
         return if (distinct.size <= width) {
             distinct
         } else {
-            distinct.sortedByDescending { evaluate(it.hands) }.take(width)
+            distinct.sortedByDescending(::shortlistValue).take(width)
+        }
+    }
+
+    /**
+     * What the shortlist ranks an outcome by: its position, with a human teammate's throw
+     * weighed at its chance rather than taken as done. A single branch is evaluated as it
+     * stands, so an all-bot coalition ranks exactly as it did before humans were counted on.
+     */
+    private fun shortlistValue(outcome: CoalitionOutcome): Double {
+        val split = outcome.tossSplit
+        return if (split.size == 1) {
+            evaluate(split.single().second)
+        } else {
+            split.sumOf { (chance, branch) -> chance * evaluate(branch) }
         }
     }
 
@@ -610,8 +684,10 @@ internal class CoalitionSearch(input: CoalitionPlanInput) {
         // A reveal is a chance node as wide as a draw — one branch per rank still unseen — so
         // it is charged the lookahead turn a draw costs. Left free, a peek at every level
         // multiplied the tree by the deck's width a second time per turn, and one turn-start
-        // decision searched half a million positions.
-        val after = if (alternatives.size > 1) depth + 1 else depth
+        // decision searched half a million positions. A human teammate's throw, or not, is a
+        // two-way chance and goes free: charging it would cut the lookahead short on exactly
+        // the lines that count on the human.
+        val after = if (alternatives.size > HUMAN_TOSS_BRANCHES) depth + 1 else depth
         return alternatives.sumOf { (probability, hands) ->
             probability * valueAtTurnStart(hands, outcome.discardTop, queueIndex, after)
         }
@@ -634,19 +710,27 @@ internal typealias Hands = List<List<PlanCard>>
 /**
  * Where a play leaves the coalition. [hands] is the position as far as it is known; a play
  * that *reveals* something — a peek at a placeholder — leaves one of several positions
- * instead, and [alternatives] carries them with their probabilities. Anything that judges an
- * outcome by its hands alone reads [hands]; anything that looks ahead averages over
- * [alternatives].
+ * instead, and [alternatives] carries them with their probabilities. Anything that looks ahead
+ * averages over [alternatives].
+ *
+ * [tossSplit] is the same position split only by whether a human teammate throws what the
+ * play let them: [hands] is the branch where they do, so a shortlist that read [hands] alone
+ * would rank an 80% line above a certain one and cut the certain one before the lookahead
+ * ever weighed it. The shortlist reads [tossSplit]; with no human throw in play it is just
+ * [hands].
  */
 internal interface CoalitionOutcome {
     val hands: Hands
     val discardTop: PlanCard?
     val alternatives: List<Pair<Double, Hands>> get() = listOf(1.0 to hands)
+    val tossSplit: List<Pair<Double, Hands>> get() = listOf(1.0 to hands)
 }
 
 internal data class SimpleOutcome(
     override val hands: Hands,
     override val discardTop: PlanCard?,
+    override val alternatives: List<Pair<Double, Hands>> = listOf(1.0 to hands),
+    override val tossSplit: List<Pair<Double, Hands>> = listOf(1.0 to hands),
 ) : CoalitionOutcome
 
 internal data class ActionOutcome(
@@ -654,6 +738,7 @@ internal data class ActionOutcome(
     override val discardTop: PlanCard?,
     val plan: CoalitionActionPlan,
     override val alternatives: List<Pair<Double, Hands>> = listOf(1.0 to hands),
+    override val tossSplit: List<Pair<Double, Hands>> = listOf(1.0 to hands),
 ) : CoalitionOutcome
 
 internal data class DrawnOutcome(
@@ -661,6 +746,7 @@ internal data class DrawnOutcome(
     override val discardTop: PlanCard?,
     val decision: CoalitionDrawnCardDecision,
     override val alternatives: List<Pair<Double, Hands>> = listOf(1.0 to hands),
+    override val tossSplit: List<Pair<Double, Hands>> = listOf(1.0 to hands),
 ) : CoalitionOutcome
 
 internal data class KingOutcome(

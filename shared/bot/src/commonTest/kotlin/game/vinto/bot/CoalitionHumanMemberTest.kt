@@ -2,6 +2,7 @@ package game.vinto.bot
 
 import game.vinto.shapes.Claim
 import game.vinto.shapes.Difficulty
+import game.vinto.shapes.FailedTossInAttempt
 import game.vinto.shapes.GameAction
 import game.vinto.shapes.GamePhase
 import game.vinto.shapes.GameState
@@ -16,6 +17,7 @@ import game.vinto.shapes.believedAt
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
@@ -139,6 +141,155 @@ class CoalitionHumanMemberTest {
 
         val input = buildCoalitionPlanInput(state, "bot-1")!!
         assertTrue(input.members.first { it.id == "human-2" }.cards.none { it.rankKnown })
+    }
+
+    // ------------------------------------------------------------ what the plan may count on
+
+    /**
+     * Reported 2026-12-06 (the bug vinto/coalition-ignores-human-toss-in): the person held a
+     * six the table had named and a Joker, five against the caller's five, and the bot to move
+     * would not put a six on the pile for them to match. Here that discard is the only line
+     * that wins: the caller's 2, 2, A are named, the person's Joker is named and with the six
+     * they only tie, nobody is left to play after bot-1, and its own hand cannot get under five
+     * with the three it drew. [namedToTheTable] says whether the six was named as well; the
+     * Joker always is, so the plan reads the person's hand at five either way and the six is
+     * the only thing that differs.
+     */
+    private fun aSixTheHumanCanMatch(namedToTheTable: Boolean): GameState {
+        val caller = seat("caller", isHuman = false, ranks = listOf(Rank.TWO, Rank.TWO, Rank.ACE))
+            .let { it.copy(claims = it.cards.mapIndexed { position, card -> said(position, card.rank) }) }
+        val human = seat("human-2", isHuman = true, ranks = listOf(Rank.SIX, Rank.JOKER))
+            .copy(claims = listOfNotNull(said(0, Rank.SIX).takeIf { namedToTheTable }, said(1, Rank.JOKER)))
+        return finalRound(
+            // bot-1 first and the caller next: bot-1 is the last coalition member to play.
+            players = listOf(
+                seat("bot-1", isHuman = false, ranks = listOf(Rank.SEVEN, Rank.EIGHT, Rank.SIX)),
+                caller,
+                human,
+                seat("bot-3", isHuman = false, ranks = listOf(Rank.TEN, Rank.TEN)),
+            ),
+            callerId = "caller",
+        )
+    }
+
+    private fun said(position: Int, rank: Rank) = Claim("bot-1", listOf(position), listOf(rank))
+
+    @Test
+    fun aBotDiscardsTheRankItsHumanTeammateWasToldTheyHold() {
+        val state = aSixTheHumanCanMatch(namedToTheTable = true)
+
+        val decision = planCoalitionDrawnCard(buildCoalitionPlanInput(state, "bot-1")!!, card(Rank.THREE))
+
+        assertEquals(
+            CoalitionDrawnCardDecision.Swap(position = 2),
+            decision,
+            "the three should go in over bot-1's six, so the person can throw theirs and finish on the Joker",
+        )
+    }
+
+    @Test
+    fun aBotDoesNotCountOnAHumanTossingACardNobodyNamed() {
+        // The same hands, but nobody has said what the person's six is, only their Joker: the
+        // plan cannot know the person would match it, so the six earns nothing over the other
+        // lines.
+        val state = aSixTheHumanCanMatch(namedToTheTable = false)
+
+        val decision = planCoalitionDrawnCard(buildCoalitionPlanInput(state, "bot-1")!!, card(Rank.THREE))
+
+        assertTrue(
+            decision != CoalitionDrawnCardDecision.Swap(position = 2),
+            "the plan counted on a toss-in of a card nobody had named: $decision",
+        )
+    }
+
+    @Test
+    fun aBotDoesNotCountOnABarredHumanTossingIn() {
+        // The six is named, but the person already guessed wrong in this final round, and the
+        // engine bars them from every window until scoring. They cannot match the six, so
+        // putting it down for them wins nothing.
+        val state = aSixTheHumanCanMatch(namedToTheTable = true).copy(
+            roundFailedAttempts = listOf(
+                FailedTossInAttempt(
+                    playerId = "human-2",
+                    cardRank = Rank.FIVE,
+                    position = 0,
+                    expectedRanks = listOf(Rank.FOUR),
+                ),
+            ),
+        )
+
+        val input = buildCoalitionPlanInput(state, "bot-1")!!
+        val decision = planCoalitionDrawnCard(input, card(Rank.THREE))
+
+        assertFalse(input.members.first { it.id == "human-2" }.canTossIn, "the bar did not reach the plan")
+        assertTrue(
+            decision != CoalitionDrawnCardDecision.Swap(position = 2),
+            "the plan counted on a barred person tossing in: $decision",
+        )
+    }
+
+    @Test
+    fun aBotDoesNotCountOnAHumanTossingACardOnlyItsOwnPeekRevealed() {
+        // A nine played at the person's unnamed six would show it to bot-1, and in the search
+        // the peeked card becomes a rank the plan can name. Only bot-1 would have seen it,
+        // though: the person has not been told the nine on the pile matches anything, so in
+        // no branch of that peek may the plan have them throw the card it revealed.
+        val state = aSixTheHumanCanMatch(namedToTheTable = false)
+        val search = CoalitionSearch(buildCoalitionPlanInput(state, "bot-1")!!)
+        val human = 1
+
+        val peek = search.enumerateActionUse(search.rootHands, card(Rank.NINE).toPlanCard(), SearchMode.FULL)
+            .first { it.plan.targets == listOf(CoalitionActionTarget("human-2", 0)) }
+
+        assertTrue(
+            peek.alternatives.any { (_, hands) -> hands[human][0].rank == Rank.NINE },
+            "no branch of the peek revealed a nine, so this test asserts nothing",
+        )
+        assertTrue(
+            peek.alternatives.all { (_, hands) -> hands[human].size == 2 },
+            "the plan had the person throw a card only bot-1's peek revealed",
+        )
+    }
+
+    /**
+     * The review of the first fix (review-1.md): a Queen bot-1 can play to hand the person its
+     * two outright, leaving them on 2 and a Joker for certain, against twenty lines that each
+     * win only if the person throws. The shortlist read the throw branch as if it were sure,
+     * kept sixteen of the twenty, and cut every certain line before the lookahead could weigh
+     * them; it played a discard worth 0.8 over a swap worth 1.
+     */
+    @Test
+    fun aCertainLineBeatsOneThatNeedsTheHumanToThrow() {
+        val caller = seat("caller", isHuman = false, ranks = listOf(Rank.TWO, Rank.TWO, Rank.ACE))
+            .let { it.copy(claims = it.cards.mapIndexed { position, card -> said(position, card.rank) }) }
+        val state = finalRound(
+            players = listOf(
+                seat("bot-1", isHuman = false, ranks = listOf(Rank.TWO, Rank.THREE, Rank.FOUR, Rank.EIGHT, Rank.NINE)),
+                caller,
+                seat("human-2", isHuman = true, ranks = listOf(Rank.QUEEN, Rank.JOKER))
+                    .copy(claims = listOf(said(0, Rank.QUEEN), said(1, Rank.JOKER))),
+                seat(
+                    "bot-3",
+                    isHuman = false,
+                    ranks = listOf(Rank.FIVE, Rank.SIX, Rank.SEVEN, Rank.TEN),
+                    declared = mapOf(0 to Rank.FIVE, 1 to Rank.SIX, 2 to Rank.SEVEN, 3 to Rank.TEN),
+                ),
+            ),
+            callerId = "caller",
+        )
+
+        val decision = planCoalitionDrawnCard(buildCoalitionPlanInput(state, "bot-1")!!, card(Rank.QUEEN))
+
+        assertEquals(
+            CoalitionDrawnCardDecision.UseAction(
+                CoalitionActionPlan(
+                    targets = listOf(CoalitionActionTarget("bot-1", 0), CoalitionActionTarget("human-2", 0)),
+                    shouldSwap = true,
+                ),
+            ),
+            decision,
+            "the Queen should hand the person bot-1's two for certain, not bet on their throw",
+        )
     }
 
     // ------------------------------------------------------------ the runner's manners

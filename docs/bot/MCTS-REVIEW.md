@@ -274,6 +274,15 @@ so the comparison leans toward taking. Same mode on both sides, or the draw side
   unseen cards can both "be" the last Joker. Exact sampling without replacement is a small change
   to `buildUnknownSumDistribution` and only matters when the pool is nearly exhausted.
 - Human members are assumed to do nothing on their turn. Conservative, and the right default.
+  In a toss-in window they are not: a human teammate is counted on to throw a card at
+  `HUMAN_TOSS_PROBABILITY` (0.8), so a bot will discard a rank to set up their throw when that
+  wins clearly (the bug vinto/coalition-ignores-human-toss-in, 2026-12-06). Three conditions
+  hold it to what the person can actually do: the card was **named to the table** by a claim
+  (`PlanCard.named`; a card only a bot's simulated peek revealed, or a bot's card a swap hands
+  them, is not); the person is **not barred** from tossing in (`CoalitionMember.canTossIn`,
+  from `isBarredFromTossIn`); and the throw stays a chance in the **shortlist** as well as the
+  lookahead (`tossSplit`), so a line that needs the throw cannot crowd out a certain one before
+  the search weighs it. It stays a chance because the throw is the person's choice.
 - Swaps that move no points are skipped (`swapsBetween`), which is correct for the objective and
   would need revisiting only if a swap's *information* value were modelled (§4.2).
 
