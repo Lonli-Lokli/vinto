@@ -1,0 +1,123 @@
+# S-2 tests (vinto/ios-crash-frames-have-no-lines), failing first, then green. 2026-12-06T21:42:03Z
+
+## 1. red: Scripts/check-apple-symbols.test.mjs and its fixtures copied, the check not yet
+$ node --test Scripts/check-apple-symbols.test.mjs
+    throw new ERR_MODULE_NOT_FOUND(
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/volha/sources/vinto/Scripts/check-apple-symbols.mjs' imported from /Users/volha/sources/vinto/Scripts/check-apple-symbols.test.mjs
+  code: 'ERR_MODULE_NOT_FOUND',
+exit 1
+
+## 1b. red on purpose: the copy changed by one digit below its header (REQUEST_MS), so it no longer matches c9a57054
+$ node --test --test-name-pattern=byte for byte Scripts/check-apple-symbols.test.mjs
+✖ the check is gulnya's, byte for byte below its header, at the commit the header names (32.441708ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+ℹ skipped 0
+✖ failing tests:
+✖ the check is gulnya's, byte for byte below its header, at the commit the header names (32.441708ms)
+  AssertionError [ERR_ASSERTION]: Scripts/check-apple-symbols.mjs differs from gulnya c9a57054
+    code: 'ERR_ASSERTION',
+    actual: '/**\n * Does Sentry hold the crash symbols of every binary slice in an Apple archive? Read-only: GET reques ... (cut)
+    expected: '/**\n * Does Sentry hold the crash symbols of every binary slice in an Apple archive? Read-only: GET requ ... (cut)
+exit 1
+
+## 1c. green: the check copied from gulnya c9a57054 under its header
+$ node --test Scripts/check-apple-symbols.test.mjs
+ℹ tests 22
+ℹ pass 22
+ℹ fail 0
+ℹ skipped 0
+exit 0
+
+## 2. red: Scripts/archive-ios.test.mjs before Scripts/archive-ios.mjs exists
+$ node --test Scripts/archive-ios.test.mjs
+✖ archives as VERSIONING.md gives it, uploads the archive's debug files, then checks Sentry (5.903417ms)
+✖ the check is always Vinto's project, whatever SENTRY_ORG or SENTRY_PROJECT the shell carries (1.272208ms)
+✖ DEVELOPER_DIR from the environment wins; XCODE_SIGNING_ARGS reach the archive and the export (3.104333ms)
+✖ --export development <dir> exports for a device install, only after the check has passed (1.732542ms)
+✖ --export app-store <dir> exports with iosApp/ExportOptions.plist (1.006542ms)
+✖ a refused check exits non-zero, says so, and exports nothing (0.922042ms)
+✖ a check that exits 0 without this archive's `: passed` summary line exports nothing (0.958959ms)
+✖ a failed upload stops before the check and the export (2.002792ms)
+✖ a failed archive stops before the upload; so does an archive xcodebuild never wrote (1.661ms)
+✖ a failed xcodegen or a missing build number stops before xcodebuild (2.354208ms)
+✖ a failed export exits non-zero after a passing check (2.683458ms)
+✖ no sentry-cli, xcodebuild or xcodegen on PATH, or no Sentry token, stops before anything runs (1.122541ms)
+✖ no flag skips anything: an unknown option or a half-given --export is refused before anything runs (4.583541ms)
+✖ the archive path is the one the repo's other tools read: build/Vinto.xcarchive (0.114959ms)
+✖ the development export plist is a debugging export for team JNHFD8PCM8, signed automatically (2.87125ms)
+ℹ tests 15
+ℹ pass 0
+ℹ fail 15
+ℹ skipped 0
+✖ failing tests:
+✖ archives as VERSIONING.md gives it, uploads the archive's debug files, then checks Sentry (5.903417ms)
+✖ the check is always Vinto's project, whatever SENTRY_ORG or SENTRY_PROJECT the shell carries (1.272208ms)
+✖ DEVELOPER_DIR from the environment wins; XCODE_SIGNING_ARGS reach the archive and the export (3.104333ms)
+✖ --export development <dir> exports for a device install, only after the check has passed (1.732542ms)
+✖ --export app-store <dir> exports with iosApp/ExportOptions.plist (1.006542ms)
+✖ a refused check exits non-zero, says so, and exports nothing (0.922042ms)
+✖ a check that exits 0 without this archive's `: passed` summary line exports nothing (0.958959ms)
+✖ a failed upload stops before the check and the export (2.002792ms)
+✖ a failed archive stops before the upload; so does an archive xcodebuild never wrote (1.661ms)
+✖ a failed xcodegen or a missing build number stops before xcodebuild (2.354208ms)
+✖ a failed export exits non-zero after a passing check (2.683458ms)
+✖ no sentry-cli, xcodebuild or xcodegen on PATH, or no Sentry token, stops before anything runs (1.122541ms)
+✖ no flag skips anything: an unknown option or a half-given --export is refused before anything runs (4.583541ms)
+✖ the archive path is the one the repo's other tools read: build/Vinto.xcarchive (0.114959ms)
+✖ the development export plist is a debugging export for team JNHFD8PCM8, signed automatically (2.87125ms)
+exit 1
+  Error: ENOENT: no such file or directory, copyfile '/Users/volha/sources/vinto/Scripts/archive-ios.mjs' -> '/private/var/folders/mj/px59qp695p71blr339csbzx00000gn/T/archive-ios-mWJVHz/Scripts/archive-ios.mjs'
+    code: 'ENOENT',
+
+## 2b. green: Scripts/archive-ios.test.mjs against Scripts/archive-ios.mjs
+$ node --test Scripts/archive-ios.test.mjs
+ℹ tests 15
+ℹ pass 15
+ℹ fail 0
+ℹ skipped 0
+exit 0
+
+## 4. red: the guard test against the upload phase still in iosApp/project.yml
+$ node --test Scripts/archive-ios-guard.test.mjs
+✖ the phase is named for what it does now (2.842333ms)
+✖ Debug, Capture, a plain Release build and the script's own archive pass, and upload nothing (26.510917ms)
+✖ a Release archive the script did not start fails, naming node Scripts/archive-ios.mjs (8.582042ms)
+✖ the archive script hands the guard its setting: the guard and the script name the same one (2.000291ms)
+ℹ tests 4
+ℹ pass 0
+ℹ fail 4
+ℹ skipped 0
+✖ failing tests:
+✖ the phase is named for what it does now (2.842333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+    code: 'ERR_ASSERTION',
+✖ Debug, Capture, a plain Release build and the script's own archive pass, and upload nothing (26.510917ms)
+  AssertionError [ERR_ASSERTION]: {"CONFIGURATION":"Release","ACTION":"build"}
+    code: 'ERR_ASSERTION',
+✖ a Release archive the script did not start fails, naming node Scripts/archive-ios.mjs (8.582042ms)
+  AssertionError [ERR_ASSERTION]: {"CONFIGURATION":"Release","ACTION":"install"}
+    code: 'ERR_ASSERTION',
+✖ the archive script hands the guard its setting: the guard and the script name the same one (2.000291ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /VINTO_SYMBOLS_AFTER_ARCHIVE/. Input:
+exit 1
+
+## 4b. green: the guard test against the guard phase in iosApp/project.yml
+$ node --test Scripts/archive-ios-guard.test.mjs
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0
+ℹ skipped 0
+exit 0
+
+## 4c. xcodegen generate --spec iosApp/project.yml --project iosApp, after the guard
+The regenerated project.pbxproj differs only in the phase's name, its id and its shellScript (commit 9dfe6036).
+
+## 6. green: all three, after every change
+$ node --test Scripts/check-apple-symbols.test.mjs Scripts/archive-ios.test.mjs Scripts/archive-ios-guard.test.mjs
+ℹ tests 41
+ℹ pass 41
+ℹ fail 0
+ℹ skipped 0
+exit 0
