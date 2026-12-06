@@ -78,6 +78,7 @@ rules are silent on and the project has chosen, with the reasoning beside it.
 | Confirm or skip the peek | the card that was shown | no longer | no | — | **DECIDED**: a peek ends; what you saw is yours to remember, not to be sent again |
 | Aim a Queen (each card) | the card looked at | yes, while the action runs | no | — | "**check** two cards belonging to two different players" |
 | Execute or skip the Queen swap | both cards | no longer | no | — | **DECIDED**: same as the peek ending — the Queen looked, the look is over |
+| A person's peek or Queen ending, final round, in the coalition | the ranks looked at, as claims | the claim | the claim, every seat | — | **DECIDED** (owner, 2026-12-06): "make those cards visible for everyone … and also keep mark with card on the card". The person's client sends a `DECLARE_CARDS` for what its view shows before the move that ends the look (`peekSaidAloud`), so the claim wears its badge and the next bot plans on it. Never before the call, never from the caller, nothing on a skipped peek. Held by `AFinalRoundPeekIsSaidAloudTest` |
 | Aim a Jack (each card) | the card aimed at | no | no | — | **DECIDED**: a Jack swaps **blind** — that is the entire difference between a Jack and a Queen, and it is worth ten points |
 | Execute or skip the Jack swap | both cards | no | no | — | same |
 | Aim a King | the card it points at | no | no | — | **DECIDED**: the card is the question the King asks; sending it is sending the answer |

@@ -684,6 +684,16 @@ class RemoteGameSession internal constructor(
     private var pendingAction: GameAction? = null
 
     override suspend fun dispatch(action: GameAction): String? {
+        // What a final-round peek showed the person is said aloud first ([peekSaidAloud]). The
+        // room applies one socket's messages in order, so the claim lands before the move that
+        // ends the peek and before any bot moves after it. A claim that fails to go is not a
+        // reason to hold the move back.
+        peekSaidAloud(_view.value, action).forEach { send(it) }
+        return send(action)
+    }
+
+    /** One action on the wire, answered by the room's echo or a refusal. */
+    private suspend fun send(action: GameAction): String? {
         val waiter = CompletableDeferred<String?>()
         pending = waiter
         pendingAction = action
