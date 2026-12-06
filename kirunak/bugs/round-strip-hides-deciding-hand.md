@@ -32,12 +32,18 @@ caller and you tie the caller; the strip names no hand and no total.
 - red on master's strip: RoundVerdictOnTheFeltTest 4 of 5 failed, no "The coalition won this round" and no "Vinto 12 against their best 2" on the felt [file /private/tmp/claude-501/s/703872683481/scratchpad/strip-red.log]
 - green on the fix: RoundVerdictOnTheFeltTest 5/5, ScreenContrastTest 10/10, LargeTextTest 11/11, TranslationShapeTest 2/2, detekt clean, check-translations 21 locales ok [file /private/tmp/claude-501/s/703872683481/scratchpad/strip-green.log]
 - the two new strings pass voice-lint in all 19 locales with no new warning; only these two keys are stamped, so keys stale on master stay stale [file l10n.lock.json]
+- review-1 found three things: the strip told a player who called the opposite of their result, because the screen passed the caller's name whoever called; both release journeys read only "You won/lost this round"; a comment gave the owner's hand as 12, not 5 [file kirunak/bugs/round-strip-hides-deciding-hand/review-1.md]
+- red on the old screen: the two new tests, a saved round the person called and won and one they called and lost, opened through LocalGame.resume, both failed [file /private/tmp/claude-501/s/703872683481/scratchpad/strip2-red.log]
+- green on the fix: RoundVerdictOnTheFeltTest 7/7 [file /private/tmp/claude-501/s/703872683481/scratchpad/strip2-green.log], and detekt clean on composeApp once the seed literal took underscores [file /private/tmp/claude-501/s/703872683481/scratchpad/strip2-detekt.log]
+- smoke.journey.screen.test.mjs passes 13/13 with the coalition headlines and fails 2 on the old script; SoloRound.swift passes swiftc -parse [file smoke.journey.screen.test.mjs]
 
 ## Fix written
 - a coalition member reads "The coalition won/lost this round" (level counts as lost: the call held), the caller keeps "You won/lost this round", and everyone sees the score_versus totals line under the points [commit c4e44574]
 - the two headlines in ar be bn de es fr he id, with the iw and in copies regenerated [commit cce1a1a5]
 - the two headlines in hi it ja ko pl pt ru tr uk [commit 577fccf0]
 - the two headlines in ur and zh, and both keys stamped in l10n.lock.json [commit a9e4ce1a]
+- the caller is matched by id, so a player who called reads "You won/lost this round", and the comment names the owner's 5 [commit 9bd189b3]
+- both release journeys, Android and iOS, read the coalition's headlines as the round won or lost [commit 9b853fdd]
 
 ## Questions
 1. What should the strip add?
