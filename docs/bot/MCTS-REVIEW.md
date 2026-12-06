@@ -237,6 +237,17 @@ answered, and it is worth saying why before listing what is wrong with it.
   champion's window" — which is the kind of test §3.1 was missing.
 - **It trusts claims and pays for wrong ones honestly** (`DECLARE_CARDS`, `known = false`
   placeholders), which is the correct model of table talk.
+- **It knows what the coalition has seen** (owner, 2026-12-06). Every card any coalition seat
+  has seen, in the engine's record (`knownCardPositions`, `opponentKnowledge`): a card drawn
+  face up, a swap landing, a Nine or a Queen. What one member saw is known to all of them, the
+  human included, and a bot's forgetting does not take it from the team. It used to read claims
+  alone, and a bot spoke about each hand once, so the Joker the owner drew in front of the
+  table stayed unknown, a teammate peeked it three times and a Queen took an Ace instead of it.
+  The pooling chooses the bots' own moves and nothing else (`PlanSight.POOLED`): the engine's
+  record cannot tell a public draw from a Nine peeked before the call, and that peek must never
+  reach another person's socket (owner, 2026-12-06), so table talk, answers and the board read
+  only claims and the speaker's own hand (`PlanSight.SPOKEN`, the default).
+  `CoalitionHumanMemberTest`; `BoardProposalsTest.theBestTradeConcentratesTheLowCards` holds the board.
 
 What is wrong:
 
