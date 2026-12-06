@@ -34,6 +34,9 @@ import game.vinto.app.LocalVault
 import game.vinto.app.TextMark
 import game.vinto.app.art.Res
 import game.vinto.app.art.report_subject
+import game.vinto.app.art.score_versus
+import game.vinto.app.art.table_round_coalition_lost
+import game.vinto.app.art.table_round_coalition_won
 import game.vinto.app.art.table_round_points_they_called
 import game.vinto.app.art.table_round_points_you_called
 import game.vinto.app.art.table_round_you_lost
@@ -59,6 +62,7 @@ import game.vinto.client.dealScenes
 import game.vinto.client.loadStats
 import game.vinto.client.plus
 import game.vinto.client.saveStats
+import game.vinto.client.totals
 import game.vinto.client.verdictFor
 import game.vinto.protocol.AnalyticsEvent
 import game.vinto.shapes.GamePhase
@@ -319,6 +323,11 @@ private val DialogGap = 6.dp
  * **The sign is the side's, not the seat's.** A coalition member who finished nowhere near the
  * best hand still won when the coalition beat the call, and gets the fireworks for it — that
  * is what being in a coalition means, and `verdictFor` is where it is decided.
+ *
+ * **And the words are the side's too.** A member who held 12 read "You won this round" beside a
+ * teammate's 1 and took it for a mistake ("Can we use word Coalition instead of you?", the owner,
+ * 2026-12-06): a member is told what the coalition did, the caller what they did, and both are
+ * shown the two hands that decided it.
  */
 @Composable
 internal fun RoundOver(verdict: RoundVerdict?, caller: String?, onSee: () -> Unit) {
@@ -348,7 +357,9 @@ internal fun RoundOver(verdict: RoundVerdict?, caller: String?, onSee: () -> Uni
 }
 
 /**
- * The round's fact, from the side of whoever is reading it: the sign, who won, and the points.
+ * The round's fact, from the side of whoever is reading it: the sign, who won, the points, and
+ * the two hands that settled it. `caller` is null when the reader made the call, so the
+ * headline is theirs; otherwise it is the coalition's, which a level round counts as lost.
  *
  * Nothing at all where nobody called — there were no sides, so a fireworks or a sad face would
  * both be a lie, and `score_deck_ended` in the sheet is the honest account of that round.
@@ -357,7 +368,12 @@ internal fun RoundOver(verdict: RoundVerdict?, caller: String?, onSee: () -> Uni
 private fun Won(verdict: RoundVerdict, caller: String?) {
     val won = verdict.viewerWon ?: return
     val ink = if (won) Rail.gold else Rail.ink
-    val said = if (won) Res.string.table_round_you_won else Res.string.table_round_you_lost
+    val said = when {
+        caller == null && won -> Res.string.table_round_you_won
+        caller == null -> Res.string.table_round_you_lost
+        won -> Res.string.table_round_coalition_won
+        else -> Res.string.table_round_coalition_lost
+    }
 
     // The sign is drawn, a burst or a frown, where it used to be typed as an emoji, which was a
     // different picture on every phone and was read aloud ahead of the sentence. Silent now:
@@ -389,6 +405,17 @@ private fun Won(verdict: RoundVerdict, caller: String?) {
         } else {
             stringResource(Res.string.table_round_points_they_called, caller, mine, theirs)
         },
+        fontSize = VerdictBodySize,
+        color = Rail.inkDim,
+        textAlign = TextAlign.Center,
+    )
+
+    // The two hands that decided it, so "won" never stands without the number it won on: a
+    // member whose own hand was the worst at the table sees the teammate's that beat the call.
+    // `totals()`, never a `when` over the outcome here (Standings says why: Kotlin/Native).
+    val (callerTotal, best) = verdict.outcome.totals() ?: return
+    Text(
+        text = stringResource(Res.string.score_versus, callerTotal, best),
         fontSize = VerdictBodySize,
         color = Rail.inkDim,
         textAlign = TextAlign.Center,
