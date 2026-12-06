@@ -1,0 +1,15 @@
+{
+  "task": "vinto/ios-crash-frames-have-no-lines",
+  "hash": "sha256:7e0b9313939b76a7e163d1d9c2bb6276fc72d7b001947b20beed2f4e9e43b38a",
+  "approved": "2026-12-06T21:24:30+00:00",
+  "by": "owner",
+  "via": "mod",
+  "commit": "976e65aa",
+  "history": [
+    {
+      "hash": "sha256:7e0b9313939b76a7e163d1d9c2bb6276fc72d7b001947b20beed2f4e9e43b38a",
+      "approved": "2026-12-06T21:24:30+00:00",
+      "amendment": null
+    }
+  ]
+}
