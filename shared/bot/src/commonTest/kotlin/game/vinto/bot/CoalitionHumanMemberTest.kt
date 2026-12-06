@@ -141,6 +141,61 @@ class CoalitionHumanMemberTest {
         assertTrue(input.members.first { it.id == "human-2" }.cards.none { it.rankKnown })
     }
 
+    // ------------------------------------------------------------ what the plan may count on
+
+    /**
+     * Reported 2026-12-06 (the bug vinto/coalition-ignores-human-toss-in): the person held a
+     * six the table had named and a Joker, five against the caller's five, and the bot to move
+     * would not put a six on the pile for them to match. Here that discard is the only line
+     * that wins: the caller's 2, 2, A are named, the person ties them, nobody is left to play
+     * after bot-1, and its own hand cannot get under five with the three it drew.
+     */
+    private fun aSixTheHumanCanMatch(namedToTheTable: Boolean): GameState {
+        val caller = seat("caller", isHuman = false, ranks = listOf(Rank.TWO, Rank.TWO, Rank.ACE))
+            .let { it.copy(claims = it.cards.mapIndexed { position, card -> said(position, card.rank) }) }
+        val human = seat("human-2", isHuman = true, ranks = listOf(Rank.SIX, Rank.JOKER))
+            .let { if (namedToTheTable) it.copy(claims = listOf(said(0, Rank.SIX))) else it }
+        return finalRound(
+            // bot-1 first and the caller next: bot-1 is the last coalition member to play.
+            players = listOf(
+                seat("bot-1", isHuman = false, ranks = listOf(Rank.SEVEN, Rank.EIGHT, Rank.SIX)),
+                caller,
+                human,
+                seat("bot-3", isHuman = false, ranks = listOf(Rank.TEN, Rank.TEN)),
+            ),
+            callerId = "caller",
+        )
+    }
+
+    private fun said(position: Int, rank: Rank) = Claim("bot-1", listOf(position), listOf(rank))
+
+    @Test
+    fun aBotDiscardsTheRankItsHumanTeammateWasToldTheyHold() {
+        val state = aSixTheHumanCanMatch(namedToTheTable = true)
+
+        val decision = planCoalitionDrawnCard(buildCoalitionPlanInput(state, "bot-1")!!, card(Rank.THREE))
+
+        assertEquals(
+            CoalitionDrawnCardDecision.Swap(position = 2),
+            decision,
+            "the three should go in over bot-1's six, so the person can throw theirs and finish on the Joker",
+        )
+    }
+
+    @Test
+    fun aBotDoesNotCountOnAHumanTossingACardNobodyNamed() {
+        // The same hands, but nobody has said what the person's six is: the plan cannot know
+        // the person would match it, so the six earns nothing over the other lines.
+        val state = aSixTheHumanCanMatch(namedToTheTable = false)
+
+        val decision = planCoalitionDrawnCard(buildCoalitionPlanInput(state, "bot-1")!!, card(Rank.THREE))
+
+        assertTrue(
+            decision != CoalitionDrawnCardDecision.Swap(position = 2),
+            "the plan counted on a toss-in of a card nobody had named: $decision",
+        )
+    }
+
     // ------------------------------------------------------------ the runner's manners
 
     @Test

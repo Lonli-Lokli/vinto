@@ -124,6 +124,17 @@ internal const val SCORE_TIE_EPS = 0.001
 /** A toss-in cascade this deep has stopped converging; stop rather than loop. */
 internal const val MAX_TOSS_IN_ROUNDS = 6
 
+/**
+ * How far the plan counts on a human teammate throwing a card the table has named into a
+ * window it matches. Below one because it is their choice, and the plan only makes the
+ * discard: a line that needs them is taken when it wins clearly, not on a tie with one that
+ * does not.
+ */
+internal const val HUMAN_TOSS_PROBABILITY = 0.8
+
+/** A human's throw, or not: the two branches [HUMAN_TOSS_PROBABILITY] splits a window into. */
+internal const val HUMAN_TOSS_BRANCHES = 2
+
 internal enum class SearchMode { FULL, GREEDY }
 
 internal fun Card.toPlanCard() = PlanCard(id = id, rank = rank, value = value, played = played)
