@@ -254,6 +254,8 @@
     <string name="table_see_score">Punktestand ansehen</string>
     <string name="table_round_you_won">Du hast diese Runde gewonnen</string>
     <string name="table_round_you_lost">Du hast diese Runde verloren</string>
+    <string name="table_round_coalition_won">Die Koalition hat diese Runde gewonnen</string>
+    <string name="table_round_coalition_lost">Die Koalition hat diese Runde verloren</string>
     <string name="table_round_points_you_called">Du bekommst %1$s, die anderen jeweils %2$s.</string>
     <string name="table_round_points_they_called">%1$s erhält %2$s, alle anderen jeweils %3$s.</string>
 

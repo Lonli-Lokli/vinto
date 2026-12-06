@@ -272,6 +272,8 @@
     <string name="table_see_score">Ver el marcador</string>
     <string name="table_round_you_won">Ganaste esta ronda</string>
     <string name="table_round_you_lost">Perdiste esta ronda</string>
+    <string name="table_round_coalition_won">La coalición ganó esta ronda</string>
+    <string name="table_round_coalition_lost">La coalición perdió esta ronda</string>
     <string name="table_round_points_you_called">Te llevas %1$s, y los demás se llevan %2$s cada uno.</string>
     <string name="table_round_points_they_called">%1$s se lleva %2$s, y los demás se llevan %3$s cada uno.</string>
 

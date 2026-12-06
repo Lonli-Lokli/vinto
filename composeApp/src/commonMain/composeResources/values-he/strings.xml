@@ -254,6 +254,8 @@
     <string name="table_see_score">צפייה בניקוד</string>
     <string name="table_round_you_won">ניצחון בסיבוב הזה</string>
     <string name="table_round_you_lost">הפסד בסיבוב הזה</string>
+    <string name="table_round_coalition_won">הקואליציה ניצחה בסיבוב הזה</string>
+    <string name="table_round_coalition_lost">הקואליציה הפסידה בסיבוב הזה</string>
     <string name="table_round_points_you_called">מקבלים %1$s, ולכל השאר %2$s כל אחד.</string>
     <string name="table_round_points_they_called">%1$s זוכה ב-%2$s, ולכל השאר %3$s כל אחד.</string>
 
