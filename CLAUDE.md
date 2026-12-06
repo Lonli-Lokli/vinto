@@ -108,7 +108,8 @@
   `iosApp-capture`). Never the web. `commonMain` keeps only the neutral `FirstScreen` `App` opens on.
 
   The capture build installs as `app.kupalinka.vinto.capture`, is optimised like release, sends no
-  crash report (`BuildConfig.CRASH_REPORTS`; `CaptureViewController` installs none) and asks no store
+  crash report (`BuildConfig.CRASH_REPORTS`; `CaptureViewController` installs none, and Swift's
+  `PhoneReports.start()` returns under `#if CAPTURE`, before sentry-cocoa starts) and asks no store
   (`BuildConfig.STORE`; StoreKit is never attached). The rule, in full: capture code lives only in the
   capture build, and the id `kupalinka-capture-a47d267ea8c1795fbb7df224` is the one every capture file carries.
   `Scripts/capture-check.mjs` (a copy of the portfolio's check, with `Scripts/android-archive.mjs`; its header

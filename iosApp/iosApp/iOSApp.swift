@@ -78,7 +78,7 @@ struct iOSApp: App {
         // a copy of games-core's) has the reasoning and its honest limits.
         MainViewControllerKt.WarmUpFirstFrame()
         // Then crash reporting, before the first view, where Kotlin installs its half: sentry-cocoa on a phone, never
-        // on the simulator (PhoneReports.swift).
+        // on the simulator and never in the Capture build (PhoneReports.swift).
         PhoneReports.start()
     }
 

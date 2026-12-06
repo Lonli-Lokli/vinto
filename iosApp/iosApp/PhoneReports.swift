@@ -40,8 +40,15 @@ enum PhoneReports {
 
     /// Starts the SDK and the bridge, on a phone only: Kotlin's `isEmulatedDevice` is the gate both phones ask
     /// (design D3), and a build without a DSN starts nothing. Called from `iOSApp.init`, after the first-frame
-    /// warm-up and before the first view, which is where Kotlin installs its half (`Crashes.install`).
+    /// warm-up and before the first view, which is where Kotlin installs its half (`Crashes.install`). The Capture
+    /// build starts nothing at all.
     static func start() {
+        // The capture build never sends a report (CLAUDE.md, "The capture build"), and the DSN is compiled into every
+        // build, so the emulator and DSN gate below would let a Capture build on a phone start sentry-cocoa. The gate
+        // is here rather than at the call, so no caller can miss it. Held by Scripts/capture-sends-no-report.test.mjs.
+        #if CAPTURE
+        return
+        #endif
         let bridge: CrashBridge = .shared
         guard !bridge.emulated, !bridge.dsn.isEmpty else {
             return
