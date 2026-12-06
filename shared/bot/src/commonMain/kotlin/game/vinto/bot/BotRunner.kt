@@ -170,9 +170,10 @@ class BotRunner(
      *  - **decayed** — nothing. Silence is a better teammate than a confident guess.
      *
      * A bot also says what it has seen of **other** hands, the caller's included, so the person
-     * in the coalition hears it too. The bots' own moves read every member's sightings pooled
-     * (owner, 2026-12-06); everything a bot sends a person reads only the claims and its own
-     * hand ([PlanSight]), so a card a seat saw privately never travels as words.
+     * in the coalition hears it too. The bots' own moves read every bot member's sightings pooled,
+     * and the human's only as they declare them (owner, 2026-12-06); everything a bot sends a
+     * person reads only the claims and its own hand ([PlanSight]), so a card a seat saw privately
+     * never travels as words.
      */
     private fun coalitionDeclarationAction(state: GameState): GameAction? {
         if (state.phase != GamePhase.FINAL || state.vintoCallerId == null) return null

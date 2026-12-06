@@ -694,9 +694,9 @@ private fun planTable(
  * this app, since nothing a player types ever reaches another player.
  *
  * **Any** seat's cards, not only the speaker's own. A member who peeked the caller's third
- * card, or a teammate's, has somewhere to put it. The bots' moves read every member's sightings
- * pooled (owner, 2026-12-06), but what they say reads only claims, so this is how a person's
- * sighting reaches the table's talk.
+ * card, or a teammate's, has somewhere to put it. This is the only way what a person has seen
+ * reaches the bots at all: their moves pool the bot members' sightings and every claim, and
+ * never read a person's record (owner, 2026-12-06).
  *
  * Offered on **both** kinds of turn, which is the correction: talking is not a turn, so it
  * costs none, takes none, and can be done as often as the player likes.

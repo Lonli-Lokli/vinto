@@ -237,10 +237,12 @@ answered, and it is worth saying why before listing what is wrong with it.
   champion's window" — which is the kind of test §3.1 was missing.
 - **It trusts claims and pays for wrong ones honestly** (`DECLARE_CARDS`, `known = false`
   placeholders), which is the correct model of table talk.
-- **It knows what the coalition has seen** (owner, 2026-12-06). Every card any coalition seat
-  has seen, in the engine's record (`knownCardPositions`, `opponentKnowledge`): a card drawn
-  face up, a swap landing, a Nine or a Queen. What one member saw is known to all of them, the
-  human included, and a bot's forgetting does not take it from the team. It used to read claims
+- **It knows what the coalition has seen or said** (owner, 2026-12-06). Before the call a peek
+  is the peeker's alone. Once Vinto is called the bots share with each other: every card any
+  bot member has seen, in the engine's record (`knownCardPositions`, `opponentKnowledge`), a
+  card drawn face up, a swap landing, a Nine or a Queen, before the call or after it, and a
+  bot's forgetting does not take it from the team. A public card is in every seat's record. The
+  human shares by declaring what they know or think they know; their record is never read. It used to read claims
   alone, and a bot spoke about each hand once, so the Joker the owner drew in front of the
   table stayed unknown, a teammate peeked it three times and a Queen took an Ace instead of it.
   The pooling chooses the bots' own moves and nothing else (`PlanSight.POOLED`): the engine's

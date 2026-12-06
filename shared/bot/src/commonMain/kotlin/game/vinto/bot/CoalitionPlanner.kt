@@ -168,7 +168,7 @@ internal fun Card.toPlanCard() = PlanCard(id = id, rank = rank, value = value, p
  * Anything sent to a person (table talk, an answer, a step on the board) reads the spoken one.
  */
 enum class PlanSight {
-    /** Every coalition seat's sightings, pooled: only for the bots' own moves. */
+    /** Every bot member's sightings, pooled, and the claims: only for the bots' own moves. */
     POOLED,
 
     /** The acting seat's own read cards and what the table has been told: for anything sent. */
@@ -180,16 +180,17 @@ enum class PlanSight {
  * coalition final round.
  *
  * What the plan may treat as known is what **the coalition** knows, never the real hands, and
- * it knows two things. First, every card any coalition seat has seen, as the engine recorded
- * it: a seat's own read cards (`knownCardPositions`) and what it saw of anybody else's
+ * it knows two things. First, every card any **bot** in the coalition has seen, as the engine
+ * recorded it: its own read cards (`knownCardPositions`) and what it saw of anybody else's
  * (`opponentKnowledge`) — a card drawn face up in front of the table, a swap landing, a Nine or
- * a Queen. In the final round that is shared: the coalition plays one hand against the caller
- * and may tell each other anything, so what one member has seen is known to all of them, the
- * human included (owner, 2026-12-06). It is the engine's record, not a bot's memory, so a bot
- * that would have forgotten a card does not lose it for the team. Second, what anybody has
- * *said* through `DECLARE_CARDS`, taken at face value and only as reliable as the claimant's
- * memory. Everything else rides as a `rankKnown = false` placeholder carrying the expected
- * value of an unseen card.
+ * a Queen, before the call or after it. Once Vinto is called the bots share what they know with
+ * their teammates (owner, 2026-12-06), and it is the engine's record, not a bot's memory, so a
+ * bot that would have forgotten a card does not lose it for the team. A public card needs no
+ * one's word, since every seat's record holds it. Second, what anybody has *said* through
+ * `DECLARE_CARDS`, taken at face value and only as reliable as the claimant's memory: the
+ * **human's** way in. What only the human has seen is theirs until they declare it, right or
+ * wrong (owner, 2026-12-06), so their record is never read. Everything else rides as a
+ * `rankKnown = false` placeholder carrying the expected value of an unseen card.
  *
  * This reverses an earlier rule, that a claim was the one channel and a bot's private sighting
  * stayed out until it was declared. Bots declare from a memory that forgets, so a Joker the
@@ -219,10 +220,11 @@ fun buildCoalitionPlanInput(
     val coalitionSeats = state.players.filter { it.id != callerId }
 
     // The card at `ownerId`'s `position`, if a seat this plan may read has seen it there.
-    // Pooled on purpose: in the final round what one member has seen, the whole coalition knows.
-    // Spoken, only the acting seat's own hand, which is what it may say aloud.
+    // Pooled, every bot member: once Vinto is called the bots share with their teammates, and a
+    // person shares by declaring, so the human's record is never read. Spoken, only the acting
+    // seat's own hand, which is what it may say aloud.
     val readers = when (sight) {
-        PlanSight.POOLED -> coalitionSeats
+        PlanSight.POOLED -> coalitionSeats.filter { it.isBot }
         PlanSight.SPOKEN -> coalitionSeats.filter { it.id == actingPlayerId }
     }
     fun coalitionSaw(ownerId: String, position: Int): Card? {

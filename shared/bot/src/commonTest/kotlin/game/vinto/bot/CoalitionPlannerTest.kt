@@ -83,7 +83,7 @@ class CoalitionPlannerTest {
         }
 
         // What the coalition knows of the caller, here **said out loud**. The bots' moves would
-        // know it as well from any member's `opponentKnowledge` (`PlanSight.POOLED`); a claim
+        // know it as well from any bot member's `opponentKnowledge` (`PlanSight.POOLED`); a claim
         // is what every picture reads, so it is the channel these tests drive.
         val knownIndices = knownHumanCards ?: caller.cards.indices.toList()
         val told = caller.copy(
