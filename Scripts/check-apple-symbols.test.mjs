@@ -190,3 +190,196 @@ test("Sentry answering 401 (hand-built) refuses at once, with no retry", async (
   assert.deepEqual(r.sleeps, []);
 });
 
+test("Sentry timing out or answering 5xx (hand-built) refuses at once", async () => {
+  const timeout = await check(load("Asilak-1074-library-present.handbuilt.json"), {
+    fetch: async () => {
+      throw new DOMException("The operation was aborted due to timeout", "TimeoutError");
+    },
+  });
+  assert.equal(timeout.ok, false);
+  assert.match(timeout.error, /timeout/i);
+  assert.deepEqual(timeout.sleeps, []);
+  const down = await check(load("Asilak-1074-library-present.handbuilt.json"), {
+    fetch: async () => new Response("bad gateway", { status: 502 }),
+  });
+  assert.equal(down.ok, false);
+  assert.match(down.error, /502/);
+});
+
+test("a slice Sentry lists nothing for is asked again for about half a minute, then refused", async () => {
+  const fx = load("Asilak-1074-library-present.handbuilt.json");
+  const late = Object.keys(fx.sentry)[0];
+  let asked = 0;
+  const answers = { ...fx.sentry };
+  const r = await check(fx, {
+    fetch: async (url) => {
+      const id = new URL(url).searchParams.get("query");
+      if (id === late && ++asked < 3) return new Response("[]", { status: 200 });
+      return new Response(JSON.stringify(answers[id] ?? []), { status: 200 });
+    },
+  });
+  assert.equal(r.ok, true, "it appeared on the third ask");
+  assert.equal(asked, 3);
+
+  delete answers[late];
+  const never = await check({ ...fx, sentry: answers });
+  assert.equal(never.ok, false);
+  const total = never.sleeps.reduce((a, b) => a + b, 0);
+  assert.ok(total >= 25_000 && total <= 35_000, `waited ${total} ms`);
+  assert.equal(never.calls.filter((c) => c.url.includes(late)).length, 1 + never.sleeps.length);
+});
+
+/** The 1074 fixture with the app's id answering only its executable for the first `exeFor` asks. */
+function exeFirst(exeFor) {
+  const fx = load("Asilak-1074-library-present.handbuilt.json");
+  const id = "442cf43b-0000-4000-8000-000000000001";
+  const exe = [{ debugId: id, objectName: "Asilak", data: { type: "exe", features: ["symtab", "unwind"] } }];
+  let asked = 0;
+  return {
+    fx,
+    fetch: async (url) => {
+      const q = new URL(url).searchParams.get("query");
+      const body = q === id && ++asked <= exeFor ? exe : fx.sentry[q] ?? [];
+      return new Response(JSON.stringify(body), { status: 200 });
+    },
+  };
+}
+
+test("a slice whose executable is listed before its debug file is asked again, and passes once it appears",
+  async () => {
+    const { fx, fetch } = exeFirst(1);
+    const r = await check(fx, { fetch });
+    assert.equal(r.ok, true, r.lines.join("\n"));
+    assert.deepEqual(r.sleeps, [5_000]);
+  });
+
+test("a slice with only its executable in Sentry for the whole window is refused after half a minute",
+  async () => {
+  const { fx, fetch } = exeFirst(Infinity);
+  const r = await check(fx, { fetch });
+  assert.equal(r.ok, false);
+  assert.deepEqual(short(r), ["Asilak.app/Asilak arm64"]);
+  assert.match(r.slices.find((s) => !s.ok).reason, /no debug file in Sentry/);
+  assert.equal(r.sleeps.reduce((a, b) => a + b, 0), 30_000);
+});
+
+test("the app with no dSYM in the archive is refused without waiting: Sentry cannot change that",
+  async () => {
+  const r = await check(without(load("Asilak-1074-library-present.handbuilt.json"), "Asilak.app.dSYM"));
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.sleeps, []);
+});
+
+test("it only reads: every call is a GET to the dsyms listing, every slice asked, with the token as a bearer",
+  async () => {
+    const r = await check(load("Asilak-mac-1191.json"), { sleep: async () => {} });
+    const first = r.calls.filter((c, i, all) => all.findIndex((d) => d.url === c.url) === i);
+    assert.equal(first.length, 7);
+    for (const c of r.calls) {
+      const listing = "https://sentry.example/api/0/projects/o/p/files/dsyms/?query=";
+      assert.ok(c.url.startsWith(listing), c.url);
+      assert.match(c.url.slice(listing.length), /^[0-9a-f-]{36}$/);
+      assert.equal(c.init?.method ?? "GET", "GET");
+      assert.equal(c.init.headers.Authorization, "Bearer t");
+    }
+  });
+
+test("one line per slice (verdict, arch, debug id, path, dSYM, Sentry) and a summary line", async () => {
+  const r = await check(load("Asilak-1191.json"));
+  assert.equal(r.lines.length, 11);
+  const slice = /^(ok|short) +arm64e? +[0-9a-f-]{36} +Asilak\.app\/\S.* +dSYM: (yes|no) +Sentry: /;
+  assert.match(r.lines[0], slice);
+  assert.match(r.lines.at(-1), /Asilak-1191\.xcarchive: 10 slices, 3 ok, 7 short: refused/);
+});
+
+test("the slices come from every Mach-O under the app and every dSYM's DWARF file", () => {
+  const root = mkdtempSync(join(tmpdir(), "apple-symbols-"));
+  const archive = join(root, "A.xcarchive");
+  const put = (rel, bytes) => {
+    mkdirSync(dirname(join(archive, rel)), { recursive: true });
+    writeFileSync(join(archive, rel), Buffer.concat([Buffer.from(bytes), Buffer.alloc(64)]));
+  };
+  put("Products/Applications/A.app/A", [0xcf, 0xfa, 0xed, 0xfe]);
+  put("Products/Applications/A.app/Frameworks/S.framework/S", [0xca, 0xfe, 0xba, 0xbe]);
+  put("Products/Applications/A.app/Frameworks/l.dylib", [0xca, 0xfe, 0xba, 0xbf]);
+  put("Products/Applications/A.app/Info.plist", [0x62, 0x70, 0x6c, 0x69]);
+  put("Products/Applications/A.app/icon.png", [0x89, 0x50, 0x4e, 0x47]);
+  put("dSYMs/A.app.dSYM/Contents/Resources/DWARF/A", [0xcf, 0xfa, 0xed, 0xfe]);
+  put("dSYMs/A.app.dSYM/Contents/Info.plist", [0x3c, 0x3f, 0x78, 0x6d]);
+  const app = join(archive, "Products/Applications/A.app");
+  assert.deepEqual(findMachO(app).map((f) => f.slice(app.length + 1)).sort(), [
+    "A", "Frameworks/S.framework/S", "Frameworks/l.dylib",
+  ]);
+  const b = archiveBinaries(archive);
+  assert.equal(b.products.length, 3);
+  assert.deepEqual(b.dsyms, [posix.join(archive, "dSYMs/A.app.dSYM/Contents/Resources/DWARF/A")]);
+});
+
+test("Sentry's org, project and token come from the environment, else ~/.sentryclirc, never a default",
+  () => {
+  const rc = "[auth]\ntoken=rc-token\n\n[defaults]\norg=rc-org\nproject=rc-project\n";
+  assert.deepEqual(sentryConfig({ SENTRY_AUTH_TOKEN: "e", SENTRY_ORG: "eo", SENTRY_PROJECT: "ep" }, rc),
+    { base: "https://sentry.io", org: "eo", project: "ep", token: "e" });
+  assert.deepEqual(sentryConfig({}, rc),
+    { base: "https://sentry.io", org: "rc-org", project: "rc-project", token: "rc-token" });
+  assert.throws(() => sentryConfig({ SENTRY_ORG: "o", SENTRY_PROJECT: "p" }, ""), /token/);
+  assert.throws(() => sentryConfig({ SENTRY_AUTH_TOKEN: "e", SENTRY_PROJECT: "p" }, ""), /org/);
+  assert.throws(() => sentryConfig({ SENTRY_AUTH_TOKEN: "e", SENTRY_ORG: "o" }, ""), /project/);
+});
+
+test("no project in the environment or the rc is refused, naming where to set it, and no app is assumed",
+  () => {
+  // The rc this Mac has: a token and an org, no project. Every app shares it, so a default would ask the
+  // wrong one.
+  const rc = "[auth]\ntoken=rc-token\n\n[defaults]\norg=some-org\n";
+  let message = "";
+  try {
+    sentryConfig({}, rc);
+  } catch (e) {
+    message = e.message;
+  }
+  assert.match(message, /^no Sentry project: /);
+  assert.match(message, /SENTRY_PROJECT/);
+  assert.match(message, /~\/\.sentryclirc/);
+  assert.doesNotMatch(message, /asilak|sentry-env\.sh/i);
+});
+
+test("nothing below the check's header names one app: no app's project, org, script or archive", () => {
+  // The header names where the check came from (asilak's commit) and how apps copy it; the code names nobody.
+  const source = readFileSync(join(here, "check-apple-symbols.mjs"), "utf8");
+  const code = source.slice(source.indexOf("*/") + 2);
+  assert.doesNotMatch(code, /asilak|vinto|echo-xl|sentry-env\.sh|Scripts\//i);
+});
+
+test("run through a symlinked repo path, the command line still runs: a missing archive exits non-zero",
+  () => {
+  // Node resolves symlinks in import.meta.url but not in process.argv[1]; a guard comparing the two
+  // skipped main(), printed nothing and exited 0, which a caller took as a pass (asilak S-8 review F-1).
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), "check-apple-symbols-link-")));
+  const repo = join(dir, "repo");
+  symlinkSync(realpathSync(join(here, "..")), repo);
+  const env = { ...process.env, HOME: dir };
+  for (const k of ["SENTRY_AUTH_TOKEN", "SENTRY_ORG", "SENTRY_PROJECT", "SENTRY_URL"]) delete env[k];
+  const cli = join(repo, "Scripts", "check-apple-symbols.mjs");
+  const r = spawnSync(process.execPath, [cli, join(dir, "missing.xcarchive")],
+    { cwd: dir, env, encoding: "utf8" });
+  assert.notEqual(r.status, 0, `stdout: ${r.stdout}\nstderr: ${r.stderr}`);
+  assert.match(r.stderr, /check-apple-symbols: /);
+});
+
+test("the check is gulnya's, byte for byte below its header, at the commit the header names", (t) => {
+  // Vinto's build reads no gulnya file, so the copy can drift unseen; this reads gulnya only when it is
+  // checked out beside Vinto, and skips otherwise.
+  const copy = readFileSync(join(here, "check-apple-symbols.mjs"), "utf8");
+  const commit = copy.match(/as of gulnya commit ([0-9a-f]{7,40})/)?.[1];
+  assert.ok(commit, "the copy's header names no gulnya commit");
+  const gulnya = join(here, "..", "..", "gulnya");
+  const r = spawnSync("git", ["-C", gulnya, "show", `${commit}:tools/check-apple-symbols.mjs`],
+    { encoding: "utf8" });
+  if (r.status !== 0) {
+    t.skip(`${gulnya} at ${commit} not readable here: ${r.stderr.trim()}`);
+    return;
+  }
+  const below = (text) => text.slice(text.search(/^\/\*\*/m));
+  assert.equal(below(copy), below(r.stdout), `Scripts/check-apple-symbols.mjs differs from gulnya ${commit}`);
+});
