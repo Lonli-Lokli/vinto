@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Development export options: an .ipa of the Release archive, signed for the team's registered
+     devices, to install on a phone and crash it on purpose (vinto/ios-crash-frames-have-no-lines).
+
+         node Scripts/archive-ios.mjs --export development build/proof-export
+
+     The script archives, uploads the archive's dSYMs to Sentry and checks Sentry holds them before it
+     exports with this file, so a crash from the installed build symbolicates. `debugging` is the method
+     Xcode 15.3 and later call what was `development`. -->
+<plist version="1.0">
+<dict>
+    <key>method</key>
+    <string>debugging</string>
+    <key>teamID</key>
+    <string>JNHFD8PCM8</string>
+    <key>signingStyle</key>
+    <string>automatic</string>
+    <key>destination</key>
+    <string>export</string>
+</dict>
+</plist>
