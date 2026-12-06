@@ -330,6 +330,8 @@
          already signed (+3 / −1) by the caller. -->
     <string name="table_round_you_won">You won this round</string>
     <string name="table_round_you_lost">You lost this round</string>
+    <string name="table_round_coalition_won">The coalition won this round</string>
+    <string name="table_round_coalition_lost">The coalition lost this round</string>
     <string name="table_round_points_you_called">You take %1$s, and the others take %2$s each.</string>
     <string name="table_round_points_they_called">%1$s takes %2$s, and everyone else takes %3$s each.</string>
 

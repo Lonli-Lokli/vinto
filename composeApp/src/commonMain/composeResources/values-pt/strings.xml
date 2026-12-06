@@ -263,6 +263,8 @@
     <string name="table_see_score">Ver a pontuação</string>
     <string name="table_round_you_won">Você venceu esta rodada</string>
     <string name="table_round_you_lost">Você perdeu esta rodada</string>
+    <string name="table_round_coalition_won">A coalizão venceu esta rodada</string>
+    <string name="table_round_coalition_lost">A coalizão perdeu esta rodada</string>
     <string name="table_round_points_you_called">Você fica com %1$s, e os outros ficam com %2$s cada.</string>
     <string name="table_round_points_they_called">%1$s fica com %2$s, e todos os outros ficam com %3$s cada.</string>
 

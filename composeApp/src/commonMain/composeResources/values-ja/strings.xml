@@ -268,6 +268,8 @@
     <string name="table_see_score">スコアを見る</string>
     <string name="table_round_you_won">このラウンドは勝ちです</string>
     <string name="table_round_you_lost">このラウンドは負けです</string>
+    <string name="table_round_coalition_won">このラウンドは連合の勝ちです</string>
+    <string name="table_round_coalition_lost">このラウンドは連合の負けです</string>
     <string name="table_round_points_you_called">獲得は%1$s、他の人はそれぞれ%2$sです。</string>
     <string name="table_round_points_they_called">%1$sの獲得は%2$s、他の人はそれぞれ%3$sです。</string>
 

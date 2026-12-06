@@ -138,11 +138,17 @@ test('a bot calls first: the coalition says it knows nothing, starts the turns, 
     drawn: { show: ['You drew the 2', ['Swap Cards'], ['Discard']], on: { Discard: 'toss' } },
     // The call is Bot 2's: no Call Vinto on offer now, and none pressed.
     toss: { show: ['The 2 went down. Toss in a match?', ['Continue'], ...hand()], on: { Continue: 'over' } },
-    over: { show: ['You won this round', ['See the score']] },
+    // A bot called, so we are in the coalition and the felt names it: its round won is ours.
+    over: { show: ['The coalition won this round', ['See the score']] },
   }, 'called');
   const round = await playRound(ui, FAST);
   assert.deepEqual(round, { verdict: 'won', draws: 1, discards: 1, called: false });
   assert.deepEqual(tapped, ['Share what I know', 'That’s all I know', 'Start the turns', 'Draw Card', 'Discard', 'Continue']);
+});
+
+test('a bot\'s call that held is read as our round lost ("The coalition lost this round")', async () => {
+  const { ui } = device({ over: { show: ['Round over', 'The coalition lost this round', ['See the score']] } }, 'over');
+  assert.equal((await playRound(ui, FAST)).verdict, 'lost');
 });
 
 test('the round going Home is a failure, and Home\'s Continue is never pressed for the table\'s', { timeout: 20_000 }, async () => {

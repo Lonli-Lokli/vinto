@@ -272,6 +272,8 @@
     <string name="table_see_score">Переглянути рахунок</string>
     <string name="table_round_you_won">Ви виграли цей раунд</string>
     <string name="table_round_you_lost">Ви програли цей раунд</string>
+    <string name="table_round_coalition_won">Коаліція виграла цей раунд</string>
+    <string name="table_round_coalition_lost">Коаліція програла цей раунд</string>
     <string name="table_round_points_you_called">Ви отримуєте %1$s, а інші отримують по %2$s.</string>
     <string name="table_round_points_they_called">%1$s отримує %2$s, а всі інші отримують по %3$s.</string>
 
