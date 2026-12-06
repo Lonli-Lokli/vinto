@@ -266,6 +266,8 @@
     <string name="table_see_score">Skoru gör</string>
     <string name="table_round_you_won">Bu turu kazandınız</string>
     <string name="table_round_you_lost">Bu turu kaybettiniz</string>
+    <string name="table_round_coalition_won">Koalisyon bu turu kazandı</string>
+    <string name="table_round_coalition_lost">Koalisyon bu turu kaybetti</string>
     <string name="table_round_points_you_called">Siz %1$s alıyorsunuz, diğerleri kişi başı %2$s alıyor.</string>
     <string name="table_round_points_they_called">%1$s alıyor: %2$s, herkes kişi başı %3$s alıyor.</string>
 

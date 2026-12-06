@@ -275,6 +275,8 @@
     <string name="table_see_score">Посмотреть счёт</string>
     <string name="table_round_you_won">Раунд за вами</string>
     <string name="table_round_you_lost">Раунд не за вами</string>
+    <string name="table_round_coalition_won">Раунд за коалицией</string>
+    <string name="table_round_coalition_lost">Раунд не за коалицией</string>
     <string name="table_round_points_you_called">Вы получаете %1$s, остальные получают по %2$s.</string>
     <string name="table_round_points_they_called">%1$s получает %2$s, остальные получают по %3$s.</string>
 
