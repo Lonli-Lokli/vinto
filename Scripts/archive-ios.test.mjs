@@ -183,3 +183,92 @@ test("a check that exits 0 without this archive's `: passed` summary line export
   }
 });
 
+test("a failed upload stops before the check and the export", () => {
+  const { run } = setup();
+  const r = run(["--export", "app-store", "dist"], { STUB_UPLOAD_EXIT: "3" });
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /archive-ios: .*upload/);
+  assert.deepEqual(r.names, ["xcodegen", "xcodebuild archive", "sentry-cli"]);
+});
+
+test("a failed archive stops before the upload; so does an archive xcodebuild never wrote", () => {
+  const { run } = setup();
+  const failed = run(["--export", "app-store", "dist"], { STUB_ARCHIVE_EXIT: "65" });
+  assert.notEqual(failed.status, 0);
+  assert.match(failed.stderr, /archive-ios: .*xcodebuild archive/);
+  assert.deepEqual(failed.names, ["xcodegen", "xcodebuild archive"]);
+  const missing = run([], { STUB_NO_ARCHIVE: "1" });
+  assert.notEqual(missing.status, 0);
+  assert.match(missing.stderr, /archive-ios: no archive at /);
+  assert.deepEqual(missing.names, ["xcodegen", "xcodebuild archive"]);
+});
+
+test("a failed xcodegen or a missing build number stops before xcodebuild", () => {
+  const { run } = setup();
+  const gen = run([], { STUB_XCODEGEN_EXIT: "1" });
+  assert.notEqual(gen.status, 0);
+  assert.match(gen.stderr, /archive-ios: .*xcodegen/);
+  assert.deepEqual(gen.names, ["xcodegen"]);
+  const number = run([], { BUILD_NUMBER: "" }); // the temp folder is no git checkout: build-number.sh refuses
+  assert.notEqual(number.status, 0);
+  assert.match(number.stderr, /archive-ios: .*build number/);
+  assert.deepEqual(number.names, []);
+});
+
+test("a failed export exits non-zero after a passing check", () => {
+  const { run } = setup();
+  const r = run(["--export", "app-store", "dist"], { STUB_EXPORT_EXIT: "70" });
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /archive-ios: .*export/);
+});
+
+// xcodebuild is not among them: /usr/bin/xcodebuild is on every Mac.
+test("no sentry-cli or xcodegen on PATH, or no Sentry token, stops before anything runs", () => {
+  const { root, run } = setup();
+  for (const missing of ["sentry-cli", "xcodegen"]) {
+    const only = join(root, `bin-without-${missing}`);
+    mkdirSync(only);
+    for (const name of ["sentry-cli", "xcodebuild", "xcodegen"].filter((n) => n !== missing)) {
+      copyFileSync(join(root, "bin", name), join(only, name));
+      chmodSync(join(only, name), 0o755);
+    }
+    const r = run([], {}, { path: `${only}:/usr/bin:/bin` });
+    assert.notEqual(r.status, 0, missing);
+    assert.match(r.stderr, new RegExp(`archive-ios: ${missing} not found`));
+    assert.deepEqual(r.names, [], missing);
+  }
+  const { run: bare } = setup({ rc: false });
+  const r = bare([]);
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /archive-ios: no Sentry token/);
+  assert.deepEqual(r.names, []);
+  assert.equal(bare([], { SENTRY_AUTH_TOKEN: "t" }).status, 0);
+});
+
+test("no flag skips anything: an unknown option or a half-given --export is refused before anything runs",
+  () => {
+  const { run } = setup();
+  for (const args of [["--skip-check"], ["--no-upload"], ["--export"], ["--export", "development"],
+    ["--export", "ad-hoc", "out"], ["--export", "app-store", "dist", "extra"]]) {
+    const r = run(args);
+    assert.equal(r.status, 2, args.join(" "));
+    assert.match(r.stderr, /usage: node Scripts\/archive-ios\.mjs/);
+    assert.deepEqual(r.names, [], args.join(" "));
+  }
+});
+
+test("the archive path is the one the repo's other tools read: build/Vinto.xcarchive", () => {
+  const source = readFileSync(join(repo, "Scripts", "archive-ios.mjs"), "utf8");
+  assert.match(source, /"build", "Vinto\.xcarchive"/);
+  for (const reader of ["iosApp/ExportOptions-size.plist", "VERSIONING.md"]) {
+    assert.match(readFileSync(join(repo, reader), "utf8"), /build\/Vinto\.xcarchive/, reader);
+  }
+});
+
+test("the development export plist is a debugging export for team JNHFD8PCM8, signed automatically", () => {
+  const plist = readFileSync(join(repo, "iosApp", "ExportOptions-development.plist"), "utf8");
+  const value = (key) => plist.match(new RegExp(`<key>${key}</key>\\s*<string>([^<]*)</string>`))?.[1];
+  assert.equal(value("method"), "debugging");
+  assert.equal(value("teamID"), "JNHFD8PCM8");
+  assert.equal(value("signingStyle"), "automatic");
+});
