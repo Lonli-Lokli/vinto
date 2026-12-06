@@ -228,6 +228,62 @@ class CoalitionHumanMemberTest {
         )
     }
 
+    /**
+     * The same table with a bot where the person sat: bot-2 has said it holds a six and a
+     * Joker, so a six from bot-1 lets it throw and finish on the Joker, under the caller's 5.
+     */
+    private fun aSixATeammateBotCanMatch(barred: Boolean): GameState {
+        val caller = seat("caller", isHuman = false, ranks = listOf(Rank.TWO, Rank.TWO, Rank.ACE))
+            .let { it.copy(claims = it.cards.mapIndexed { position, card -> said(position, card.rank) }) }
+        val bot2 = seat("bot-2", isHuman = false, ranks = listOf(Rank.SIX, Rank.JOKER))
+            .copy(claims = listOf(said(0, Rank.SIX), said(1, Rank.JOKER)))
+        val state = finalRound(
+            players = listOf(
+                seat("bot-1", isHuman = false, ranks = listOf(Rank.SEVEN, Rank.EIGHT, Rank.SIX)),
+                caller,
+                bot2,
+                seat("bot-3", isHuman = false, ranks = listOf(Rank.TEN, Rank.TEN)),
+            ),
+            callerId = "caller",
+        )
+        val failed = FailedTossInAttempt(
+            playerId = "bot-2",
+            cardRank = Rank.FIVE,
+            position = 0,
+            expectedRanks = listOf(Rank.FOUR),
+        )
+        return state.copy(roundFailedAttempts = if (barred) listOf(failed) else emptyList())
+    }
+
+    @Test
+    fun aBotDiscardsTheRankATeammateBotHolds() {
+        val state = aSixATeammateBotCanMatch(barred = false)
+
+        val decision = planCoalitionDrawnCard(buildCoalitionPlanInput(state, "bot-1")!!, card(Rank.THREE))
+
+        assertEquals(
+            CoalitionDrawnCardDecision.Swap(position = 2),
+            decision,
+            "the three should go in over bot-1's six, so bot-2 can throw its six and finish on the Joker",
+        )
+    }
+
+    @Test
+    fun aBotDoesNotCountOnABarredTeammateBotTossingIn() {
+        // bot-2 guessed wrong in this final round, so the engine bars it until scoring, and
+        // BotRunner never throws for it: a six put down for it to match wins nothing.
+        val state = aSixATeammateBotCanMatch(barred = true)
+
+        val input = buildCoalitionPlanInput(state, "bot-1")!!
+        val decision = planCoalitionDrawnCard(input, card(Rank.THREE))
+
+        assertFalse(input.members.first { it.id == "bot-2" }.canTossIn, "the bar did not reach the plan")
+        assertTrue(
+            decision != CoalitionDrawnCardDecision.Swap(position = 2),
+            "the plan counted on a barred bot tossing in: $decision",
+        )
+    }
+
     @Test
     fun aBotDoesNotCountOnAHumanTossingACardOnlyItsOwnPeekRevealed() {
         // A nine played at the person's unnamed six would show it to bot-1, and in the search
