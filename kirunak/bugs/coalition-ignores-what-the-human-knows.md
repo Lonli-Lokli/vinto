@@ -57,6 +57,10 @@ Nine peeks on it, and Tide's Queen then took Ember's Ace instead of the Joker.
 - red before the bot fix: `ABotsFinalRoundPeekIsSaidAloudTest` 2 of 3 failed (a Nine at a hand bot-3 had spoken about, a Queen's two cards: neither claimed), the pre-call peek staying private passed; `CoalitionHumanMemberTest` 19 of 19 [file /private/tmp/claude-501/s/703872683481/scratchpad/botpeek-red.log]
 - green after it: `:shared:bot:jvmTest` 224, `:shared:client:jvmTest` 468, `:shared:room:jvmTest` 152, 0 failed, `:shared:bot:detekt` clean; the client task was marked failed only for `EverySeatsOwnHandTest.onlyTheSeatThatFinishedLowestBanksAWin` at 10.0 s against the 10 s limit under three suites' load, 2.84 s alone [file /private/tmp/claude-501/s/703872683481/scratchpad/botpeek-green.log] [file /private/tmp/claude-501/s/703872683481/scratchpad/botpeek-slow.log]
 
+- review 1 of 5081e53f: nothing tested that the bots' moves read the pooled picture, every pooled test passed POOLED to buildCoalitionPlanInput by hand and none ran BotRunner, so dropping the argument at the four sites would bring the fault back silently; and the test file's comment stated the owner's rule backwards [file kirunak/bugs/coalition-ignores-what-the-human-knows/review-1.md]
+- red with planForAMove on SPOKEN: ABotsMoveReadsWhatItsTeammatesSawTest 2 of 2 failed, the Nine peeked the Joker bot-4 already knew, the Queen left it [file /private/tmp/claude-501/s/703872683481/scratchpad/knows-red.log]
+- green with the fix: `:shared:bot:jvmTest` 226 tests, 0 failed, `:shared:bot:detekt` clean [file /private/tmp/claude-501/s/703872683481/scratchpad/knows-green.log]
+
 ## Fix written
 - `buildCoalitionPlanInput` takes a `PlanSight`: `POOLED` reads every coalition seat's sightings from the engine's record (own read cards and `opponentKnowledge`, the human's included); `SPOKEN`, the default, reads claims and the acting seat's own hand, as before, for everything sent to a person (talk, answers, the board); docs in `docs/bot/MCTS-REVIEW.md` §4 [commit 11fc2777]
 - the bots' own moves (turn start, drawn card, action targets, toss-ins) read `POOLED`; tests for the Joker known, the peek not wasted, the Queen taking the Joker, and a private peek kept out of the spoken picture, with `BoardProposalsTest.theBestTradeConcentratesTheLowCards` holding the board [commit ae53224a]
@@ -65,6 +69,7 @@ Nine peeks on it, and Tide's Queen then took Ember's Ace instead of the Joker.
 - `AFinalRoundPeekIsSaidAloudTest`: a Nine, a Queen's two cards, a pre-call peek saying nothing, and the claim leaving the phone before the move online [commit 9a856303]
 - a coalition bot ending a final-round look declares the card it looked at first, one `DECLARE_CARDS` per hand, before the move that ends it (`BotRunner.peekSaidAloud`), so local games and rooms alike give every teammate the same claim whoever looked; nothing said twice; `docs/game-engine/VISIBILITY.md` names both mechanisms [commit d1788784]
 - `ABotsFinalRoundPeekIsSaidAloudTest`: a Nine at a hand already spoken about, a Queen's two cards, a bot's pre-call peek saying nothing [commit 5081e53f]
+- review 1: the toss-in, turn-start, drawn-card and action-target sites share `planForAMove`, the one place that pools, and `ABotsMoveReadsWhatItsTeammatesSawTest` drives `BotRunner` through a final round where only another bot saw the person's Joker; the test file's comment states the owner's rule [commit e3f33608]
 
 ## Questions
 1. Whose knowledge does the coalition share?
