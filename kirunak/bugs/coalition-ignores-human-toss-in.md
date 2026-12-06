@@ -29,9 +29,16 @@ owner's Joker, which it already knew. The coalition still won, only because Tide
 - `CoalitionHumanMemberTest.aBotDiscardsTheRankItsHumanTeammateWasToldTheyHold` failed on master (`expected:<Swap(position=2)> but was:<Discard>`) and passes with the fix; `aBotDoesNotCountOnAHumanTossingACardNobodyNamed` passes on both; `:shared:bot:jvmTest` is 218 tests green and `:shared:bot:detekt` clean on the branch [file /private/tmp/claude-501/s/703872683481/scratchpad/green2.log]
 - with no human member `afterDiscard` resolves the window exactly as before, so all-bot play (`SelfPlayGateDeepTest`, the tournament) cannot move [file shared/bot/src/commonMain/kotlin/game/vinto/bot/CoalitionSearch.kt]
 - the human's turn is the plan's to talk about, never to control (owner's earlier rule: the plan is information only and speaks only of known cards) [file /Users/volha/.claude/projects/-Users-volha-sources-vinto/memory/plan-is-talk-not-control.md]
+- review 1 of d266d64d found four faults: the shortlist ranked each option by the branch where the human throws, so a sure line could be cut; a human barred from tossing in was still counted on; the six-and-Joker test passed only on a tie-break, the Joker being unclaimed; and a card a simulated peek or swap revealed counted as named [file kirunak/bugs/coalition-ignores-human-toss-in/review-1.md]
+- the three new tests (the reviewer's Queen position, a barred human, a card only bot-1's own peek revealed) failed on d266d64d's code: the Queen bet on the throw over the sure swap, the plan counted on the barred person, and on the peeked card [file /private/tmp/claude-501/s/703872683481/scratchpad/tossin-red.log]
+- with the review's fixes: `:shared:bot:detekt` clean and the four coalition suites green (CoalitionHumanMemberTest 19, CoalitionPlannerTest 15, CoalitionCooperationTest 8, BoardProposalsTest 12) [file /private/tmp/claude-501/s/703872683481/scratchpad/tossin-green.log]
+- the whole `:shared:bot:jvmTest` on c357695c: 221 tests, none failed [file /private/tmp/claude-501/s/703872683481/scratchpad/tossin-full.log]
+- left out, a separate fault: `resolveTossIn` still counts a barred bot's throws, though `BotRunner` skips a barred bot when it acts [file shared/bot/src/commonMain/kotlin/game/vinto/bot/BotRunner.kt]
 
 ## Fix written
 - a human teammate holding a matching card the table has named now throws it in the plan's toss-in window at `HUMAN_TOSS_PROBABILITY` 0.8, averaged with the window without it; their tossed action stays theirs; a two-way chance costs no lookahead turn; doc line in `docs/bot/MCTS-REVIEW.md` §4.4 [commit d266d64d]
+- review 1: the shortlist averages the toss-in split; a barred human (`isBarredFromTossIn`) is never counted on; only a card named to the table (`PlanCard.named`: a claim, or the acting bot's own declared rank) counts [commit 3e4d6b4b]
+- review 1: the six-and-Joker test claims the Joker too, and three new tests: a sure swap over an 80% throw, a barred human, a card only a peek revealed [commit c357695c]
 
 ## Questions
 1. Should the planner count on a human teammate tossing in a card whose rank that human has seen and the coalition has been told?
