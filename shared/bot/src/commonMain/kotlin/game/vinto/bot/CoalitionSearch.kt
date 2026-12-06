@@ -297,9 +297,10 @@ internal class CoalitionSearch(input: CoalitionPlanInput) {
      *
      * Every coalition *bot* sheds what matches, and a tossed Jack, Queen or King plays its
      * action on the way out — which can open a further window. With [humansToss], a human
-     * member sheds too, by [humanThrows]: only a card the table has named, and only while the
-     * engine still lets them throw. Whatever action it carries is theirs to play, so the plan
-     * does not play it for them. [afterDiscard] decides how far to count on that.
+     * member sheds too, by [humanThrows]: only a card the table has named. Whatever action it
+     * carries is theirs to play, so the plan does not play it for them. [afterDiscard] decides
+     * how far to count on that. A seat the engine has barred sheds nothing, bot or person:
+     * BotRunner never throws for a barred bot, and the person cannot throw at all.
      */
     private fun resolveTossIn(hands: Hands, ranks: List<Rank>, humansToss: Boolean = false): TossInOutcome {
         val active = ranks.toMutableSet()
@@ -314,15 +315,13 @@ internal class CoalitionSearch(input: CoalitionPlanInput) {
             var changed = false
 
             for (member in current.indices) {
-                val isBot = memberIsBot[member]
-                if (!isBot && !humansToss) continue
                 val hand = current[member]
-                val tossed = hand.filter {
-                    it.rank in active && if (isBot) shouldTossCard(it) else humanThrows(member, it)
-                }
+                val tossed = throwsFrom(member, hand, active, humansToss)
                 if (tossed.isEmpty()) continue
 
-                if (isBot) tossedActions += tossed.map { it.rank }.filter { it in COALITION_ACTION_RANKS }
+                if (memberIsBot[member]) {
+                    tossedActions += tossed.map { it.rank }.filter { it in COALITION_ACTION_RANKS }
+                }
                 afterRound[member] = hand - tossed.toSet()
                 changed = true
             }
@@ -348,15 +347,29 @@ internal class CoalitionSearch(input: CoalitionPlanInput) {
     }
 
     /**
+     * What [member] throws from [hand] into a window open to [active] ranks: nothing at all
+     * from a barred seat, and from a person only when [humansToss].
+     */
+    private fun throwsFrom(
+        member: Int,
+        hand: List<PlanCard>,
+        active: Set<Rank>,
+        humansToss: Boolean,
+    ): List<PlanCard> {
+        val isBot = memberIsBot[member]
+        if (!memberCanToss[member]) return emptyList()
+        if (!isBot && !humansToss) return emptyList()
+        return hand.filter { it.rank in active && if (isBot) shouldTossCard(it) else humanThrows(it) }
+    }
+
+    /**
      * Whether the plan may count on a human member throwing [card] into a window it matches.
      *
      * Only a card named to the table: the plan knows the cards a simulated peek turns up, and
-     * a bot's own card a simulated swap hands over, and the person knows neither. And never
-     * once the engine has barred the seat for the rest of the round, where the throw is not a
-     * choice they could make at all.
+     * a bot's own card a simulated swap hands over, and the person knows neither. A barred
+     * seat never gets this far: [resolveTossIn] skips it.
      */
-    private fun humanThrows(member: Int, card: PlanCard): Boolean =
-        memberCanToss[member] && card.named && shouldTossCard(card)
+    private fun humanThrows(card: PlanCard): Boolean = card.named && shouldTossCard(card)
 
     /**
      * A card lands on the pile, the window opens, and this is what is left afterwards.

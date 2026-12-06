@@ -283,6 +283,8 @@ so the comparison leans toward taking. Same mode on both sides, or the draw side
   from `isBarredFromTossIn`); and the throw stays a chance in the **shortlist** as well as the
   lookahead (`tossSplit`), so a line that needs the throw cannot crowd out a certain one before
   the search weighs it. It stays a chance because the throw is the person's choice.
+  The bar holds for bots too: a barred bot sheds nothing in the plan's windows, as BotRunner
+  never throws for it (the bug vinto/coalition-counts-barred-bot-toss, 2026-12-06).
 - Swaps that move no points are skipped (`swapsBetween`), which is correct for the objective and
   would need revisiting only if a swap's *information* value were modelled (§4.2).
 
