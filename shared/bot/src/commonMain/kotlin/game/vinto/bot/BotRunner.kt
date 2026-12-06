@@ -27,6 +27,7 @@ import game.vinto.shapes.Rank
 import game.vinto.shapes.SelectActionTargetPayload
 import game.vinto.shapes.SwapCardPayload
 import game.vinto.shapes.TableTalk
+import game.vinto.shapes.TargetType
 import game.vinto.shapes.actorId
 import game.vinto.shapes.believedAt
 import kotlin.random.Random
@@ -122,6 +123,7 @@ class BotRunner(
         state.phase == GamePhase.SCORING -> null
         state.phase == GamePhase.SETUP -> setupAction(state)
         else -> coalitionDeclarationAction(state)
+            ?: peekSaidAloud(state)
             ?: if (state.subPhase == GameSubPhase.TOSS_QUEUE_ACTIVE && state.activeTossIn != null) {
                 tossInAction(state, state.activeTossIn!!)
             } else {
@@ -181,6 +183,47 @@ class BotRunner(
         return speakers.firstNotNullOfOrNull { ownHandAction(state, it) }
             ?: speakers.firstNotNullOfOrNull { seenElsewhereAction(state, it) }
             ?: speakers.firstNotNullOfOrNull { contradictionAction(state, it) }
+    }
+
+    /**
+     * A coalition bot ending a look in the final round says first what the look showed: one
+     * `DECLARE_CARDS` per hand it looked into, before the `CONFIRM_PEEK` or the Queen's decision.
+     *
+     * The owner, 2026-12-06: "make sure that every nine or queen during coalition is shared
+     * between all teammates regardless of who made the call, human or bot, and who is listening,
+     * human or bot ... They might use different mechanisms but outcome should be same". A
+     * person's client does the same for their own look (`peekSaidAloud` in `shared/client`).
+     * The bots' moves pooled a bot's sighting already; what this adds is the person beside them,
+     * who hears only claims. [seenElsewhereAction] speaks once a seat, so a Nine aimed later at a
+     * hand the bot had already talked about used to reach no person at all.
+     *
+     * It says the real card, not its memory: the look is happening now. Never before the call,
+     * never from the caller, and nothing it has said already.
+     */
+    private fun peekSaidAloud(state: GameState): GameAction? {
+        val pending = state.pendingAction ?: return null
+        val peeker = state.players.firstOrNull { it.id == pending.playerId } ?: return null
+        if (state.phase != GamePhase.FINAL || state.vintoCallerId == null) return null
+        if (!peeker.isBot || peeker.id == state.vintoCallerId) return null
+        val looks = when (pending.targetType) {
+            TargetType.OWN_CARD, TargetType.OPPONENT_CARD -> 1
+            TargetType.PEEK_THEN_SWAP -> 2
+            TargetType.SWAP_CARDS, TargetType.FORCE_DRAW, TargetType.DECLARE_ACTION, null -> return null
+        }
+        if (pending.targets.size < looks) return null
+        return pending.targets
+            .mapNotNull { target ->
+                val owner = state.players.firstOrNull { it.id == target.playerId }
+                val card = owner?.cards?.getOrNull(target.position) ?: return@mapNotNull null
+                val claim = Claim(peeker.id, listOf(target.position), listOf(card.rank))
+                claim.takeUnless { it in owner.claims.orEmpty() }?.let { owner.id to it }
+            }
+            .groupBy({ it.first }, { it.second })
+            .entries
+            .firstOrNull()
+            ?.let { (owner, claims) ->
+                GameAction.DeclareCards(DeclareCardsPayload(peeker.id, owner, claims))
+            }
     }
 
     /**
