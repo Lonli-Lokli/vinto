@@ -1,0 +1,26 @@
+# S-4: the proof branch's archive, trimmed. The full xcodebuild log (3,750 lines) is kept outside git; this file keeps its
+# first line, and every line from the archive's end on: the upload, the check and the export.
+
+proof at 7c4ca740edb5a74dd6235b0022b6d5c9cd179323, build 899
+...
+** ARCHIVE SUCCEEDED **
+
+> Found 3 debug information files
+> Resolved source code for 1 debug information file
+> Prepared debug information files for upload
+> Uploaded 4 missing debug information files
+> File processing complete:
+
+       OK 9df00cb7-052c-3cd8-8b5e-a0c80eed8402 (Sentry; arm64 library)
+       OK c1ba3455-51a6-3b6f-8603-e8e0d4609f39 (Vinto; arm64 sources)
+       OK c1ba3455-51a6-3b6f-8603-e8e0d4609f39 (Vinto; arm64 executable)
+       OK c1ba3455-51a6-3b6f-8603-e8e0d4609f39 (Vinto; arm64 debug companion)
+ok     arm64  9df00cb7-052c-3cd8-8b5e-a0c80eed8402  Vinto.app/Frameworks/Sentry.framework/Sentry  dSYM: no  Sentry: lib: symtab
+ok     arm64  c1ba3455-51a6-3b6f-8603-e8e0d4609f39  Vinto.app/Vinto  dSYM: yes  Sentry: exe: symtab+unwind; dbg: debug+symtab+unwind; src: sources
+Vinto.xcarchive: 2 slices, 2 ok, 0 short: passed
+archive-ios: /Users/volha/sources/vinto-proof-ios-crash/build/Vinto.xcarchive (build 899): symbols uploaded and held by Sentry
+2026-12-07 01:48:52.566 xcodebuild[57412:38958130] [MT] IDEDistribution: -[IDEDistributionLogging _createLoggingBundleAtPath:]: Created bundle at path "/var/folders/mj/px59qp695p71blr339csbzx00000gn/T/iosApp_2026-12-07_01-48-52.565.xcdistributionlogs".
+Exported iosApp to: /Users/volha/sources/vinto-proof-ios-crash/build/proof-export
+** EXPORT SUCCEEDED **
+
+archive-ios: exported (development) to /Users/volha/sources/vinto-proof-ios-crash/build/proof-export

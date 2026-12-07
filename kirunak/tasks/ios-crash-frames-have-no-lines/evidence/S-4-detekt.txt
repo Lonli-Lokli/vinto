@@ -1,0 +1,2 @@
+detekt on the proof branch at 7c4ca740edb5a74dd6235b0022b6d5c9cd179323
+(gradle detekt, -q: no output means no finding; the job went on to the archive, which runs only when detekt exits 0)
