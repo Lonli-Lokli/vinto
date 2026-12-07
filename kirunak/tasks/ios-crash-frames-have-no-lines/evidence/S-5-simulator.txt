@@ -1,0 +1,12 @@
+2026-12-07T08:04:18Z
+proof at 23023dce4a5972fa3265d375048a9cc663cd1674, build 900
+** BUILD SUCCEEDED **
+app: build/proof-sim/Build/Products/Release-iphonesimulator/Vinto.app
+2026-12-07T08:12:35Z launch uncaught
+app.kupalinka.vinto: 74687
+2026-12-07T08:13:04Z launch plain
+app.kupalinka.vinto: 75105
+2026-12-07T08:13:44Z
+--- read after the run (this Mac's DiagnosticReports): Vinto-2026-12-07-081328.ips, build 900, pid 74687 (the uncaught
+launch), launched 08:12:45.75Z, crashed 08:13:05.62Z, SIGABRT from kotlin::ProcessUnhandledException via
+terminateWithUnhandledException: the trigger fired, and the plain launch (pid 75105) ran from just after it for 40 s.
