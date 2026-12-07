@@ -1,0 +1,39 @@
+S-13 tests, 2026-12-07, node v24.18.0.
+Note: `node --test Scripts/` fails on Node 24 ("Cannot find module .../Scripts": a directory is not a test
+file), so every run below is `node --test Scripts/*.test.mjs`, the same five files.
+
+== Baseline, before any change (master b7a989e4) ==
+ℹ tests 46
+ℹ pass 46
+ℹ fail 0
+
+== Red 1: the token test, VERSIONING.md unchanged ==
+node --test --test-name-pattern="names the guard's token" Scripts/archive-ios-guard.test.mjs
+    actual: [ 'VERSIONING.md' ],
+  +   'VERSIONING.md'
+ℹ fail 1
+✖ no tracked file but the script, the guard and their tests names the guard's token (59.77775ms)
+ℹ pass 0
+Green after VERSIONING.md said it in words: archive-ios-guard.test.mjs 5 pass, 0 fail (commit 2cc4088b).
+
+== Red 2: the move-aside tests, Scripts/archive-ios.mjs unchanged ==
+node --test Scripts/archive-ios.test.mjs
+✖ a refused check moves the archive aside, so no later export can read it, and says where (478.823458ms)
+✖ a check that exits 0 without the `: passed` line moves the archive aside too (477.15175ms)
+✖ a failed upload moves the archive aside, so no later export can read it, and says where (484.203125ms)
+ℹ pass 16
+ℹ fail 3
+✖ a refused check moves the archive aside, so no later export can read it, and says where (478.823458ms)
+  AssertionError [ERR_ASSERTION]: refused check: an archive is still at $TMPDIR/archive-ios-9VXUph/build/Vinto.xcarchive
+✖ a check that exits 0 without the `: passed` line moves the archive aside too (477.15175ms)
+  AssertionError [ERR_ASSERTION]: check printed "": an archive is still at $TMPDIR/archive-ios-7LeCzl/build/Vinto.xcarchive
+✖ a failed upload moves the archive aside, so no later export can read it, and says where (484.203125ms)
+  AssertionError [ERR_ASSERTION]: failed upload: an archive is still at $TMPDIR/archive-ios-8GtAuB/build/Vinto.xcarchive
+("a passing run leaves the archive ... moves nothing" was green before and after: it holds that the fix
+moves nothing on a pass or on a failed export after a passing check.)
+Green after the fix: archive-ios.test.mjs 19 pass, 0 fail (commit 4a8c14e5).
+
+== Final, after both commits ==
+ℹ tests 51
+ℹ pass 51
+ℹ fail 0
