@@ -64,10 +64,10 @@ the two are split).
 # dSYMs in Sentry, so its iOS crashes had no file and no line; the Xcode phase in project.yml now
 # refuses a Release archive the script did not start. It runs the Xcode xcode-select names (the Mac
 # keeps only the latest; the iPhone Duo hinge, `onHingeChange`, needs the iOS 27.1 SDK or newer)
-# unless DEVELOPER_DIR says otherwise. Underneath it is
-#   xcodebuild archive -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Release
-#     -destination 'generic/platform=iOS' -archivePath build/Vinto.xcarchive -allowProvisioningUpdates
-#     CURRENT_PROJECT_VERSION="$(Scripts/build-number.sh)" VINTO_SYMBOLS_AFTER_ARCHIVE=1
+# unless DEVELOPER_DIR says otherwise. Underneath it runs xcodegen, then an `xcodebuild archive` of the
+# iosApp scheme in Release for generic iOS, stamped with Scripts/build-number.sh, then sentry-cli's
+# upload and Scripts/check-apple-symbols.mjs; the script's header has the rest. There is no raw command
+# here on purpose: a copied one would get past the guard without the upload or the check.
 node Scripts/archive-ios.mjs --export app-store dist     # npm run ios:export; ios:archive skips the export
 
 # Android — the bundle Play takes:

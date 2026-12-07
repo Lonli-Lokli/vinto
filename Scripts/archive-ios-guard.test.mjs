@@ -100,3 +100,18 @@ test("the archive script hands the guard its setting: the guard and the script n
   const script = readFileSync(join(repo, "Scripts", "archive-ios.mjs"), "utf8");
   assert.match(script, /"VINTO_SYMBOLS_AFTER_ARCHIVE=1"/);
 });
+
+// The token is the guard's whole key: a doc that prints it gives a person a raw archive command that passes the
+// guard with no upload and no check, which is build 694 again. Only the script hands it over, and only the guard
+// reads it; project.pbxproj is xcodegen's output of project.yml. kirunak/ is the task's history, not a recipe.
+test("no tracked file but the script, the guard and their tests names the guard's token", () => {
+  const token = ["VINTO", "SYMBOLS", "AFTER", "ARCHIVE"].join("_");
+  const allowed = ["Scripts/archive-ios.mjs", "Scripts/archive-ios.test.mjs", "Scripts/archive-ios-guard.test.mjs",
+    "iosApp/project.yml", "iosApp/iosApp.xcodeproj/project.pbxproj"];
+  const r = spawnSync("git", ["grep", "-l", "-F", token, "--", ".", ":(exclude)kirunak"],
+    { cwd: repo, encoding: "utf8" });
+  assert.ok(r.status === 0 || r.status === 1, r.stderr);
+  const found = r.stdout.split("\n").filter(Boolean);
+  assert.deepEqual(found.filter((f) => !allowed.includes(f)), []);
+  assert.ok(found.includes("Scripts/archive-ios.mjs") && found.includes("iosApp/project.yml"), found.join(", "));
+});
