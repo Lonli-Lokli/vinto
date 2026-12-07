@@ -1,0 +1,22 @@
+2026-12-07T07:54:05Z profile devices: 1 line(s) name this iPhone
+2026-12-07T07:54:05Z install over the App Store Vinto, in place:
+• launchServicesIdentifier: unknown
+• databaseUUID: 77C67A5A-68A5-4C0B-A9B5-4CCF17E77CB9
+• databaseSequenceNumber: 2300
+• options: 
+2026-12-07T07:54:09Z installed:
+------   -------------------   -------   --------------
+Vinto!   app.kupalinka.vinto   1.5       900           
+2026-12-07T07:54:10Z launch trouble
+Launched application with app.kupalinka.vinto bundle identifier.
+2026-12-07T07:54:35Z launch uncaught
+Launched application with app.kupalinka.vinto bundle identifier.
+2026-12-07T07:54:57Z launch plain
+Launched application with app.kupalinka.vinto bundle identifier.
+2026-12-07T07:55:38Z launch swift-early
+Launched application with app.kupalinka.vinto bundle identifier.
+2026-12-07T07:55:50Z launch plain
+Launched application with app.kupalinka.vinto bundle identifier.
+2026-12-07T07:56:31Z terminate
+Sent signal to terminate process sent to pid 30783
+2026-12-07T07:56:34Z done
