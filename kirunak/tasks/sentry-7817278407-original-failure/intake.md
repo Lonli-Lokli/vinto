@@ -63,3 +63,11 @@ Asked 2026-12-07: Anything else you want to mention for this task?
 > Nothing else
 
 Ruling: nothing to add
+
+### Q-9 other
+Asked 2026-12-07: The Sentry read for the original failure waits for 2026-12-08 (D-1). Look now instead of waiting?
+
+#### Q-9 answer, 2026-12-07
+> Let's look now, don't want to wait
+
+Ruling: → A-1: D-1, AC-1, AC-3 move to 2026-12-07
