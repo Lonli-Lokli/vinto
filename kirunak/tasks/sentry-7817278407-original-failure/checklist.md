@@ -1,0 +1,2 @@
+- [x] AC-1 The read is in evidence/S-8-events.txt: the issue and all 7 vinto events from 2026-11-10 to 2026-12-07T12:57Z. This review may not open notes.md. Check that kirunak/tasks/sentry-7817278407-original-failure/notes.md says what was found. (review.md)
+- [x] AC-6 evidence/S-7d-events.txt sections 1, 4 and 5. The tool's judge() finds nothing wrong, and the app's own wasm frame in each half has its line (WebProof.kt:71, WebProof.kt:57). Kotlin's standard-library wasm frames in both halves have no file or line. Say whether that is enough; see Findings, AC-6. (review.md)
