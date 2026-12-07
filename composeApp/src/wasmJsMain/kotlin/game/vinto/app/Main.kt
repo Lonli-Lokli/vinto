@@ -14,6 +14,8 @@ fun main() {
     // either arrives as an `unhandledrejection` with nothing listening, and the page simply
     // stays blank.
     Crashes.install(appReportingScope())
+    // Nothing, in every build that ships: `composeApp/build.gradle.kts` picks which file this is.
+    afterReporterInstalled()
 
     // An invite opened in a browser is a path, not an intent: `vinto.kupalinka.app/r/7KQ2MP`
     // is a real page that Pages serves the SPA shell for, so the code arrives here and

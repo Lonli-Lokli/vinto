@@ -31,6 +31,13 @@ if (!isMacOs) {
  */
 val captureFramework = providers.environmentVariable("CONFIGURATION").orNull == "Capture"
 
+/**
+ * Whether this is the web proof's build, the only one whose wasm carries the crash trigger in
+ * `src/webProofMain` (vinto/sentry-7817278407-original-failure). Only the exact word `true`
+ * turns it on, and no workflow passes it (`TheWebProofNeverShipsTest`).
+ */
+val webProof = providers.gradleProperty("vinto.webProof").orNull == "true"
+
 kotlin {
     /**
      * `jvmAndroidMain`: code compiled against the Sentry SDK's JVM core, shared by Android, which
@@ -210,6 +217,25 @@ kotlin {
         // Matched lazily, as iosMain is: the host test's source set comes from `withHostTest`.
         matching { it.name == "androidHostTest" }.configureEach {
             dependencies { implementation(kotlin("test")) }
+        }
+        // The web proof's trigger (vinto/sentry-7817278407-original-failure): a coroutine whose
+        // handler throws, in `src/webProofMain`. Compiled into the desktop's tests, which run it
+        // through the app's real crash path and ship nowhere.
+        jvmTest { kotlin.srcDir("src/webProofMain/kotlin") }
+        // It joins the web only in a proof build asked for by name, `-Pvinto.webProof=true`, served
+        // on one Mac and never published; a published dist is searched for its marker all the same
+        // (`tools/web-proof-check.mjs`, run by both web workflows). `Main.kt` calls
+        // `afterReporterInstalled()`, and the build picks the file that defines it: the proof's,
+        // which reads `?proof=coroutine`, or the one every other build compiles, which does nothing.
+        // Chosen here rather than by the proof registering itself, because Kotlin/Wasm runs a
+        // file's top-level initialisers only when something in that file is used.
+        // Matched lazily, as iosMain is above.
+        matching { it.name == "wasmJsMain" }.configureEach {
+            if (webProof) {
+                kotlin.srcDirs("src/webProofMain/kotlin", "src/webProofWasmJs/kotlin")
+            } else {
+                kotlin.srcDir("src/webShipWasmJs/kotlin")
+            }
         }
         jvmTest.dependencies {
             implementation(kotlin("test"))
