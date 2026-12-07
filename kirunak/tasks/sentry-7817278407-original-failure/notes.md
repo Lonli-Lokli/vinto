@@ -1,0 +1,27 @@
+# Notes: vinto/sentry-7817278407-original-failure
+
+Background from the bug kirunak/bugs/sentry-7817278407-original-failure.md, written 2026-11-01, now kirunak/tasks/sentry-7817278407-original-failure/bug.md, read 2026-12-07. Background only: nothing in a bug is a ruling, and every line is asked again in the intake: first its proposed answers, all in one question, then each open question alone.
+
+## bug.md
+Headings:
+- Who raised it
+- Why
+- What was found
+- Questions
+
+## Proposed answers, for the intake's first question, every one in its own text
+1. After the next web deploy, read this issue's new events, or the issue its failure is now titled under, for the original failure and fix that?
+   Proposed: yes; until a new event arrives there is nothing to fix, only the cause to wait for.
+2. Use the same events to confirm the web symbols pipeline: wasm frames with a Kotlin file and line, the debug file listed under Debug Files with its sources?
+   Proposed: yes; the first deploy with `tools/wasm-symbols.mjs` is the first time the upload runs against the real project.
+3. Drop this bug if nothing recurs?
+   Proposed: drop it four weeks after the deploy with no new event, since the reporter's own failure is fixed.
+
+## Open questions, each asked alone after it
+none
+
+## Read during the intake, 2026-12-07
+- Web deploys since the bug was written (deploy-web.yml, success): 2026-11-10, 2026-11-15, 2026-11-24, 2026-12-01; 2026-11-13 failed.
+- Sentry 7817278407: count 2, first seen 2026-10-28, vinto@1.5, no event since. Read through the API with the token in ~/.sentryclirc, GET only.
+- vinto issues seen from 2026-11-09 to 2026-12-07: four cocoa (the iOS proof build of ios-crash-frames-have-no-lines) and two javascript of 2026-11-30, both `surface=worker`, `server_name=vinto-room` (the room Worker, not the web app). So no web-app event of any kind has arrived since 2026-11-09.
+- For the plan: AFailureIsNotHiddenByItsReportTest (commit a63037b) and AWebCrashReadsBackToALineTest (commit 0db0d3f) already cover the reporter and the envelope; AC-4's test must check something they do not, or it will not be seen to fail first.
