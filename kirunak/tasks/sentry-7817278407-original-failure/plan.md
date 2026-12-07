@@ -39,7 +39,7 @@ Reading of the task (this plan's, for the review to judge):
   AC-6 is met by the tool's silence.
 - **Chrome.** The proof page is opened in this Mac's Chrome through the browser tools, by this session (a step that
   needs a browser stays out of the builder).
-- **AC-1 to AC-3 wait for 2026-12-08.** S-8 does not start before that date. If it finds the original failure, it
+- **AC-1 to AC-3 were moved to 2026-12-07 by A-1.** S-8 reads after the proof, so its event is told apart. If it finds the original failure, it
   adds a step for the fix (test first, named for the report) and the review follows that step; if not, review.md
   records the drop (AC-3).
 - **Sentry writes**: the proof build's debug file and source map upload, and the one proof event. Nothing else.
@@ -101,12 +101,12 @@ inputs: task, plan.md, steps/S-6/report.md, evidence/S-5-proof-build.txt, eviden
 outputs: steps/S-7/report.md, evidence/S-7-events.txt
 what: a general-purpose agent, GET only, the token from `~/.sentryclirc`, never written into a file. `node ~/sources/gulnya/tools/sentry-readable.mjs vinto` into the evidence. The vinto events from S-6's time on with the proof's dist, each read in full; the proof event judged with `judge()` imported from that tool; for each half of the chain, its type, its value, and its in-app frames with their file and line, into the evidence. Sentry's debug files for the proof's build id, with their features (sources among them). The report is a table, one row per AC and edge case it covers, met or not and why. A criterion not met is a new step, not a note
 
-### S-8 Read Sentry for the original failure, on or after 2026-12-08 [agent, opus, medium]
+### S-8 Read Sentry for the original failure, on or after 2026-12-07 (A-1) [agent, opus, medium]
 needs: S-7
 covers: AC-1, AC-2, AC-3, E-1
 inputs: task, plan.md, notes.md
 outputs: steps/S-8/report.md, evidence/S-8-events.txt
-what: a general-purpose agent, GET only, started no earlier than 2026-12-08. Issue 7817278407 and its events; every vinto issue seen since 2026-11-10 whose events come from the web app (platform javascript, surface not `worker`, and the proof's dist left out); for each, its title, count, first and last seen, release and dist, and whether its chain names a coroutine handler's failure or the failure it was handed (E-1). Written into notes.md under a dated heading (AC-1). If one shows the original failure, the report names it and this session adds a step that fixes it, test first, named for the report (AC-2); if none does, the report says so with the dates read, for review.md (AC-3)
+what: a general-purpose agent, GET only, started no earlier than 2026-12-07 (A-1). Issue 7817278407 and its events; every vinto issue seen since 2026-11-10 whose events come from the web app (platform javascript, surface not `worker`, and the proof's dist left out); for each, its title, count, first and last seen, release and dist, and whether its chain names a coroutine handler's failure or the failure it was handed (E-1). Written into notes.md under a dated heading (AC-1). If one shows the original failure, the report names it and this session adds a step that fixes it, test first, named for the report (AC-2); if none does, the report says so with the dates read, for review.md (AC-3)
 
 ### S-9 Review [review]
 needs: S-8
