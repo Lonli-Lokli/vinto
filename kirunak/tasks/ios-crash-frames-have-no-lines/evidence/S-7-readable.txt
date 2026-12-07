@@ -1,0 +1,7 @@
+note: the token can also change Sentry (event:write); this gate only needs project:read and event:read.
+
+vinto
+  cocoa       vinto@1.5, dist 900: readable, 4 issues
+  javascript  undefined, dist -: readable, 2 issues
+
+The newest build of every project reads in Sentry.

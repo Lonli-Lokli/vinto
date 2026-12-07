@@ -1,0 +1,45 @@
+S-7: the proof events read back from Sentry, 2026-12-07 08:16Z. GET only (echo-xl/vinto, project 4510118789251072),
+the token read from ~/.sentryclirc and never printed. The events' whole JSON stayed in the session's scratchpad.
+
+Events in the project from 06:00Z to 08:16Z: four, all release vinto@1.5, dist 900, commit tag 23023dce (the proof
+build), sdk sentry.cocoa 9.35.0, device iPhone19,2, device.simulator false.
+
+  07:54:11  fatal  WatchdogTermination                             6514060b  issue 7886369696
+  07:54:16  error  game.vinto.app.TableTrouble: STAGE_STALLED in SOLO  552c8b43  issue 7886369468
+  07:54:42  fatal  game.vinto.app.VintoProofCrash: vinto proof: uncaught  1c34490b  issue 7886370102
+  07:55:40  fatal  Proof.trapInSwift (EXC_BREAKPOINT, "Vinto/iOSApp.swift:86: Fatal error: vinto proof: swift-early")  448070c4  issue 7886371096
+
+AC-6  met. sentry-readable.mjs (evidence/S-7-readable.txt): "cocoa vinto@1.5, dist 900: readable". The frames, all
+      symbolicated against the Vinto image a63c826e-4b5d-30c2-9422-eeb4a9313664 (debug status "found"):
+        trouble:  Failures.kt:174 TableTrouble, Failures.kt:183 reportTrouble, Result.kt:143 runCatching,
+                  ProofTriggers.kt:24 runProof, iOSApp.swift:92 Proof.inKotlinAfterFirstFrame
+        uncaught: ProofTriggers.kt:38 proofUncaught, ProofTriggers.kt:23 runProof, iOSApp.swift:92
+AC-7  met for what the app sends; one thing Sentry adds is named below.
+        user: id, email, username, ip_address and name all null, on all four events.
+        device: model iPhone19,2 and its hardware facts; no device name, no device id. No device_app_hash, no
+          installation id anywhere in the events. The app context's app_id is the build's image UUID, not the phone.
+        surface tag: surface=SOLO on trouble and uncaught.
+        deal's address: context "deal" {gameId vinto-20261207, round 1, turn 1} on trouble and uncaught.
+        title: the Kotlin type and message, "game.vinto.app.TableTrouble: STAGE_STALLED in SOLO" and
+          "game.vinto.app.VintoProofCrash: vinto proof: uncaught".
+        uncaught is one event: one VintoProofCrash event (mechanism nsexception, SIGABRT), and no other event
+          between its launch at 07:54:35 and the next launch.
+        Added by Sentry, not sent by the app: user.geo {country GB, region, city} on all four events, worked out on
+          Sentry's side from the address the report came from; the address itself is not stored (ip_address null).
+          It is the project's IP setting, which O-2 leaves to the owner.
+E-1   met. No event at all from 07:57Z to 08:16Z, so none in S-5's window (08:04:18Z to 08:13:44Z), though the
+      simulator's uncaught launch crashed at 08:13:05Z (evidence/S-5-simulator.txt).
+E-3   met. Proof.trapInSwift is reported, its frames iOSApp.init iOSApp.swift:108 then Proof.trapInSwift
+      iOSApp.swift:86: before Kotlin is first called. No surface or deal on it, as none is set before Kotlin.
+E-4   met. The same event is a crash in Swift (EXC_BREAKPOINT, Swift's fatalError), with its Swift file and line.
+E-5   met. The surface tag and the deal's address, as under AC-7.
+E-6   met. Both fatal events were sent by the next launch after the process died (S-12's launch table: uncaught
+      crashed by 07:54:42, the plain launch at 07:54:57 sent it; the trap at 07:55:40, the plain launch at 07:55:50).
+
+The WatchdogTermination is the proof's own relaunch, not the app. Its breadcrumbs end at 07:54:10.8 to 07:54:11.2
+(foreground, then active): the `trouble` run, launched at 07:54:10. S-12's script started every launch with
+`devicectl device process launch --terminate-existing`, so at 07:54:35 the `uncaught` launch killed the trouble
+run in the foreground. sentry-cocoa reads a foreground run that ended with no crash it saw as a watchdog
+termination; the event carries the uncaught run's trace id (19779a80…), the run that sent it. S-12's guess (S-6's
+terminate, or the install) is corrected by this: it was the next launch's terminate. The last plain run was
+terminated at 07:56:31Z the same way, so the next launch of this install may send one more.
