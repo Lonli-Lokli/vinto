@@ -1,0 +1,24 @@
+{
+  "base": "13895d4c",
+  "amendment": null,
+  "head": "f1374e42",
+  "repos": [
+    {
+      "name": "gulnya",
+      "root": "~/sources/gulnya",
+      "ref": "master",
+      "base": "02d19b8c",
+      "head": "19e5becc",
+      "files": [
+        "tools/check-apple-symbols.mjs",
+        "tools/check-apple-symbols.test.mjs",
+        "tools/fixtures/apple-symbols/Asilak-1074-library-present.handbuilt.json",
+        "tools/fixtures/apple-symbols/Asilak-1074.handbuilt.json",
+        "tools/fixtures/apple-symbols/Asilak-1191.json",
+        "tools/fixtures/apple-symbols/Asilak-mac-1191.json",
+        "tools/fixtures/apple-symbols/Vinto-694.json"
+      ]
+    }
+  ],
+  "last": null
+}
