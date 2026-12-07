@@ -25,3 +25,7 @@ none
 - Sentry 7817278407: count 2, first seen 2026-10-28, vinto@1.5, no event since. Read through the API with the token in ~/.sentryclirc, GET only.
 - vinto issues seen from 2026-11-09 to 2026-12-07: four cocoa (the iOS proof build of ios-crash-frames-have-no-lines) and two javascript of 2026-11-30, both `surface=worker`, `server_name=vinto-room` (the room Worker, not the web app). So no web-app event of any kind has arrived since 2026-11-09.
 - For the plan: AFailureIsNotHiddenByItsReportTest (commit a63037b) and AWebCrashReadsBackToALineTest (commit 0db0d3f) already cover the reporter and the envelope; AC-4's test must check something they do not, or it will not be seen to fail first.
+
+## Read again at the owner's ask, 2026-12-07 (before the drop date)
+- Sentry 7817278407: still count 2, first seen 2026-10-28, no new event.
+- vinto issues seen since 2026-11-10: the same six as this morning. Four cocoa from the iOS proof build (dist 900, 2026-12-07) and two javascript from the room Worker (`surface=worker`, `server_name=vinto-room`, 2026-11-30). No event from the web app at all in 27 days.
