@@ -1,0 +1,40 @@
+{
+  "task": "vinto/sentry-7817278407-original-failure",
+  "accepted": "2026-12-07T15:17:11+00:00",
+  "by": "owner",
+  "via": "mod",
+  "commit": "8572acfb",
+  "review": "review.md",
+  "verdict": "needs owner (AC-1, AC-6)",
+  "head": "00f9460a",
+  "reviewHash": "sha256:088fc471856464393e0fb7262fecca5de83940980d1b85b90b4b33462f2c7664",
+  "cost": {
+    "steps": [
+      {
+        "step": "S-9",
+        "weight": 481658,
+        "usd": 1.7407,
+        "calls": 24,
+        "runs": 1,
+        "medianContext": 45333
+      }
+    ],
+    "total": {
+      "weight": 481658,
+      "usd": 1.7407,
+      "calls": 24,
+      "runs": 1,
+      "medianContext": 45333
+    },
+    "keeper": {
+      "keepalives": 0,
+      "misses": 0
+    },
+    "interactive": {
+      "sessions": 1,
+      "usd": 27.74,
+      "tracked": 1
+    },
+    "comparisons": []
+  }
+}
