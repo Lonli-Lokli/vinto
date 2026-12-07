@@ -1,0 +1,15 @@
+{
+  "task": "vinto/sentry-7817278407-original-failure",
+  "hash": "sha256:a86a7656cf9ef465b62c2477794eb251bd79a7179d1ff36b2a982f1b1f360dc5",
+  "approved": "2026-12-07T09:11:06+00:00",
+  "by": "owner",
+  "via": "mod",
+  "commit": "f672800f",
+  "history": [
+    {
+      "hash": "sha256:a86a7656cf9ef465b62c2477794eb251bd79a7179d1ff36b2a982f1b1f360dc5",
+      "approved": "2026-12-07T09:11:06+00:00",
+      "amendment": null
+    }
+  ]
+}
