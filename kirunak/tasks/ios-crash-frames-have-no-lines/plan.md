@@ -87,7 +87,7 @@ outputs: steps/S-12/report.md, evidence/S-12-device.txt
 what: S-6 again with build 900: the owner said yes on 2026-12-07 (installed over the top, nothing uninstalled), unlocks the phone, and this session installs and runs the same launches, trouble, uncaught, plain, swift-early, plain
 
 ### S-5 A simulator sends nothing [heavy]
-needs: S-11
+needs: S-12
 covers: E-1
 command: set -o pipefail; T=~/sources/vinto/kirunak/tasks/ios-crash-frames-have-no-lines; S='iPhone 18 Pro Max'; cd ~/sources/vinto-proof-ios-crash && { date -u +%FT%TZ; xcodebuild build -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Release -destination "platform=iOS Simulator,name=$S" -derivedDataPath build/proof-sim && { xcrun simctl boot "$S" || true; } && xcrun simctl install "$S" build/proof-sim/Build/Products/Release-iphonesimulator/Vinto.app && xcrun simctl launch "$S" app.kupalinka.vinto -vintoProof uncaught; sleep 15; xcrun simctl launch "$S" app.kupalinka.vinto; sleep 30; xcrun simctl terminate "$S" app.kupalinka.vinto; xcrun simctl shutdown "$S"; date -u +%FT%TZ; } 2>&1 | tee $T/evidence/S-5-simulator.txt
 what: the proof branch's Release build on the simulator, its uncaught trigger launched and then a plain launch that would send a queued report; the two times bracket the window S-7 searches for an event. The app's product name comes from S-3's report if it is not `Vinto.app`
@@ -103,7 +103,7 @@ outputs: steps/S-6/report.md, evidence/S-6-device.txt
 what: this session asks the owner whether it may replace the App Store Vinto on their iPhone with the proof build, and to unlock the phone, and claims the phone through `devices.mjs`. With a yes: `xcrun devicectl device install app` of the exported app from `build/proof-export`, then `xcrun devicectl device process launch` with `-vintoProof trouble`, then `uncaught`, then `swift-early`, each crash followed by a plain launch so the SDK sends it. Each launch's time and outcome go into the evidence. A no stops the task here and the report says so
 
 ### S-7 Read back from Sentry [agent, opus, medium]
-needs: S-5, S-12
+needs: S-5
 covers: AC-6, AC-7, E-1, E-3, E-4, E-5, E-6
 inputs: task, plan.md, evidence/S-11-archive.txt, evidence/S-5-simulator.txt, steps/S-12/report.md, evidence/S-12-device.txt
 outputs: steps/S-7/report.md, evidence/S-7-readable.txt, evidence/S-7-events.txt
