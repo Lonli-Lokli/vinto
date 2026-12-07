@@ -101,6 +101,11 @@ jobs:
           VINTO_SENTRY_DSN: ${{ secrets.VINTO_SENTRY_DSN }}
         run: ./gradlew --stacktrace :composeApp:wasmJsBrowserDistribution
 
+      # The same gate the real deploy runs: a preview is published too, so the web proof's crash
+      # trigger must not be in it (vinto/sentry-7817278407-original-failure, AC-8).
+      - name: 'Gate: no web proof trigger in what ships'
+        run: node tools/web-proof-check.mjs "$DIST" --absent
+
       # Identical to deploy-web.yml's step, and it has to be: a preview that skips the
       # content-addressing is not a preview of what production serves.
       - name: Content-address the script

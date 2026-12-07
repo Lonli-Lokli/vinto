@@ -132,6 +132,14 @@ jobs:
           VINTO_SENTRY_DSN: ${{ secrets.VINTO_SENTRY_DSN }}
         run: ./gradlew --stacktrace :composeApp:wasmJsBrowserDistribution -PversionCode="$(Scripts/build-number.sh)"
 
+      # The web proof's crash trigger is compiled in only when a build asks for it by name, and
+      # this one does not; what is checked is what was built, because a flag passed by mistake or
+      # a source set wired to the wrong compilation fails no build. Unconditional, and before
+      # anything in the dist is uploaded (vinto/sentry-7817278407-original-failure, AC-8;
+      # held by TheWebProofNeverShipsTest).
+      - name: 'Gate: no web proof trigger in what ships'
+        run: node tools/web-proof-check.mjs "$DIST" --absent
+
       # The half of web symbolication that has no upload to fail.
       #
       # A wasm crash frame gets its Kotlin name from the module's own name section, which ships
