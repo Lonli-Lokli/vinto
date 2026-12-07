@@ -29,3 +29,8 @@ none
 ## Read again at the owner's ask, 2026-12-07 (before the drop date)
 - Sentry 7817278407: still count 2, first seen 2026-10-28, no new event.
 - vinto issues seen since 2026-11-10: the same six as this morning. Four cocoa from the iOS proof build (dist 900, 2026-12-07) and two javascript from the room Worker (`surface=worker`, `server_name=vinto-room`, 2026-11-30). No event from the web app at all in 27 days.
+
+## The web was blind from 2026-11-30, found 2026-12-07
+- The owner asked whether the DSN rotation explained the silence. It does in part. The live site (build id cbcc2899f1221cee0364d1f00ea16002) carried key b72aaadb…, which the project no longer has. The project's only key, 1cd95745…, was created 2026-11-30T09:24. So from about 2026-11-30 Sentry refused every web report.
+- From 2026-11-10 to 2026-11-30 the old key was live, and no web-app event arrived in those 20 days. The "no event" reading holds for that window only, not for the 27 days.
+- The fix (bug vinto/sentry-dsn-key-gone, merge 4e16d648) takes the DSN from the secret VINTO_SENTRY_DSN. The owner pushed master on 2026-12-07 at d952afba, which started Deploy web (run 47793659376) and Deploy room (run 47793659373). The owner chose both deploys.
