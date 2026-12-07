@@ -44,8 +44,9 @@ class AWebCrashReadsBackToALineTest {
 
     private val ours = "at <vinto-kmp:composeApp>.game.vinto.app.crash.catchUncaught\$lambda.invoke " +
         "(https://vinto.kupalinka.app/8e3eab49a1da99ef8c43.wasm:wasm-function[53689]:0x78c3d4)"
-    private val skia = "at <skiko>.SkCanvas::drawRect " +
-        "(https://vinto.kupalinka.app/bfa5198fb2fe683c613a.wasm:wasm-function[812]:0x1f0a2)"
+
+    /** As V8 writes it: `skiko.wasm` has no name section, so there is no name and no paren. */
+    private val skia = "at https://vinto.kupalinka.app/bfa5198fb2fe683c613a.wasm:wasm-function[812]:0x1f0a2"
 
     @Test
     fun theEventNamesTheModuleItsFramesAreIn() {
@@ -76,6 +77,21 @@ class AWebCrashReadsBackToALineTest {
 
         assertNull(frame["addr_mode"], "a frame from another module was pointed at ours: $frame")
         assertNull(frame["platform"])
+    }
+
+    /**
+     * Skia's module ships without names, and V8 writes a frame it has no name for with no paren:
+     * `at url:wasm-function[812]:0x1f0a2`. It was sent as unparsed text, the whole line as a file
+     * name, so a crash in Skia said neither which module it was in nor where.
+     */
+    @Test
+    fun aFrameWithNoNameSaysItsModuleAndItsOffset() {
+        val frame = frames(event(report(frames = listOf(skia)))).single()
+
+        assertEquals("wasm-function[812]", frame.text("function"))
+        assertEquals("bfa5198fb2fe683c613a.wasm", frame.text("package"))
+        assertEquals("0x1f0a2", frame.text("instruction_addr"))
+        assertNull(frame["filename"], "the line was sent as a file name: $frame")
     }
 
     /** A build that was not stamped (a development server) sends what it always did. */

@@ -63,7 +63,8 @@ internal sealed interface CrashFrame {
      *
      * [function] is readable at all only because the build keeps the wasm name section; see
      * `binaryenArguments` in `composeApp/build.gradle.kts`. Stripped of the `<module>.` prefix,
-     * which only repeats [module].
+     * which only repeats [module]. Skia's module (`skiko.wasm`) ships with no name section, so a
+     * frame in it is named by its index, `wasm-function[812]`.
      */
     data class Wasm(
         val function: String,
@@ -108,6 +109,13 @@ private val nativeFrame = Regex("""^at\s+\d+\s+(\S+)\s+(0x[0-9a-fA-F]+)\s+(.+?)(
 private val wasmFrame =
     Regex("""^at\s+(?:<[^>]*>\.)?(.+?)\s+\((\S+\.wasm):wasm-function\[\d+\]:(0x[0-9a-fA-F]+)\)$""")
 
+/**
+ * `at http://h/a1b2.wasm:wasm-function[812]:0x1f0a2` — V8 writes this when the module has no name
+ * for the function, which is every frame in Skia's. The index is what Firefox gives as the name.
+ */
+private val bareWasmFrame =
+    Regex("""^at\s+(\S+\.wasm):(wasm-function\[\d+\]):(0x[0-9a-fA-F]+)$""")
+
 /** `at kotlin.createJsError (http://h/composeApp.js:2:500036)`. */
 private val scriptFrame = Regex("""^at\s+(\S+)\s+\((\S+?):(\d+):(\d+)\)$""")
 
@@ -145,6 +153,13 @@ internal fun parseFrame(raw: String): CrashFrame {
         return CrashFrame.Wasm(
             function = m.groupValues[1],
             module = m.groupValues[2].substringAfterLast('/'),
+            address = m.groupValues[3],
+        )
+    }
+    bareWasmFrame.matchEntire(raw)?.let { m ->
+        return CrashFrame.Wasm(
+            function = m.groupValues[2],
+            module = m.groupValues[1].substringAfterLast('/'),
             address = m.groupValues[3],
         )
     }

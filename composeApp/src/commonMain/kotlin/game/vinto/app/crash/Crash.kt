@@ -315,8 +315,8 @@ private fun StringBuilder.appendFrame(frame: CrashFrame, images: List<WasmImage>
         // The name comes from the module's own name section, so the frame reads
         // `game.vinto.app.main` whatever else happens. The address is what makes it a line: a
         // frame in a module named in `debug_meta` is marked native, at that offset into it, and
-        // Sentry looks it up in the debug file (`WasmImage`). Skia's module has none, and its
-        // frames stay names.
+        // Sentry looks it up in the debug file (`WasmImage`). Skia's module has none, and no
+        // names either: its frames say the module, the function's index and the offset.
         is CrashFrame.Wasm -> {
             append(FUNCTION_KEY).append(json(frame.function))
             append(""","package":""").append(json(frame.module))
