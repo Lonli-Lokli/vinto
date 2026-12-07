@@ -70,8 +70,24 @@ expect-minutes: 25
 max-minutes: 50
 outputs: evidence/S-4-archive.txt
 
+### S-11 Archive the proof build again, with a live DSN [heavy]
+needs: S-6
+covers: AC-2, AC-4
+command: set -o pipefail; T=~/sources/vinto/kirunak/tasks/ios-crash-frames-have-no-lines; cd ~/sources/vinto-proof-ios-crash && { echo "proof at $(git rev-parse HEAD), build $(Scripts/build-number.sh)"; node Scripts/archive-ios.mjs --export development build/proof-export; } 2>&1 | tee $T/evidence/S-11-archive.txt
+what: S-6 found the build's DSN names a key Sentry removed (bug vinto/sentry-dsn-key-gone, fix on bug/sentry-dsn-key-gone). The proof branch takes that fix as a cherry-pick (23023dce, build 900), so the archive reads the live key from the proof worktree's gitignored local.properties, and its Release link passes checkReleaseSentryDsn. Archived, uploaded and checked as S-4 was, then exported ad hoc (release-testing) as S-6 did, the iPhone being in that profile
+expect-minutes: 25
+max-minutes: 50
+outputs: evidence/S-11-archive.txt
+
+### S-12 The deliberate reports on the iPhone, with a live key [owner]
+needs: S-11
+covers: AC-5, E-3, E-4, E-6
+inputs: task, plan.md, evidence/S-11-archive.txt, steps/S-6/report.md
+outputs: steps/S-12/report.md, evidence/S-12-device.txt
+what: S-6 again with build 900: the owner said yes on 2026-12-07 (installed over the top, nothing uninstalled), unlocks the phone, and this session installs and runs the same launches, trouble, uncaught, plain, swift-early, plain
+
 ### S-5 A simulator sends nothing [heavy]
-needs: S-4, S-6
+needs: S-11
 covers: E-1
 command: set -o pipefail; T=~/sources/vinto/kirunak/tasks/ios-crash-frames-have-no-lines; S='iPhone 18 Pro Max'; cd ~/sources/vinto-proof-ios-crash && { date -u +%FT%TZ; xcodebuild build -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Release -destination "platform=iOS Simulator,name=$S" -derivedDataPath build/proof-sim && { xcrun simctl boot "$S" || true; } && xcrun simctl install "$S" build/proof-sim/Build/Products/Release-iphonesimulator/Vinto.app && xcrun simctl launch "$S" app.kupalinka.vinto -vintoProof uncaught; sleep 15; xcrun simctl launch "$S" app.kupalinka.vinto; sleep 30; xcrun simctl terminate "$S" app.kupalinka.vinto; xcrun simctl shutdown "$S"; date -u +%FT%TZ; } 2>&1 | tee $T/evidence/S-5-simulator.txt
 what: the proof branch's Release build on the simulator, its uncaught trigger launched and then a plain launch that would send a queued report; the two times bracket the window S-7 searches for an event. The app's product name comes from S-3's report if it is not `Vinto.app`
@@ -87,9 +103,9 @@ outputs: steps/S-6/report.md, evidence/S-6-device.txt
 what: this session asks the owner whether it may replace the App Store Vinto on their iPhone with the proof build, and to unlock the phone, and claims the phone through `devices.mjs`. With a yes: `xcrun devicectl device install app` of the exported app from `build/proof-export`, then `xcrun devicectl device process launch` with `-vintoProof trouble`, then `uncaught`, then `swift-early`, each crash followed by a plain launch so the SDK sends it. Each launch's time and outcome go into the evidence. A no stops the task here and the report says so
 
 ### S-7 Read back from Sentry [agent, opus, medium]
-needs: S-5
+needs: S-5, S-12
 covers: AC-6, AC-7, E-1, E-3, E-4, E-5, E-6
-inputs: task, plan.md, evidence/S-4-archive.txt, evidence/S-5-simulator.txt, steps/S-6/report.md, evidence/S-6-device.txt
+inputs: task, plan.md, evidence/S-11-archive.txt, evidence/S-5-simulator.txt, steps/S-12/report.md, evidence/S-12-device.txt
 outputs: steps/S-7/report.md, evidence/S-7-readable.txt, evidence/S-7-events.txt
 what: run by this session itself (GET only). `node ~/sources/gulnya/tools/sentry-readable.mjs vinto` into evidence/S-7-readable.txt: the cocoa build it judges must be the proof build, and readable. Then each proof event read from Sentry's API: the Kotlin file and line in the frames of `trouble` and `uncaught`, the Swift frame of `swift-early`; no `user`, no device id or name; the surface tag and the deal's address; the Kotlin type and message in the title; exactly one event for the uncaught exception; and no event in S-5's window from a simulator. Each AC and edge case with what was read goes into evidence/S-7-events.txt, a failing one named. A failure is a new step added here, not a fix in this step
 
