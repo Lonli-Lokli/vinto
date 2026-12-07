@@ -1,0 +1,11 @@
+heavy-lock: 56babde8-df4f-4090-ba6c-9e1436a9a373 holds the lock (vinto S-10: iosApp-capture build and the iOS unit tests after PhoneReports.start() returns under CAPTURE (max 40 min))
+== Capture build at 07ac930d
+** BUILD SUCCEEDED **
+capture exit 0
+== iosApp-tests
+2026-12-06 23:59:39.541097+0000 Vinto[95121:38619265] <SKPaymentQueue: 0x102fa92a0>: Error in remote proxy while checking server queue: StoreKit.StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.noAccount), environment: Optional("Sandbox"), storefront: Optional("USA"))
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.074 (0.242) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.074 (0.250) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.074 (0.260) seconds
+** TEST SUCCEEDED **
+tests exit 0

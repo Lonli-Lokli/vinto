@@ -1,0 +1,134 @@
+== RED: node --test Scripts/capture-sends-no-report.test.mjs (before 07ac930d, exit 1)
+✖ start() returns under #if CAPTURE before anything else (1.712459ms)
+✔ the Capture configuration sets CAPTURE, and Debug and Release do not (0.706917ms)
+✔ the app starts its reporter only through PhoneReports.start() (0.15075ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43.278041
+
+✖ failing tests:
+
+test at Scripts/capture-sends-no-report.test.mjs:52:1
+✖ start() returns under #if CAPTURE before anything else (1.712459ms)
+  AssertionError [ERR_ASSERTION]: let bridge: CrashBridge = .shared
+  guard !bridge.emulated, !bridge.dsn.isEmpty else {
+  return
+  }
+  let build: Build = .init(
+  dsn: bridge.dsn,
+  releaseName: bridge.releaseName,
+  dist: bridge.dist,
+  environment: bridge.environment,
+  commit: bridge.commit
+  )
+  SentrySDK.start { options in
+  configure(options, build: build) { CrashBridge.shared.scrub(text: $0) }
+  }
+  KotlinReports.register()
+  + actual - expected
+  
+    [
+  +   'let bridge: CrashBridge = .shared',
+  +   'guard !bridge.emulated, !bridge.dsn.isEmpty else {',
+  -   '#if CAPTURE',
+      'return',
+  -   '#endif'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/volha/sources/vinto/Scripts/capture-sends-no-report.test.mjs:53:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.start (node:internal/test_runner/test:1191:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'let bridge: CrashBridge = .shared', 'guard !bridge.emulated, !bridge.dsn.isEmpty else {', 'return' ],
+    expected: [ '#if CAPTURE', 'return', '#endif' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+== GREEN: node --test Scripts/capture-sends-no-report.test.mjs (at 07ac930d, exit 0)
+✔ start() returns under #if CAPTURE before anything else (1.217208ms)
+✔ the Capture configuration sets CAPTURE, and Debug and Release do not (1.963458ms)
+✔ the app starts its reporter only through PhoneReports.start() (0.410583ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81.865917
+
+== ALL: node --test Scripts/*.test.mjs (at 07ac930d, exit 0)
+✔ the phase is named for what it does now (1.319542ms)
+✔ Debug, Capture, a plain Release build and the script's own archive pass, and upload nothing (68.226292ms)
+✔ a Release archive the script did not start fails, naming node Scripts/archive-ios.mjs (27.657125ms)
+✔ the archive script hands the guard its setting: the guard and the script name the same one (0.298417ms)
+✔ archives as VERSIONING.md gives it, uploads the archive's debug files, then checks Sentry (622.668083ms)
+✔ the check is always Vinto's project, whatever SENTRY_ORG or SENTRY_PROJECT the shell carries (505.581666ms)
+✔ DEVELOPER_DIR from the environment wins; XCODE_SIGNING_ARGS reach the archive and the export (508.743875ms)
+✔ --export development <dir> exports for a device install, only after the check has passed (488.382125ms)
+✔ --export app-store <dir> exports with iosApp/ExportOptions.plist (476.615209ms)
+✔ a refused check exits non-zero, says so, and exports nothing (479.542708ms)
+✔ a check that exits 0 without this archive's `: passed` summary line exports nothing (907.312541ms)
+✔ a failed upload stops before the check and the export (469.519917ms)
+✔ a failed archive stops before the upload; so does an archive xcodebuild never wrote (513.707459ms)
+✔ a failed xcodegen or a missing build number stops before xcodebuild (216.694ms)
+✔ a failed export exits non-zero after a passing check (478.222ms)
+✔ no sentry-cli or xcodegen on PATH, or no Sentry token, stops before anything runs (573.53125ms)
+✔ no flag skips anything: an unknown option or a half-given --export is refused before anything runs (302.693542ms)
+✔ the archive path is the one the repo's other tools read: build/Vinto.xcarchive (0.954125ms)
+✔ the development export plist is a debugging export for team JNHFD8PCM8, signed automatically (0.640458ms)
+✔ start() returns under #if CAPTURE before anything else (1.709417ms)
+✔ the Capture configuration sets CAPTURE, and Debug and Release do not (1.843334ms)
+✔ the app starts its reporter only through PhoneReports.start() (0.225208ms)
+✔ Vinto 1.5 (694), recorded: refuses the app, whose id holds only its executable in Sentry (26.429125ms)
+✔ 1191 iOS, recorded: refuses the app, the watch app, the complication and the Swift library (6.159292ms)
+✔ 1191 Mac, recorded: refuses both app slices and the three Swift library slices (3.409ms)
+✔ 1074 (hand-built from design.md D1): refuses only the two Swift library slices (1.393292ms)
+✔ 1074 with the library's symbol table present (hand-built): passes, a library needs no dSYM (1.443625ms)
+✔ the app with no dSYM in the archive (hand-built) is refused even though Sentry has a debug file (0.6435ms)
+✔ an extension or the watch app with no dSYM (hand-built) is refused like the app (0.509667ms)
+✔ a product binary that prints no debug id (hand-built) is refused by name (0.561333ms)
+✔ Sentry answering 401 (hand-built) refuses at once, with no retry (0.325542ms)
+✔ Sentry timing out or answering 5xx (hand-built) refuses at once (0.538916ms)
+✔ a slice Sentry lists nothing for is asked again for about half a minute, then refused (2.708583ms)
+✔ a slice whose executable is listed before its debug file is asked again, and passes once it appears (0.90575ms)
+✔ a slice with only its executable in Sentry for the whole window is refused after half a minute (1.322917ms)
+✔ the app with no dSYM in the archive is refused without waiting: Sentry cannot change that (1.86625ms)
+✔ it only reads: every call is a GET to the dsyms listing, every slice asked, with the token as a bearer (1.465333ms)
+✔ one line per slice (verdict, arch, debug id, path, dSYM, Sentry) and a summary line (2.078458ms)
+✔ the slices come from every Mach-O under the app and every dSYM's DWARF file (3.929917ms)
+✔ Sentry's org, project and token come from the environment, else ~/.sentryclirc, never a default (0.870458ms)
+✔ no project in the environment or the rc is refused, naming where to set it, and no app is assumed (0.224333ms)
+✔ nothing below the check's header names one app: no app's project, org, script or archive (0.433ms)
+✔ run through a symlinked repo path, the command line still runs: a missing archive exits non-zero (52.697875ms)
+✔ the check is gulnya's, byte for byte below its header, at the commit the header names (18.518791ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6628.146542
+
+== RED: node --test Scripts/archive-ios.test.mjs (at b0dd633b, before dab02b1c, exit 1)
+✖ archives as VERSIONING.md gives it, uploads the archive's debug files, then checks Sentry (672.709958ms)
+ℹ tests 15
+ℹ pass 14
+ℹ fail 1
+✖ failing tests:
+✖ archives as VERSIONING.md gives it, uploads the archive's debug files, then checks Sentry (672.709958ms)
+
+== GREEN: node --test Scripts/archive-ios.test.mjs Scripts/archive-ios-guard.test.mjs Scripts/capture-sends-no-report.test.mjs (at dab02b1c)
+ℹ tests 22
+ℹ pass 22
+ℹ fail 0
