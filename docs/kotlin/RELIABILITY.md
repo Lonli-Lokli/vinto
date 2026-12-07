@@ -120,7 +120,7 @@ the same one three times:
 | iOS | dSYMs, uploaded by a Release-only build phase. Sentry looks up the frame's `instruction_addr` **in the image `debug_meta` names**, and the hand-built envelope names none — so today an iOS frame is its `kfun:` name and no line. `sentry-cocoa` (`report-through-the-sentry-sdk` §3) sends the images | `iosApp/project.yml` |
 | Web — wasm, the name | The **WebAssembly name section**, kept in the module itself. `wasm-opt` strips it by default; `binaryenArguments.add("-g")` keeps it, at +432 KB gzipped | `composeApp/build.gradle.kts`, `tools/check-wasm-names.mjs` |
 | Web — wasm, the line | A **DWARF debug file** under the module's `build_id`, built from the source map `wasm-opt` keeps, uploaded with the Kotlin sources it names. The event names the module in `debug_meta` | `composeApp/build.gradle.kts`, `tools/wasm-symbols.mjs`, `tools/upload-web-sourcemaps.mjs` |
-| Web — JS glue | `composeApp.js.map`, uploaded to Sentry and then **deleted before the deploy** | `tools/upload-web-sourcemaps.mjs`, `tools/strip-web-sourcemaps.mjs` |
+| Web — JS glue | `composeApp.js.map`, uploaded to Sentry under the release **and the build's dist** (`BUILD_NUMBER`, which every web report sends), and then **deleted before the deploy** | `tools/upload-web-sourcemaps.mjs`, `tools/strip-web-sourcemaps.mjs` |
 
 The web rows are three on purpose. A browser stack has both kinds of frame, and **the wasm ones
 are the ones holding our code**. Their names travel inside the `.wasm`; their files and lines did
@@ -173,8 +173,11 @@ Two things worth keeping in mind before touching any of it.
 **Every one of these fails silently when it is wrong.** An upload that does not match is not an
 error anywhere; it is a report that still arrives and still reads badly. The three ways to get it
 wrong are all the same shape — symbols keyed on something the event does not carry. The mapping
-uuid, the instruction address, and the source map's *file name* are each that key, which is why
-the web upload runs **after** the deploy renames the script to `composeApp.<hash>.js`.
+uuid, the instruction address, and the source map's *file name* and *dist* are each that key, which
+is why the web upload runs **after** the deploy renames the script to `composeApp.<hash>.js`, and
+goes up under the `BUILD_NUMBER` it reads from the build's own `BuildInfo.kt`. Until 2026-12-07 it
+went up with no `--dist`: Sentry stored it as dist null and refused it as `wrong-dist` for every web
+event, since each carries one.
 
 **A build that cannot be symbolicated is not built.** All three paths used to warn and carry
 on when credentials were missing, so that somebody without Sentry access could still build. What

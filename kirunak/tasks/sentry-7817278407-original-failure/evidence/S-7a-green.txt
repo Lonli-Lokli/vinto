@@ -1,0 +1,15 @@
+$ node --test tools/upload-web-sourcemaps.test.mjs   # after the fix
+✔ the source map goes up under the build number BuildInfo.kt carries, as the dist (3.017625ms)
+✔ the release, the url prefix and both files are still there beside the dist (1.209834ms)
+✔ a missing BuildInfo.kt is refused, and the refusal names the file (1.091041ms)
+✔ an empty BUILD_NUMBER is refused rather than uploaded as no dist (1.063333ms)
+✔ a BuildInfo.kt with no BUILD_NUMBER in it is refused (1.05025ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71.912833
+exit 0

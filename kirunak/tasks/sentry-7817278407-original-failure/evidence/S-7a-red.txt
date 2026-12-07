@@ -1,0 +1,85 @@
+$ node --test tools/upload-web-sourcemaps.test.mjs   # at 4e340467 + the red-stage refactor, before the fix
+✖ the source map goes up under the build number BuildInfo.kt carries, as the dist (3.676958ms)
+✔ the release, the url prefix and both files are still there beside the dist (0.833167ms)
+✖ a missing BuildInfo.kt is refused, and the refusal names the file (0.819584ms)
+✖ an empty BUILD_NUMBER is refused rather than uploaded as no dist (0.959917ms)
+✖ a BuildInfo.kt with no BUILD_NUMBER in it is refused (1.023375ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 1
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 73.1265
+
+✖ failing tests:
+
+test at tools/upload-web-sourcemaps.test.mjs:45:1
+✖ the source map goes up under the build number BuildInfo.kt carries, as the dist (3.676958ms)
+  AssertionError [ERR_ASSERTION]: no --dist in: sourcemaps upload --org echo-xl --project vinto --release vinto@1.5 --url-prefix ~/ dist/composeApp.0123abcd.js dist/composeApp.0123abcd.js.map
+      at TestContext.<anonymous> (file:///Users/volha/sources/vinto/tools/upload-web-sourcemaps.test.mjs:49:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.start (node:internal/test_runner/test:1191:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: -1,
+    expected: -1,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/upload-web-sourcemaps.test.mjs:61:1
+✖ a missing BuildInfo.kt is refused, and the refusal names the file (0.819584ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/volha/sources/vinto/tools/upload-web-sourcemaps.test.mjs:65:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tools/upload-web-sourcemaps.test.mjs:72:1
+✖ an empty BUILD_NUMBER is refused rather than uploaded as no dist (0.959917ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/volha/sources/vinto/tools/upload-web-sourcemaps.test.mjs:73:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tools/upload-web-sourcemaps.test.mjs:80:1
+✖ a BuildInfo.kt with no BUILD_NUMBER in it is refused (1.023375ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/volha/sources/vinto/tools/upload-web-sourcemaps.test.mjs:83:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /BUILD_NUMBER/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+exit 1
