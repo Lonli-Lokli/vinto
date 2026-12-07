@@ -13400,97 +13400,231 @@
     "listing:fastlane/metadata/android/ar": {
       "title": "3703b52ef3",
       "short_description": "dae34ff2a4",
-      "full_description": "0537ef9e48"
+      "full_description": "0537ef9e48",
+      "changelogs/1.3": "a383482c3a",
+      "changelogs/423": "2e798f99c3",
+      "changelogs/490": "42bf05b17c",
+      "changelogs/533": "cfd95ba2e8",
+      "changelogs/537": "78f93fdbdc",
+      "changelogs/656": "296066c319",
+      "changelogs/683": "b32acfc831"
     },
     "listing:fastlane/metadata/android/be": {
       "title": "3703b52ef3",
       "short_description": "dae34ff2a4",
-      "full_description": "0537ef9e48"
+      "full_description": "0537ef9e48",
+      "changelogs/1.3": "a383482c3a",
+      "changelogs/423": "2e798f99c3",
+      "changelogs/490": "42bf05b17c",
+      "changelogs/533": "cfd95ba2e8",
+      "changelogs/537": "78f93fdbdc",
+      "changelogs/656": "296066c319",
+      "changelogs/683": "b32acfc831"
     },
     "listing:fastlane/metadata/android/bn-BD": {
       "title": "3703b52ef3",
       "short_description": "dae34ff2a4",
-      "full_description": "0537ef9e48"
+      "full_description": "0537ef9e48",
+      "changelogs/1.3": "a383482c3a",
+      "changelogs/423": "2e798f99c3",
+      "changelogs/490": "42bf05b17c",
+      "changelogs/533": "cfd95ba2e8",
+      "changelogs/537": "78f93fdbdc",
+      "changelogs/656": "296066c319",
+      "changelogs/683": "b32acfc831"
     },
     "listing:fastlane/metadata/android/de-DE": {
       "title": "3703b52ef3",
       "short_description": "dae34ff2a4",
-      "full_description": "0537ef9e48"
+      "full_description": "0537ef9e48",
+      "changelogs/1.3": "a383482c3a",
+      "changelogs/423": "2e798f99c3",
+      "changelogs/490": "42bf05b17c",
+      "changelogs/533": "cfd95ba2e8",
+      "changelogs/537": "78f93fdbdc",
+      "changelogs/656": "296066c319",
+      "changelogs/683": "b32acfc831"
     },
     "listing:fastlane/metadata/android/es-ES": {
       "title": "3703b52ef3",
       "short_description": "dae34ff2a4",
-      "full_description": "0537ef9e48"
+      "full_description": "0537ef9e48",
+      "changelogs/1.3": "a383482c3a",
+      "changelogs/423": "2e798f99c3",
+      "changelogs/490": "42bf05b17c",
+      "changelogs/533": "cfd95ba2e8",
+      "changelogs/537": "78f93fdbdc",
+      "changelogs/656": "296066c319",
+      "changelogs/683": "b32acfc831"
     },
     "listing:fastlane/metadata/android/fr-FR": {
       "title": "3703b52ef3",
       "short_description": "dae34ff2a4",
-      "full_description": "0537ef9e48"
+      "full_description": "0537ef9e48",
+      "changelogs/1.3": "a383482c3a",
+      "changelogs/423": "2e798f99c3",
+      "changelogs/490": "42bf05b17c",
+      "changelogs/533": "cfd95ba2e8",
+      "changelogs/537": "78f93fdbdc",
+      "changelogs/656": "296066c319",
+      "changelogs/683": "b32acfc831"
     },
     "listing:fastlane/metadata/android/hi-IN": {
       "title": "3703b52ef3",
       "short_description": "dae34ff2a4",
-      "full_description": "0537ef9e48"
+      "full_description": "0537ef9e48",
+      "changelogs/1.3": "a383482c3a",
+      "changelogs/423": "2e798f99c3",
+      "changelogs/490": "42bf05b17c",
+      "changelogs/533": "cfd95ba2e8",
+      "changelogs/537": "78f93fdbdc",
+      "changelogs/656": "296066c319",
+      "changelogs/683": "b32acfc831"
     },
     "listing:fastlane/metadata/android/id": {
       "title": "3703b52ef3",
       "short_description": "dae34ff2a4",
-      "full_description": "0537ef9e48"
+      "full_description": "0537ef9e48",
+      "changelogs/1.3": "a383482c3a",
+      "changelogs/423": "2e798f99c3",
+      "changelogs/490": "42bf05b17c",
+      "changelogs/533": "cfd95ba2e8",
+      "changelogs/537": "78f93fdbdc",
+      "changelogs/656": "296066c319",
+      "changelogs/683": "b32acfc831"
     },
     "listing:fastlane/metadata/android/it-IT": {
       "title": "3703b52ef3",
       "short_description": "dae34ff2a4",
-      "full_description": "0537ef9e48"
+      "full_description": "0537ef9e48",
+      "changelogs/1.3": "a383482c3a",
+      "changelogs/423": "2e798f99c3",
+      "changelogs/490": "42bf05b17c",
+      "changelogs/533": "cfd95ba2e8",
+      "changelogs/537": "78f93fdbdc",
+      "changelogs/656": "296066c319",
+      "changelogs/683": "b32acfc831"
     },
     "listing:fastlane/metadata/android/iw-IL": {
       "title": "3703b52ef3",
       "short_description": "dae34ff2a4",
-      "full_description": "0537ef9e48"
+      "full_description": "0537ef9e48",
+      "changelogs/1.3": "a383482c3a",
+      "changelogs/423": "2e798f99c3",
+      "changelogs/490": "42bf05b17c",
+      "changelogs/533": "cfd95ba2e8",
+      "changelogs/537": "78f93fdbdc",
+      "changelogs/656": "296066c319",
+      "changelogs/683": "b32acfc831"
     },
     "listing:fastlane/metadata/android/ja-JP": {
       "title": "3703b52ef3",
       "short_description": "dae34ff2a4",
-      "full_description": "0537ef9e48"
+      "full_description": "0537ef9e48",
+      "changelogs/1.3": "a383482c3a",
+      "changelogs/423": "2e798f99c3",
+      "changelogs/490": "42bf05b17c",
+      "changelogs/533": "cfd95ba2e8",
+      "changelogs/537": "78f93fdbdc",
+      "changelogs/656": "296066c319",
+      "changelogs/683": "b32acfc831"
     },
     "listing:fastlane/metadata/android/ko-KR": {
       "title": "3703b52ef3",
       "short_description": "dae34ff2a4",
-      "full_description": "0537ef9e48"
+      "full_description": "0537ef9e48",
+      "changelogs/1.3": "a383482c3a",
+      "changelogs/423": "2e798f99c3",
+      "changelogs/490": "42bf05b17c",
+      "changelogs/533": "cfd95ba2e8",
+      "changelogs/537": "78f93fdbdc",
+      "changelogs/656": "296066c319",
+      "changelogs/683": "b32acfc831"
     },
     "listing:fastlane/metadata/android/pl-PL": {
       "title": "3703b52ef3",
       "short_description": "dae34ff2a4",
-      "full_description": "0537ef9e48"
+      "full_description": "0537ef9e48",
+      "changelogs/1.3": "a383482c3a",
+      "changelogs/423": "2e798f99c3",
+      "changelogs/490": "42bf05b17c",
+      "changelogs/533": "cfd95ba2e8",
+      "changelogs/537": "78f93fdbdc",
+      "changelogs/656": "296066c319",
+      "changelogs/683": "b32acfc831"
     },
     "listing:fastlane/metadata/android/pt-BR": {
       "title": "3703b52ef3",
       "short_description": "dae34ff2a4",
-      "full_description": "0537ef9e48"
+      "full_description": "0537ef9e48",
+      "changelogs/1.3": "a383482c3a",
+      "changelogs/423": "2e798f99c3",
+      "changelogs/490": "42bf05b17c",
+      "changelogs/533": "cfd95ba2e8",
+      "changelogs/537": "78f93fdbdc",
+      "changelogs/656": "296066c319",
+      "changelogs/683": "b32acfc831"
     },
     "listing:fastlane/metadata/android/ru-RU": {
       "title": "3703b52ef3",
       "short_description": "dae34ff2a4",
-      "full_description": "0537ef9e48"
+      "full_description": "0537ef9e48",
+      "changelogs/1.3": "a383482c3a",
+      "changelogs/384": "2e798f99c3",
+      "changelogs/423": "2e798f99c3",
+      "changelogs/490": "42bf05b17c",
+      "changelogs/533": "cfd95ba2e8",
+      "changelogs/537": "78f93fdbdc",
+      "changelogs/656": "296066c319",
+      "changelogs/683": "b32acfc831"
     },
     "listing:fastlane/metadata/android/tr-TR": {
       "title": "3703b52ef3",
       "short_description": "dae34ff2a4",
-      "full_description": "0537ef9e48"
+      "full_description": "0537ef9e48",
+      "changelogs/1.3": "a383482c3a",
+      "changelogs/423": "2e798f99c3",
+      "changelogs/490": "42bf05b17c",
+      "changelogs/533": "cfd95ba2e8",
+      "changelogs/537": "78f93fdbdc",
+      "changelogs/656": "296066c319",
+      "changelogs/683": "b32acfc831"
     },
     "listing:fastlane/metadata/android/uk": {
       "title": "3703b52ef3",
       "short_description": "dae34ff2a4",
-      "full_description": "0537ef9e48"
+      "full_description": "0537ef9e48",
+      "changelogs/1.3": "a383482c3a",
+      "changelogs/423": "2e798f99c3",
+      "changelogs/490": "42bf05b17c",
+      "changelogs/533": "cfd95ba2e8",
+      "changelogs/537": "78f93fdbdc",
+      "changelogs/656": "296066c319",
+      "changelogs/683": "b32acfc831"
     },
     "listing:fastlane/metadata/android/ur": {
       "title": "3703b52ef3",
       "short_description": "dae34ff2a4",
-      "full_description": "0537ef9e48"
+      "full_description": "0537ef9e48",
+      "changelogs/1.3": "a383482c3a",
+      "changelogs/423": "2e798f99c3",
+      "changelogs/490": "42bf05b17c",
+      "changelogs/533": "cfd95ba2e8",
+      "changelogs/537": "78f93fdbdc",
+      "changelogs/656": "296066c319",
+      "changelogs/683": "b32acfc831"
     },
     "listing:fastlane/metadata/android/zh-CN": {
       "title": "3703b52ef3",
       "short_description": "dae34ff2a4",
-      "full_description": "0537ef9e48"
+      "full_description": "0537ef9e48",
+      "changelogs/1.3": "a383482c3a",
+      "changelogs/423": "2e798f99c3",
+      "changelogs/490": "42bf05b17c",
+      "changelogs/533": "cfd95ba2e8",
+      "changelogs/537": "78f93fdbdc",
+      "changelogs/656": "296066c319",
+      "changelogs/683": "b32acfc831"
     },
     "listing:fastlane/metadata/ar-SA": {
       "name": "3703b52ef3",
