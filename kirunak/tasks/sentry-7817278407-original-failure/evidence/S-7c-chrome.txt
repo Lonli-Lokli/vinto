@@ -1,0 +1,11 @@
+S-7c: the second proof (dist 200971, built at bb2ae527, evidence/S-7b-proof-build.txt) crashed once in headless Chrome through playwright-core, channel chrome, as in S-6.
+served: serving /Users/volha/sources/vinto/composeApp/build/web-proof on http://localhost:8765
+
+2026-12-07T13:11:36.703Z browser: Google Chrome 158.0.8127.108
+2026-12-07T13:11:37.486Z open http://localhost:8765/?proof=coroutine
+2026-12-07T13:11:37.926Z pageerror: RuntimeException: Exception while trying to handle coroutine exception
+2026-12-07T13:11:38.515Z request: POST https://o473632.ingest.us.sentry.io/api/4510118789251072/envelope/ body 8989 bytes; first line: {"event_id":"000001a250a19aa58869e9803146e915","sent_at":"2026-12-07T13:11:37.893Z"}
+2026-12-07T13:11:38.516Z console.warning: WebGL: INVALID_ENUM: getParameter: invalid parameter name, WEBGL_debug_renderer_info not enabled
+2026-12-07T13:11:38.516Z console.warning: WebGL: INVALID_ENUM: getParameter: invalid parameter name, WEBGL_debug_renderer_info not enabled
+2026-12-07T13:11:38.737Z response: 200 {"id":"000001a250a19aa58869e9803146e915"}
+2026-12-07T13:11:58.398Z closed
