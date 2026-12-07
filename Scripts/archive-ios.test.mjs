@@ -111,7 +111,8 @@ test("archives as VERSIONING.md gives it, uploads the archive's debug files, the
     "Release", "-destination", "generic/platform=iOS", "-archivePath", archive, "-allowProvisioningUpdates",
     "CURRENT_PROJECT_VERSION=777", "VINTO_SYMBOLS_AFTER_ARCHIVE=1", "archive"]);
   assert.equal(xb.env.PWD, root);
-  assert.equal(xb.env.DEVELOPER_DIR, "/Applications/Xcode-27.1.app/Contents/Developer");
+  // The Mac keeps one Xcode, the one xcode-select names (gulnya one-machine skill): no script names an Xcode path.
+  assert.equal(xb.env.DEVELOPER_DIR, "");
   assert.equal(xb.env.VINTO_SYMBOLS_AFTER_ARCHIVE, "1");
   assert.deepEqual(one(r, "sentry-cli").args, ["debug-files", "upload", "--include-sources", "--wait",
     "--org", "echo-xl", "--project", "vinto", archive]);
