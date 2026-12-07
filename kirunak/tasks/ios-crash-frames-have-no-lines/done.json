@@ -1,0 +1,35 @@
+{
+  "task": "vinto/ios-crash-frames-have-no-lines",
+  "accepted": "2026-12-07T08:48:17+00:00",
+  "by": "owner",
+  "via": "mod",
+  "commit": "da3af1ff",
+  "review": "review.md",
+  "verdict": "needs owner (E-6)",
+  "head": "83a91728",
+  "reviewHash": "sha256:e1b8d65e3f6c26343c2de21504310ed325c2f243216baa4d14450f38fee70917",
+  "checklistOpen": "Checked on device",
+  "openItems": [
+    "E-6 Still not exercised: no evidence file has an offline launch (evidence/S-12-device.txt, evidence/S-6-device.txt and evidence/S-7-events.txt are all online runs), and a simulator cannot stand in, since it sends nothing (E-1). iosApp/iosApp/PhoneReports.swift sets no cache option, so sentry-cocoa's default disk cache applies. Check on the owner's iPhone with a proof build: airplane mode on, launch with -vintoProof trouble, quit, airplane mode off, launch plainly, and confirm the TableTrouble event reaches Sentry. Airplane mode cannot be switched from this Mac, so this needs the owner's hands. Files: iosApp/iosApp/PhoneReports.swift, evidence/S-12-device.txt, evidence/S-7-events.txt (review.md)"
+  ],
+  "cost": {
+    "steps": [],
+    "total": {
+      "weight": 0,
+      "usd": 0,
+      "calls": 0,
+      "runs": 0,
+      "medianContext": null
+    },
+    "keeper": {
+      "keepalives": 0,
+      "misses": 0
+    },
+    "interactive": {
+      "sessions": 1,
+      "usd": 137.442,
+      "tracked": 1
+    },
+    "comparisons": []
+  }
+}
