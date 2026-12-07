@@ -126,6 +126,10 @@ jobs:
         # `composeApp/build.gradle.kts`. VERSIONING.md's rule: always from the script, never by
         # hand — and passing it explicitly means the script's own shallow-clone refusal guards
         # this deploy too.
+        # The clients' Sentry DSN, which is never committed: a production build without one fails
+        # (composeApp/build.gradle.kts, `checkReleaseSentryDsn`; kirunak bug vinto/sentry-dsn-key-gone).
+        env:
+          VINTO_SENTRY_DSN: ${{ secrets.VINTO_SENTRY_DSN }}
         run: ./gradlew --stacktrace :composeApp:wasmJsBrowserDistribution -PversionCode="$(Scripts/build-number.sh)"
 
       # The half of web symbolication that has no upload to fail.
