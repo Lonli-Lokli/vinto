@@ -117,7 +117,7 @@ outputs: review.md
 what: a fresh Opus session reviews vinto master's commits since 976e65aa, gulnya's S-1 commits, and the proof branch's commit, against the frozen task and this plan, with the step reports and the evidence. It looks for a deliberate trigger reaching master, an archive path that can export without the check passing, a guard a Release archive can pass outside the script, and evidence that does not show what its AC says
 
 ### S-9 Put the iPhone and the tree back [owner]
-needs: S-8
+needs: S-14
 covers: all
 inputs: task, review.md
 outputs: steps/S-9/report.md
@@ -129,3 +129,17 @@ covers: E-2
 inputs: task, plan.md, steps/S-2/report.md, iosApp/iosApp/iOSApp.swift, iosApp/iosApp/PhoneReports.swift, iosApp/project.yml
 outputs: steps/S-10/report.md, evidence/S-10-tests.txt
 what: the `builder` agent, in vinto's main checkout. Test first, seen failing: the strongest check that runs here without a device (a Swift test in a target the Capture configuration builds, if one exists, else a Node test over the Swift source and project.yml that pins it), then the fix: `PhoneReports.start()` starts nothing in a build compiled with `CAPTURE` (inside `start` itself, so no caller can miss it). Any Xcode build or test it needs is returned as an exact command for this session to queue, never run by the agent. Small commits naming the step; the report gives the commits, the test and its red and green runs
+
+### S-13 The guard has no documented way round it [agent, opus, high]
+needs: S-8
+covers: AC-2, AC-3
+inputs: task, plan.md, review.md, VERSIONING.md, Scripts/archive-ios.mjs, Scripts/archive-ios.test.mjs, Scripts/archive-ios-guard.test.mjs, iosApp/project.yml, iosApp/ExportOptions-size.plist
+outputs: steps/S-13/report.md, evidence/S-13-tests.txt
+what: the `builder` agent, in vinto's main checkout, for review.md's AC-3 row and its AC-2 finding. Test first, seen failing, then the fix, in Node only: (1) no file but Scripts/archive-ios.mjs, iosApp/project.yml and their tests names the guard's token VINTO_SYMBOLS_AFTER_ARCHIVE, so VERSIONING.md no longer prints a raw archive command a person could copy past the guard, and says in words what the script runs; (2) an archive the check refuses, or whose upload failed, does not stay at build/Vinto.xcarchive, where the documented size export (iosApp/ExportOptions-size.plist) would read it: the script moves it aside and says where. `node --test Scripts/` before and after, into evidence/S-13-tests.txt. No Xcode, Gradle or device. Small commits naming the step
+
+### S-14 Review again [review]
+needs: S-13
+covers: all
+inputs: task, diff, evidence/
+outputs: review.md
+what: a fresh Opus session, as S-8, with S-8's review as the one before it: is AC-3 met now, and does anything S-13 changed break AC-2
