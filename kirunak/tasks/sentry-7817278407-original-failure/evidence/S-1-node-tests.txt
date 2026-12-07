@@ -1,0 +1,55 @@
+Rerun after the wasm fixtures moved from committed binaries into the test (the commit hook refuses binaries .slapignore does not list). The first red run, against the earlier fixtures, failed the same way.
+
+## red (2026-12-07T09:23:05Z): node --test tools/web-proof-check.test.mjs, tools/web-proof-check.mjs absent
+
+✖ a bundle without the proof passes when the proof must be absent (377.929ms)
+✖ a bundle without the proof fails when the proof was asked for (231.024125ms)
+✖ a wasm with nearly the marker in it is still clean (118.605209ms)
+✖ the proof inside the wasm fails a bundle that must not carry it, and names the file (126.859ms)
+✖ the proof inside the wasm is found when it was asked for (122.412375ms)
+✖ the proof kept as UTF-16 code units is still found (101.666375ms)
+✖ the proof in a script several folders down is still found (129.231291ms)
+✖ a dist that does not exist fails whichever answer was asked for (88.271ms)
+✔ an empty dist fails, because a build that wrote nothing proves nothing (139.60075ms)
+✔ a dist holding only empty folders is as empty as one holding nothing (78.468666ms)
+✔ a path to a file rather than a dist fails (82.058083ms)
+✖ without a flag it refuses to guess which answer was wanted (78.182125ms)
+✔ an unknown flag, or both at once, is refused too (229.21675ms)
+✔ without a dist it refuses rather than searching somewhere by default (65.163875ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 5
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2389.525458
+
+✖ failing tests:
+node exit 1
+
+## green (2026-12-07T09:23:08Z): node --test tools/web-proof-check.test.mjs, with tools/web-proof-check.mjs written
+
+✔ a bundle without the proof passes when the proof must be absent (75.690792ms)
+✔ a bundle without the proof fails when the proof was asked for (79.943833ms)
+✔ a wasm with nearly the marker in it is still clean (73.160417ms)
+✔ the proof inside the wasm fails a bundle that must not carry it, and names the file (138.129583ms)
+✔ the proof inside the wasm is found when it was asked for (75.128416ms)
+✔ the proof kept as UTF-16 code units is still found (107.258333ms)
+✔ the proof in a script several folders down is still found (109.532375ms)
+✔ a dist that does not exist fails whichever answer was asked for (194.39025ms)
+✔ an empty dist fails, because a build that wrote nothing proves nothing (235.171625ms)
+✔ a dist holding only empty folders is as empty as one holding nothing (79.933459ms)
+✔ a path to a file rather than a dist fails (95.187167ms)
+✔ without a flag it refuses to guess which answer was wanted (91.564667ms)
+✔ an unknown flag, or both at once, is refused too (141.499791ms)
+✔ without a dist it refuses rather than searching somewhere by default (72.949375ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1680.583083
+node exit 0
