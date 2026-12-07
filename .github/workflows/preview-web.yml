@@ -95,6 +95,10 @@ jobs:
         run: ./gradlew --stacktrace :composeApp:jvmTest --tests '*WebShellTest*'
 
       - name: Build the Compose/Wasm client
+        # The clients' Sentry DSN, which is never committed: a production build without one fails
+        # (composeApp/build.gradle.kts, `checkReleaseSentryDsn`; kirunak bug vinto/sentry-dsn-key-gone).
+        env:
+          VINTO_SENTRY_DSN: ${{ secrets.VINTO_SENTRY_DSN }}
         run: ./gradlew --stacktrace :composeApp:wasmJsBrowserDistribution
 
       # Identical to deploy-web.yml's step, and it has to be: a preview that skips the

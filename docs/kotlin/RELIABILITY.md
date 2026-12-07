@@ -33,12 +33,18 @@ Both are fixed and the shape is worth knowing:
   calls `install` as a last resort, for a host that embeds it directly, and its real remaining
   job is `Crashes.watching { … }`: *where* the app is, read at the moment of a crash.
 - The DSN is a **build input**, generated into `BuildInfo.kt` by `:composeApp:generateBuildInfo`
-  from `-Pvinto.sentryDsn=` or `VINTO_SENTRY_DSN`. It defaulted to empty for one commit and now
-  defaults to **the project's own DSN**, at the product owner's direction: defaulting to empty
-  meant every build any of us made still reported nowhere, which is how a crash on opening an
-  online game came and went with nothing to look at. The trade is small and real — a DSN's key
-  is write-only, so what a stolen one buys is the ability to spend the project's quota — and it
-  stays overridable, with an empty string switching reporting off entirely.
+  from `-Pvinto.sentryDsn=`, else `VINTO_SENTRY_DSN` (CI: the repository secret of that name),
+  else the `vinto.sentryDsn` line of the gitignored `local.properties`. It is **never
+  committed**. For a while the project's own DSN was the default in the Gradle file; when the
+  project's key was replaced on 2026-11-30, after strangers' dev servers had reported into it
+  through a committed DSN (the room's VINTO-3A/3B), that copy kept the removed key and every
+  client reported nowhere without a sound (kirunak bug vinto/sentry-dsn-key-gone). The owner's
+  answer of 2026-12-07 was to keep it out of the repository, and
+  `Scripts/no-sentry-dsn-in-source.test.mjs` fails while a real one is tracked.
+  **A release without one fails**: `checkReleaseSentryDsn` refuses the Android release build
+  type, the iOS Release frameworks and the production web distribution, naming
+  `local.properties` and `VINTO_SENTRY_DSN`. Debug, the capture build and the tests build
+  without one, and an empty value still switches reporting off.
 - **`App()` does not install the reporter**, and that is now load-bearing. It used to, as a
   fallback for "a host that embeds `App()` directly", and the only such host is the test suite:
   with a real DSN that fallback would arm a live reporter inside every Compose test and post a

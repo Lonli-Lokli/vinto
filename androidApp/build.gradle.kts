@@ -552,3 +552,17 @@ tasks.matching { it.name.startsWith("uploadSentryProguardMappings") }.configureE
         }
     }
 }
+
+/**
+ * A release with no Sentry DSN does not get built either.
+ *
+ * The DSN is compiled into `composeApp`, and it is never committed (`composeApp/build.gradle.kts`,
+ * kirunak bug vinto/sentry-dsn-key-gone): it comes from `vinto.sentryDsn` in local.properties or
+ * `VINTO_SENTRY_DSN`. `composeApp` is one variant for every build type, so the refusal is wired
+ * here, to the `release` build type that reaches Play. `preReleaseBuild` is the first task of the
+ * variant, so a refused bundle stops before R8; the two entry points are named as well, in case an
+ * AGP update renames it. `debug` and `capture` build with none.
+ */
+tasks.matching { it.name in setOf("preReleaseBuild", "assembleRelease", "bundleRelease") }.configureEach {
+    dependsOn(":composeApp:checkReleaseSentryDsn")
+}
