@@ -1,0 +1,17 @@
+S-6: the proof crashed once in Chrome (2026-12-07)
+
+The browser tools' Chrome extension was not connected (tabs_context_mcp: 'Browser extension is not connected'),
+so this Mac's installed Google Chrome was driven once through playwright-core (channel chrome, headless),
+from a scratchpad script that is not kept (O-1). Served from localhost:8765 by a scratchpad Node static server
+(wasm as application/wasm, no-store). The DSN key in the request URL is redacted below.
+
+2026-12-07T12:50:17.889Z browser: Google Chrome 158.0.8127.108
+2026-12-07T12:50:18.546Z open http://localhost:8765/?proof=coroutine
+2026-12-07T12:50:19.085Z pageerror: RuntimeException: Exception while trying to handle coroutine exception
+2026-12-07T12:50:20.762Z request: POST https://o473632.ingest.us.sentry.io/api/4510118789251072/envelope/ body 8988 bytes; first line: {"event_id":"000001a2508e1737885dda27ca080c07","sent_at":"2026-12-07T12:50:19.063Z"}
+2026-12-07T12:50:20.762Z console.warning: WebGL: INVALID_ENUM: getParameter: invalid parameter name, WEBGL_debug_renderer_info not enabled
+2026-12-07T12:50:20.762Z console.warning: WebGL: INVALID_ENUM: getParameter: invalid parameter name, WEBGL_debug_renderer_info not enabled
+2026-12-07T12:50:21.863Z response: 200 {"id":"000001a2508e1737885dda27ca080c07"}
+2026-12-07T12:50:41.724Z closed
+
+After the run: the server stopped, composeApp/build/web-proof deleted (ls: No such file or directory).
