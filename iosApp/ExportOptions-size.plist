@@ -5,7 +5,8 @@
      tools/app-size.mjs ios; gulnya/perf-regression-and-field-metrics D-6). Xcode writes the report only for a
      non-App Store export, hence ad hoc (`release-testing`): the same Apple Distribution certificate, an ad hoc profile
      made by automatic signing with -allowProvisioningUpdates (which needs a registered device on the team). From the
-     repo root, after the archive ExportOptions.plist describes:
+     repo root, after `node Scripts/archive-ios.mjs` has passed its Sentry check: build/Vinto.xcarchive holds only an
+     archive that passed, since the script moves a refused one aside (VERSIONING.md):
        xcodebuild -exportArchive -archivePath build/Vinto.xcarchive \
          -exportOptionsPlist iosApp/ExportOptions-size.plist -exportPath dist/size -allowProvisioningUpdates
        node ../gulnya/tools/app-size.mjs ios --ipa dist/Vinto.ipa \

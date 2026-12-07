@@ -14,8 +14,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync,
-  writeFileSync } from "node:fs";
+import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync,
+  rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -92,6 +92,19 @@ const callName = (c) => {
   if (c.cmd !== "xcodebuild") return c.cmd;
   return c.args.includes("-exportArchive") ? "xcodebuild export" : `xcodebuild ${c.args.at(-1)}`;
 };
+/**
+ * An archive that did not pass is not left at build/Vinto.xcarchive, where ExportOptions-size.plist's size export
+ * reads one: it sits beside it as build/Vinto-refused-<time>.xcarchive, whole (its dSYMs kept), and stderr says where.
+ */
+function assertMovedAside(root, archive, r, why) {
+  assert.ok(!existsSync(archive), `${why}: an archive is still at ${archive}`);
+  const aside = readdirSync(join(root, "build")).filter((n) => /^Vinto-refused-.+\.xcarchive$/.test(n));
+  assert.ok(aside.length >= 1, `${why}: nothing moved aside in build/: ${readdirSync(join(root, "build"))}`);
+  const latest = join(root, "build", aside.sort().at(-1));
+  assert.ok(existsSync(join(latest, "Products", "Applications", "Vinto.app")), `${why}: ${latest} is not whole`);
+  assert.ok(r.stderr.includes(latest), `${why}: stderr does not name ${latest}\n${r.stderr}`);
+}
+
 const one = (r, name) => {
   const found = r.calls.filter((c) => callName(c) === name);
   assert.equal(found.length, 1, `${name}: ${found.length} calls; ran ${r.names.join(", ")}\n${r.stderr}`);
@@ -171,6 +184,39 @@ test("a refused check exits non-zero, says so, and exports nothing", () => {
   assert.notEqual(r.status, 0);
   assert.match(r.stderr, /archive-ios: .*Sentry does not hold/);
   assert.ok(!r.names.includes("xcodebuild export"), r.names.join(", "));
+});
+
+test("a refused check moves the archive aside, so no later export can read it, and says where", () => {
+  const { root, archive, run } = setup();
+  const r = run([], { STUB_CHECK_EXIT: "1", STUB_CHECK_OUT: "Vinto.xcarchive: 1 slices, 0 ok, 1 short: refused" });
+  assert.notEqual(r.status, 0);
+  assertMovedAside(root, archive, r, "refused check");
+});
+
+test("a check that exits 0 without the `: passed` line moves the archive aside too", () => {
+  const { root, archive, run } = setup();
+  for (const out of ["", "Other.xcarchive: 1 slices, 1 ok, 0 short: passed"]) {
+    const r = run(["--export", "app-store", "dist"], { STUB_CHECK_OUT: out });
+    assert.notEqual(r.status, 0, `check printed ${JSON.stringify(out)}`);
+    assertMovedAside(root, archive, r, `check printed ${JSON.stringify(out)}`);
+  }
+});
+
+test("a failed upload moves the archive aside, so no later export can read it, and says where", () => {
+  const { root, archive, run } = setup();
+  const r = run(["--export", "app-store", "dist"], { STUB_UPLOAD_EXIT: "3" });
+  assert.notEqual(r.status, 0);
+  assertMovedAside(root, archive, r, "failed upload");
+});
+
+test("a passing run leaves the archive at build/Vinto.xcarchive and moves nothing, export or none", () => {
+  for (const [args, env] of [[[], {}], [["--export", "app-store", "dist"], {}],
+    [["--export", "app-store", "dist"], { STUB_EXPORT_EXIT: "70" }]]) {
+    const { root, archive, run } = setup();
+    run(args, env);
+    assert.ok(existsSync(archive), `${args.join(" ")} ${JSON.stringify(env)}`);
+    assert.deepEqual(readdirSync(join(root, "build")), ["Vinto.xcarchive"]);
+  }
 });
 
 test("a check that exits 0 without this archive's `: passed` summary line exports nothing", () => {

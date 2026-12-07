@@ -14,13 +14,17 @@
  * stops the run before anything is exported. There is no flag that skips a step. The Xcode phase in
  * iosApp/project.yml refuses a Release archive that this script did not start (VINTO_SYMBOLS_AFTER_ARCHIVE).
  *
- * The archive stays at build/Vinto.xcarchive, where the ExportOptions comments and VERSIONING.md put it, and
+ * An archive whose upload failed, or that the check did not pass, is moved aside to
+ * build/Vinto-refused-<time>.xcarchive, dSYMs and all, and the run says where: left at build/Vinto.xcarchive, the
+ * size export ExportOptions-size.plist describes would read it by hand, past the check.
+ *
+ * A passing archive stays at build/Vinto.xcarchive, where the ExportOptions comments and VERSIONING.md put it, and
  * `npm run ios:export` exports to dist/, where vydanne reads the .ipa. It runs the Xcode xcode-select names, the
  * Mac's only one, unless DEVELOPER_DIR says otherwise; $XCODE_SIGNING_ARGS is split on whitespace and passed
  * to both xcodebuild calls.
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, renameSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, delimiter, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -93,6 +97,15 @@ function check(env) {
   }
 }
 
+/** Moves the archive out of build/Vinto.xcarchive to a name no export reads; returns where it went. */
+function moveAside() {
+  const time = new Date().toISOString().replace(/[-:]/g, "").replace(".", "-");
+  let to = join(dirname(ARCHIVE), `Vinto-refused-${time}.xcarchive`);
+  for (let n = 2; existsSync(to); n++) to = join(dirname(ARCHIVE), `Vinto-refused-${time}-${n}.xcarchive`);
+  renameSync(ARCHIVE, to);
+  return to;
+}
+
 function main(args) {
   const options = parse(args);
   if (!options) {
@@ -119,9 +132,14 @@ function main(args) {
     ...signing, "archive"], env);
   if (!existsSync(ARCHIVE)) throw new Failure(`no archive at ${ARCHIVE} after xcodebuild archive`);
 
-  run("sentry-cli debug-files upload", "sentry-cli", ["debug-files", "upload", "--include-sources", "--wait",
-    "--org", ORG, "--project", PROJECT, ARCHIVE], env);
-  check(env);
+  try {
+    run("sentry-cli debug-files upload", "sentry-cli", ["debug-files", "upload", "--include-sources", "--wait",
+      "--org", ORG, "--project", PROJECT, ARCHIVE], env);
+    check(env);
+  } catch (e) {
+    if (!(e instanceof Failure)) throw e;
+    throw new Failure(`${e.message}. The archive is moved aside to ${moveAside()}, where no export reads it`);
+  }
   console.log(`archive-ios: ${ARCHIVE} (build ${number}): symbols uploaded and held by Sentry`);
 
   if (options.kind) {

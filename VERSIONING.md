@@ -67,7 +67,9 @@ the two are split).
 # unless DEVELOPER_DIR says otherwise. Underneath it runs xcodegen, then an `xcodebuild archive` of the
 # iosApp scheme in Release for generic iOS, stamped with Scripts/build-number.sh, then sentry-cli's
 # upload and Scripts/check-apple-symbols.mjs; the script's header has the rest. There is no raw command
-# here on purpose: a copied one would get past the guard without the upload or the check.
+# here on purpose: a copied one would get past the guard without the upload or the check. An archive the
+# check refuses, or whose upload failed, is moved aside from build/Vinto.xcarchive to
+# build/Vinto-refused-<time>.xcarchive, so no later export reads it; the script prints where.
 node Scripts/archive-ios.mjs --export app-store dist     # npm run ios:export; ios:archive skips the export
 
 # Android — the bundle Play takes:
