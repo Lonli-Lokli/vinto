@@ -1,0 +1,660 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as no cached configuration is available for tasks: :composeApp:jvmTest --tests *TheWebProofNeverShipsTest* --tests *ACoroutineWhoseHandlerThrowsIsReportedWholeTest* --tests *AFailureIsNotHiddenByItsReportTest* --tests *WebSourceMapsStayUnpublishedTest*
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :build-logic:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :build-logic:compilePluginsBlocks UP-TO-DATE
+> Task :build-logic:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :build-logic:generateScriptPluginAdapters UP-TO-DATE
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+
+> Configure project :shared:bot
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+w: [33m[1m⚠️ Native task 'iosX64Test' is disabled[0m[0m
+Task 'iosX64Test' for target 'ios_x64' cannot run on the current host (macos-aarch64).
+Reason: architecture mismatch - target requires X64, current host is ARM64
+[32m[1mSolution:[0m[0m
+[32m[3mTo suppress this warning, add 'kotlin.native.ignoreDisabledTargets=true' to gradle.properties.[0m[0m
+
+
+> Configure project :shared:client
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :shared:engine
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :shared:protocol
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :shared:shapes
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Task :shared:client:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:shapes:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:engine:kmpPartiallyResolvedDependenciesChecker
+> Task :composeApp:checkJvmMainComposeLibrariesCompatibility
+> Task :shared:protocol:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:client:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:bot:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:shapes:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :composeApp:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:bot:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :composeApp:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:protocol:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:engine:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:client:jvmProcessResources NO-SOURCE
+> Task :shared:client:processJvmMainResources SKIPPED
+> Task :shared:protocol:jvmProcessResources NO-SOURCE
+> Task :shared:engine:jvmProcessResources NO-SOURCE
+> Task :shared:protocol:processJvmMainResources SKIPPED
+> Task :shared:bot:jvmProcessResources NO-SOURCE
+> Task :shared:bot:processJvmMainResources SKIPPED
+> Task :shared:engine:processJvmMainResources SKIPPED
+> Task :composeApp:convertXmlValueResourcesForCommonMain UP-TO-DATE
+> Task :composeApp:copyNonXmlValueResourcesForCommonMain UP-TO-DATE
+> Task :composeApp:prepareComposeResourcesTaskForCommonMain UP-TO-DATE
+> Task :shared:shapes:compileKotlinJvm UP-TO-DATE
+> Task :shared:shapes:compileJvmMainJava NO-SOURCE
+> Task :composeApp:generateResourceAccessorsForCommonMain UP-TO-DATE
+> Task :composeApp:convertXmlValueResourcesForJvmAndroidMain NO-SOURCE
+> Task :shared:shapes:jvmProcessResources NO-SOURCE
+> Task :composeApp:copyNonXmlValueResourcesForJvmAndroidMain NO-SOURCE
+> Task :shared:shapes:processJvmMainResources SKIPPED
+> Task :shared:shapes:jvmMainClasses UP-TO-DATE
+> Task :composeApp:prepareComposeResourcesTaskForJvmAndroidMain NO-SOURCE
+> Task :composeApp:generateResourceAccessorsForJvmAndroidMain NO-SOURCE
+> Task :composeApp:convertXmlValueResourcesForJvmMain NO-SOURCE
+> Task :composeApp:copyNonXmlValueResourcesForJvmMain NO-SOURCE
+> Task :shared:shapes:jvmJar UP-TO-DATE
+> Task :composeApp:prepareComposeResourcesTaskForJvmMain NO-SOURCE
+> Task :composeApp:generateResourceAccessorsForJvmMain NO-SOURCE
+> Task :composeApp:generateActualResourceCollectorsForJvmMain UP-TO-DATE
+> Task :shared:engine:compileKotlinJvm UP-TO-DATE
+> Task :shared:engine:compileJvmMainJava NO-SOURCE
+> Task :shared:engine:jvmMainClasses UP-TO-DATE
+> Task :shared:engine:jvmJar UP-TO-DATE
+> Task :composeApp:generateBuildInfo UP-TO-DATE
+> Task :shared:bot:compileKotlinJvm UP-TO-DATE
+> Task :shared:bot:compileJvmMainJava NO-SOURCE
+> Task :shared:bot:jvmMainClasses UP-TO-DATE
+> Task :shared:protocol:compileKotlinJvm UP-TO-DATE
+> Task :composeApp:generateComposeResClass UP-TO-DATE
+> Task :shared:bot:jvmJar UP-TO-DATE
+> Task :shared:protocol:compileJvmMainJava NO-SOURCE
+> Task :composeApp:generateExpectResourceCollectorsForCommonMain UP-TO-DATE
+> Task :shared:protocol:jvmMainClasses UP-TO-DATE
+> Task :composeApp:checkJvmTestComposeLibrariesCompatibility
+> Task :composeApp:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :composeApp:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :shared:protocol:jvmJar UP-TO-DATE
+> Task :composeApp:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :composeApp:generateResourceAccessorsForCommonTest NO-SOURCE
+> Task :composeApp:convertXmlValueResourcesForJvmAndroidTest NO-SOURCE
+> Task :composeApp:copyNonXmlValueResourcesForJvmAndroidTest NO-SOURCE
+> Task :composeApp:prepareComposeResourcesTaskForJvmAndroidTest NO-SOURCE
+> Task :composeApp:generateResourceAccessorsForJvmAndroidTest NO-SOURCE
+> Task :composeApp:convertXmlValueResourcesForJvmTest NO-SOURCE
+> Task :composeApp:copyNonXmlValueResourcesForJvmTest NO-SOURCE
+> Task :composeApp:prepareComposeResourcesTaskForJvmTest NO-SOURCE
+> Task :composeApp:generateResourceAccessorsForJvmTest NO-SOURCE
+> Task :composeApp:assembleJvmMainResources UP-TO-DATE
+> Task :composeApp:jvmProcessResources UP-TO-DATE
+> Task :composeApp:processJvmMainResources SKIPPED
+> Task :composeApp:assembleJvmTestResources UP-TO-DATE
+> Task :composeApp:jvmTestProcessResources UP-TO-DATE
+> Task :composeApp:processJvmTestResources SKIPPED
+> Task :shared:client:compileKotlinJvm UP-TO-DATE
+> Task :shared:client:compileJvmMainJava NO-SOURCE
+> Task :shared:client:jvmMainClasses UP-TO-DATE
+> Task :shared:client:jvmJar UP-TO-DATE
+> Task :composeApp:compileKotlinJvm UP-TO-DATE
+> Task :composeApp:compileJvmMainJava NO-SOURCE
+> Task :composeApp:jvmMainClasses UP-TO-DATE
+> Task :composeApp:jvmJar UP-TO-DATE
+> Task :composeApp:compileTestKotlinJvm UP-TO-DATE
+> Task :composeApp:compileJvmTestJava NO-SOURCE
+> Task :composeApp:jvmTestClasses UP-TO-DATE
+> Task :composeApp:jvmTest
+
+4 problems were found storing the configuration cache, 2 of which seem unique.
+- Task `:composeApp:jvmTest` of type `org.jetbrains.kotlin.gradle.targets.jvm.tasks.KotlinJvmTest`: cannot serialize Gradle script object references as these are not supported with the configuration cache.
+  See https://docs.gradle.org/9.7.1/userguide/configuration_cache_requirements.html#config_cache:requirements:disallowed_types
+- Task `:composeApp:jvmTest` of type `org.jetbrains.kotlin.gradle.targets.jvm.tasks.KotlinJvmTest`: error writing value of type 'org.gradle.api.internal.provider.MappingProvider'
+
+See the complete report at file:///Users/volha/sources/vinto/build/reports/configuration-cache/2g4giqxhnqg1nyxyo1ri60ugz/9ztlcizondglxafppwrxwkym8/configuration-cache-report.html
+
+[Incubating] Problems report is available at: file:///Users/volha/sources/vinto/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 44s
+43 actionable tasks: 9 executed, 34 up-to-date
+Configuration cache entry discarded with 4 problems.
+Calculating task graph as no cached configuration is available for tasks: :composeApp:wasmJsBrowserDistribution
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :build-logic:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :build-logic:compilePluginsBlocks UP-TO-DATE
+> Task :build-logic:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :build-logic:generateScriptPluginAdapters UP-TO-DATE
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+
+> Configure project :shared:bot
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+w: [33m[1m⚠️ Native task 'iosX64Test' is disabled[0m[0m
+Task 'iosX64Test' for target 'ios_x64' cannot run on the current host (macos-aarch64).
+Reason: architecture mismatch - target requires X64, current host is ARM64
+[32m[1mSolution:[0m[0m
+[32m[3mTo suppress this warning, add 'kotlin.native.ignoreDisabledTargets=true' to gradle.properties.[0m[0m
+
+
+> Configure project :shared:client
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :shared:engine
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :shared:protocol
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :shared:shapes
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+Mocha test framework for Wasm target is not supported. For KotlinWasmNode used
+Mocha test framework for Wasm target is not supported. For KotlinWasmNode used
+Mocha test framework for Wasm target is not supported. For KotlinWasmNode used
+Mocha test framework for Wasm target is not supported. For KotlinWasmNode used
+Mocha test framework for Wasm target is not supported. For KotlinWasmNode used
+
+> Task :composeApp:checkReleaseSentryDsn
+> Task :composeApp:convertXmlValueResourcesForWasmJsMain NO-SOURCE
+> Task :composeApp:copyNonXmlValueResourcesForWasmJsMain NO-SOURCE
+> Task :kotlinWasmKotlinNpmCachesSetup
+> Task :composeApp:prepareComposeResourcesTaskForWasmJsMain NO-SOURCE
+> Task :composeApp:convertXmlValueResourcesForWebMain NO-SOURCE
+> Task :composeApp:convertXmlValueResourcesForCommonMain UP-TO-DATE
+> Task :composeApp:copyNonXmlValueResourcesForWebMain NO-SOURCE
+> Task :composeApp:prepareComposeResourcesTaskForWebMain NO-SOURCE
+> Task :composeApp:kmpPartiallyResolvedDependenciesChecker
+> Task :composeApp:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :composeApp:copyNonXmlValueResourcesForCommonMain UP-TO-DATE
+> Task :composeApp:checkWasmJsMainComposeLibrariesCompatibility
+> Task :composeApp:prepareComposeResourcesTaskForCommonMain UP-TO-DATE
+> Task :composeApp:generateResourceAccessorsForWasmJsMain NO-SOURCE
+> Task :composeApp:generateResourceAccessorsForCommonMain UP-TO-DATE
+> Task :composeApp:generateResourceAccessorsForWebMain NO-SOURCE
+> Task :kotlinWasmRestoreYarnLock
+> Task :composeApp:wasmJsResolveResourcesFromDependencies
+> Task :composeApp:generateComposeResClass UP-TO-DATE
+> Task :composeApp:generateExpectResourceCollectorsForCommonMain UP-TO-DATE
+> Task :shared:bot:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:bot:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:engine:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:engine:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:shapes:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:shapes:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :composeApp:generateBuildInfo UP-TO-DATE
+> Task :shared:client:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:client:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:protocol:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:protocol:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :composeApp:generateActualResourceCollectorsForWasmJsMain
+> Task :composeApp:assembleWasmJsMainResources
+> Task :shared:shapes:wasmJsPackageJson
+> Task :shared:engine:wasmJsPackageJson
+> Task :composeApp:kotlinWasmBinaryenSetup
+> Task :shared:protocol:wasmJsPackageJson
+> Task :shared:engine:wasmJsTestPackageJson
+> Task :shared:protocol:wasmJsTestPackageJson
+> Task :shared:shapes:wasmJsTestPackageJson
+> Task :shared:engine:wasmJsPublicPackageJson
+> Task :shared:engine:wasmJsTestPublicPackageJson
+> Task :shared:protocol:wasmJsPublicPackageJson
+> Task :shared:protocol:wasmJsTestPublicPackageJson
+> Task :shared:shapes:wasmJsPublicPackageJson
+> Task :shared:shapes:wasmJsTestPublicPackageJson
+> Task :composeApp:unpackSkikoWasmRuntime
+> Task :composeApp:processSkikoRuntimeForKWasm
+> Task :shared:bot:wasmJsPackageJson
+> Task :shared:bot:wasmJsPublicPackageJson
+> Task :shared:bot:wasmJsTestPackageJson
+> Task :shared:bot:wasmJsTestPublicPackageJson
+> Task :shared:client:wasmJsPackageJson
+> Task :shared:client:wasmJsPublicPackageJson
+> Task :shared:client:wasmJsTestPackageJson
+> Task :shared:client:wasmJsTestPublicPackageJson
+> Task :composeApp:wasmJsResolveSelfResourcesCopyHierarchicalMultiplatformResources
+> Task :composeApp:wasmJsAggregateResources
+> Task :composeApp:wasmJsProcessResources
+> Task :kotlinWasmNodeJsSetup
+> Task :kotlinWasmYarnSetup
+> Task :composeApp:wasmJsPackageJson
+> Task :composeApp:wasmJsPublicPackageJson
+> Task :composeApp:wasmJsTestPackageJson
+> Task :composeApp:wasmJsTestPublicPackageJson
+> Task :kotlinWasmPackageJsonUmbrella
+> Task :wasmRootPackageJson
+
+> Task :kotlinWasmNpmInstall
+(node:30087) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+warning Ignored scripts due to flag.
+
+> Task :kotlinWasmStoreYarnLock
+> Task :kotlinWasmToolingSetup
+> Task :shared:shapes:compileKotlinWasmJs
+> Task :shared:engine:compileKotlinWasmJs
+> Task :shared:protocol:compileKotlinWasmJs
+> Task :shared:bot:compileKotlinWasmJs
+> Task :shared:client:compileKotlinWasmJs
+> Task :composeApp:compileKotlinWasmJs
+> Task :composeApp:wasmJsMainClasses
+> Task :composeApp:compileProductionExecutableKotlinWasmJs
+> Task :composeApp:compileProductionExecutableKotlinWasmJsOptimize
+> Task :composeApp:wasmJsProductionExecutableCompileSync
+
+> Task :composeApp:wasmJsBrowserProductionWebpack
+asset cc02e9083c42ab81592e.wasm 10.4 MiB [emitted] [immutable] [from: kotlin/vinto-kmp-composeApp.wasm] [big] (auxiliary name: main)
+asset 658820f72b4617efb380.wasm 8.25 MiB [emitted] [immutable] [from: kotlin/skiko.wasm] [big] (auxiliary name: main)
+asset composeApp.js 523 KiB [emitted] [minimized] [big] (name: main) 2 related assets
+runtime modules 4.38 KiB 7 modules
+cacheable modules 934 KiB (javascript) 18.7 MiB (asset)
+  javascript modules 934 KiB
+    modules with warnings 47.5 KiB [true warnings]
+      ./kotlin/vinto-kmp-composeApp.mjs 2.79 KiB [built] [code generated] [4 warnings]
+      ./kotlin/vinto-kmp-composeApp.import-object.mjs 44.7 KiB [built] [code generated] [1 warning]
+    ./kotlin/skiko.mjs 492 KiB [built] [code generated]
+    ../../node_modules/@js-joda/core/dist/js-joda.esm.js 392 KiB [built] [code generated]
+    ./kotlin/vinto-kmp-composeApp.js-builtins.mjs 2.05 KiB [built] [code generated]
+  asset modules 18.7 MiB (asset) 84 bytes (javascript)
+    ./kotlin/vinto-kmp-composeApp.wasm 10.4 MiB (asset) 42 bytes (javascript) [built] [code generated]
+    ./kotlin/skiko.wasm 8.25 MiB (asset) 42 bytes (javascript) [built] [code generated]
+webpack 5.101.3 compiled with 3 warnings in 2385 ms
+asset size limit: The following asset(s) exceed the recommended size limit (244 KiB).
+This can impact web performance.
+Assets: 
+  composeApp.js (523 KiB)
+  658820f72b4617efb380.wasm (8.25 MiB)
+  cc02e9083c42ab81592e.wasm (10.4 MiB)
+entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244 KiB). This can impact web performance.
+Entrypoints:
+  main (523 KiB)
+      composeApp.js
+webpack performance recommendations: 
+You can limit the size of your bundles by using import() or require.ensure to lazy load some parts of your application.
+For more info visit https://webpack.js.org/guides/code-splitting/
+
+> Task :composeApp:wasmJsBrowserDistribution
+
+[Incubating] Problems report is available at: file:///Users/volha/sources/vinto/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 5m 26s
+76 actionable tasks: 60 executed, 16 up-to-date
+Configuration cache entry stored.
+web-proof-check: none of the 86 files under composeApp/build/dist/wasmJs/productionExecutable carries vinto-web-proof-5c1e.
+Calculating task graph as no cached configuration is available for tasks: :composeApp:compileProductionExecutableKotlinWasmJs
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :build-logic:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :build-logic:compilePluginsBlocks UP-TO-DATE
+> Task :build-logic:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :build-logic:generateScriptPluginAdapters UP-TO-DATE
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+
+> Configure project :shared:bot
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+w: [33m[1m⚠️ Native task 'iosX64Test' is disabled[0m[0m
+Task 'iosX64Test' for target 'ios_x64' cannot run on the current host (macos-aarch64).
+Reason: architecture mismatch - target requires X64, current host is ARM64
+[32m[1mSolution:[0m[0m
+[32m[3mTo suppress this warning, add 'kotlin.native.ignoreDisabledTargets=true' to gradle.properties.[0m[0m
+
+
+> Configure project :shared:client
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :shared:engine
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :shared:protocol
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :shared:shapes
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Task :composeApp:convertXmlValueResourcesForWebMain NO-SOURCE
+> Task :composeApp:kmpPartiallyResolvedDependenciesChecker
+> Task :composeApp:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :composeApp:convertXmlValueResourcesForWasmJsMain NO-SOURCE
+> Task :composeApp:checkWasmJsMainComposeLibrariesCompatibility
+> Task :composeApp:generateComposeResClass UP-TO-DATE
+> Task :composeApp:copyNonXmlValueResourcesForWasmJsMain NO-SOURCE
+> Task :composeApp:copyNonXmlValueResourcesForWebMain NO-SOURCE
+> Task :composeApp:prepareComposeResourcesTaskForWebMain NO-SOURCE
+> Task :composeApp:generateExpectResourceCollectorsForCommonMain UP-TO-DATE
+> Task :shared:bot:kmpPartiallyResolvedDependenciesChecker
+> Task :composeApp:generateResourceAccessorsForWebMain NO-SOURCE
+> Task :shared:engine:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:engine:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:bot:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :composeApp:prepareComposeResourcesTaskForWasmJsMain NO-SOURCE
+> Task :composeApp:generateResourceAccessorsForWasmJsMain NO-SOURCE
+> Task :composeApp:wasmJsResolveResourcesFromDependencies UP-TO-DATE
+> Task :shared:client:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:shapes:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:protocol:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:shapes:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:protocol:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:client:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:shapes:compileKotlinWasmJs UP-TO-DATE
+> Task :composeApp:convertXmlValueResourcesForCommonMain UP-TO-DATE
+> Task :shared:engine:compileKotlinWasmJs UP-TO-DATE
+> Task :shared:protocol:compileKotlinWasmJs UP-TO-DATE
+> Task :shared:bot:compileKotlinWasmJs UP-TO-DATE
+> Task :shared:client:compileKotlinWasmJs UP-TO-DATE
+> Task :composeApp:copyNonXmlValueResourcesForCommonMain UP-TO-DATE
+> Task :composeApp:prepareComposeResourcesTaskForCommonMain UP-TO-DATE
+> Task :composeApp:generateResourceAccessorsForCommonMain UP-TO-DATE
+> Task :composeApp:assembleWasmJsMainResources UP-TO-DATE
+> Task :composeApp:generateActualResourceCollectorsForWasmJsMain UP-TO-DATE
+> Task :composeApp:wasmJsResolveSelfResourcesCopyHierarchicalMultiplatformResources UP-TO-DATE
+> Task :composeApp:wasmJsAggregateResources UP-TO-DATE
+> Task :composeApp:wasmJsProcessResources UP-TO-DATE
+> Task :composeApp:generateBuildInfo UP-TO-DATE
+> Task :composeApp:compileKotlinWasmJs
+> Task :composeApp:wasmJsMainClasses
+> Task :composeApp:compileProductionExecutableKotlinWasmJs
+
+[Incubating] Problems report is available at: file:///Users/volha/sources/vinto/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 21s
+36 actionable tasks: 9 executed, 27 up-to-date
+Configuration cache entry stored.
+[38;2;0;0;0m╭[38;2;5;5;5m─[38;2;11;11;11m─[38;2;16;16;16m─[38;2;19;19;19m─[38;2;23;23;23m─[38;2;26;26;26m─[38;2;29;29;29m─[38;2;32;32;32m─[38;2;35;35;35m─[38;2;39;39;39m─[38;2;42;42;42m─[38;2;45;45;45m─[38;2;49;49;49m─[38;2;52;52;52m─[38;2;56;56;56m─[38;2;56;56;56m─[38;2;52;52;52m─[38;2;49;49;49m─[38;2;45;45;45m─[38;2;42;42;42m─[38;2;39;39;39m─[38;2;35;35;35m─[38;2;32;32;32m─[38;2;29;29;29m─[38;2;26;26;26m─[38;2;23;23;23m─[38;2;19;19;19m─[38;2;16;16;16m─[38;2;11;11;11m─[38;2;5;5;5m─[38;2;0;0;0m─[38;2;0;0;0m─[38;2;5;5;5m─[38;2;11;11;11m─[38;2;16;16;16m─[38;2;19;19;19m─[38;2;23;23;23m─[38;2;26;26;26m─[38;2;29;29;29m─[38;2;32;32;32m─[38;2;35;35;35m─[38;2;39;39;39m─[38;2;42;42;42m╮[m
+[38;2;0;0;0m│[m 🥊 lefthook  v2.1.12   hook:  [1mpre-commit[m [38;2;52;52;52m│[m
+[38;2;6;6;6m╰[38;2;12;12;12m─[38;2;17;17;17m─[38;2;20;20;20m─[38;2;24;24;24m─[38;2;27;27;27m─[38;2;31;31;31m─[38;2;34;34;34m─[38;2;38;38;38m─[38;2;41;41;41m─[38;2;45;45;45m─[38;2;48;48;48m─[38;2;52;52;52m─[38;2;56;56;56m─[38;2;56;56;56m─[38;2;52;52;52m─[38;2;48;48;48m─[38;2;45;45;45m─[38;2;41;41;41m─[38;2;38;38;38m─[38;2;34;34;34m─[38;2;31;31;31m─[38;2;27;27;27m─[38;2;24;24;24m─[38;2;20;20;20m─[38;2;17;17;17m─[38;2;12;12;12m─[38;2;6;6;6m─[38;2;0;0;0m─[38;2;0;0;0m─[38;2;5;5;5m─[38;2;11;11;11m─[38;2;16;16;16m─[38;2;19;19;19m─[38;2;23;23;23m─[38;2;26;26;26m─[38;2;29;29;29m─[38;2;32;32;32m─[38;2;35;35;35m─[38;2;39;39;39m─[38;2;42;42;42m─[38;2;45;45;45m─[38;2;49;49;49m─[38;2;52;52;52m╯[m
+┃  detekt ❯ 
+Calculating task graph as no cached configuration is available for tasks: detekt
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :build-logic:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :build-logic:compilePluginsBlocks UP-TO-DATE
+> Task :build-logic:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :build-logic:generateScriptPluginAdapters UP-TO-DATE
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+
+> Configure project :shared:bot
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+w: [33m[1m⚠️ Native task 'iosX64Test' is disabled[0m[0m
+Task 'iosX64Test' for target 'ios_x64' cannot run on the current host (macos-aarch64).
+Reason: architecture mismatch - target requires X64, current host is ARM64
+[32m[1mSolution:[0m[0m
+[32m[3mTo suppress this warning, add 'kotlin.native.ignoreDisabledTargets=true' to gradle.properties.[0m[0m
+
+
+> Configure project :shared:client
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :shared:engine
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :shared:protocol
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :shared:shapes
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Task :installGitHooks SKIPPED
+> Task :shared:detekt NO-SOURCE
+> Task :detekt NO-SOURCE
+> Task :worker:detekt UP-TO-DATE
+> Task :shared:bot:detekt UP-TO-DATE
+> Task :androidApp:detekt UP-TO-DATE
+> Task :composeApp:detekt UP-TO-DATE
+> Task :shared:shapes:detekt UP-TO-DATE
+> Task :shared:room:detekt UP-TO-DATE
+> Task :shared:engine:detekt UP-TO-DATE
+> Task :shared:protocol:detekt UP-TO-DATE
+> Task :shared:client:detekt UP-TO-DATE
+
+[Incubating] Problems report is available at: file:///Users/volha/sources/vinto/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 4s
+18 actionable tasks: 18 up-to-date
+Configuration cache entry stored.
+
+┃  no-python ❯ 
+
+│  translations (skip) no matching staged files
+[38;2;56;56;56m  ────────────────────────────────────[m
+summary: (done in 5.03 seconds)
+✔️ detekt (4.94 seconds)
+✔️ no-python (0.04 seconds)
+[master 896085e3] Run the web proof check before any web upload (vinto/sentry-7817278407-original-failure S-4)
+ 3 files changed, 108 insertions(+)
+ create mode 100644 composeApp/src/jvmTest/kotlin/game/vinto/app/TheWebProofNeverShipsTest.kt
+[38;2;0;0;0m╭[38;2;5;5;5m─[38;2;11;11;11m─[38;2;16;16;16m─[38;2;19;19;19m─[38;2;23;23;23m─[38;2;26;26;26m─[38;2;29;29;29m─[38;2;32;32;32m─[38;2;35;35;35m─[38;2;39;39;39m─[38;2;42;42;42m─[38;2;45;45;45m─[38;2;49;49;49m─[38;2;52;52;52m─[38;2;56;56;56m─[38;2;56;56;56m─[38;2;52;52;52m─[38;2;49;49;49m─[38;2;45;45;45m─[38;2;42;42;42m─[38;2;39;39;39m─[38;2;35;35;35m─[38;2;32;32;32m─[38;2;29;29;29m─[38;2;26;26;26m─[38;2;23;23;23m─[38;2;19;19;19m─[38;2;16;16;16m─[38;2;11;11;11m─[38;2;5;5;5m─[38;2;0;0;0m─[38;2;0;0;0m─[38;2;5;5;5m─[38;2;11;11;11m─[38;2;16;16;16m─[38;2;19;19;19m─[38;2;23;23;23m─[38;2;26;26;26m─[38;2;29;29;29m─[38;2;32;32;32m─[38;2;35;35;35m─[38;2;39;39;39m─[38;2;42;42;42m╮[m
+[38;2;0;0;0m│[m 🥊 lefthook  v2.1.12   hook:  [1mpre-commit[m [38;2;52;52;52m│[m
+[38;2;6;6;6m╰[38;2;12;12;12m─[38;2;17;17;17m─[38;2;20;20;20m─[38;2;24;24;24m─[38;2;27;27;27m─[38;2;31;31;31m─[38;2;34;34;34m─[38;2;38;38;38m─[38;2;41;41;41m─[38;2;45;45;45m─[38;2;48;48;48m─[38;2;52;52;52m─[38;2;56;56;56m─[38;2;56;56;56m─[38;2;52;52;52m─[38;2;48;48;48m─[38;2;45;45;45m─[38;2;41;41;41m─[38;2;38;38;38m─[38;2;34;34;34m─[38;2;31;31;31m─[38;2;27;27;27m─[38;2;24;24;24m─[38;2;20;20;20m─[38;2;17;17;17m─[38;2;12;12;12m─[38;2;6;6;6m─[38;2;0;0;0m─[38;2;0;0;0m─[38;2;5;5;5m─[38;2;11;11;11m─[38;2;16;16;16m─[38;2;19;19;19m─[38;2;23;23;23m─[38;2;26;26;26m─[38;2;29;29;29m─[38;2;32;32;32m─[38;2;35;35;35m─[38;2;39;39;39m─[38;2;42;42;42m─[38;2;45;45;45m─[38;2;49;49;49m─[38;2;52;52;52m╯[m
+┃  detekt ❯ 
+Calculating task graph as configuration cache cannot be reused because output of the external process 'git' has changed.
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :build-logic:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :build-logic:compilePluginsBlocks UP-TO-DATE
+> Task :build-logic:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :build-logic:generateScriptPluginAdapters UP-TO-DATE
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+
+> Configure project :shared:bot
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+w: [33m[1m⚠️ Native task 'iosX64Test' is disabled[0m[0m
+Task 'iosX64Test' for target 'ios_x64' cannot run on the current host (macos-aarch64).
+Reason: architecture mismatch - target requires X64, current host is ARM64
+[32m[1mSolution:[0m[0m
+[32m[3mTo suppress this warning, add 'kotlin.native.ignoreDisabledTargets=true' to gradle.properties.[0m[0m
+
+
+> Configure project :shared:client
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :shared:engine
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :shared:protocol
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :shared:shapes
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Task :installGitHooks SKIPPED
+> Task :shared:detekt NO-SOURCE
+> Task :detekt NO-SOURCE
+> Task :worker:detekt UP-TO-DATE
+> Task :shared:client:detekt UP-TO-DATE
+> Task :androidApp:detekt UP-TO-DATE
+> Task :shared:room:detekt UP-TO-DATE
+> Task :shared:bot:detekt UP-TO-DATE
+> Task :shared:shapes:detekt UP-TO-DATE
+> Task :shared:engine:detekt UP-TO-DATE
+> Task :shared:protocol:detekt UP-TO-DATE
+> Task :composeApp:detekt UP-TO-DATE
+
+[Incubating] Problems report is available at: file:///Users/volha/sources/vinto/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 2s
+18 actionable tasks: 18 up-to-date
+Configuration cache entry stored.
+
+┃  no-python ❯ 
+
+│  translations (skip) no matching staged files
+[38;2;56;56;56m  ────────────────────────────────────[m
+summary: (done in 3.16 seconds)
+✔️ detekt (3.08 seconds)
+✔️ no-python (0.01 seconds)
+kirunak: this commit is L, SLAP 39: 260 lines of code in 6 files (composeApp/build.gradle.kts, composeApp/src/jvmTest/kotlin/game/vinto/app/ACoroutineWhoseHandlerThrowsIsReportedWholeTest.kt, composeApp/src/wasmJsMain/kotlin/game/vinto/app/Main.kt, composeApp/src/webProofMain/kotlin/game/vinto/app/proof/WebProof.kt, composeApp/src/webProofWasmJs/kotlin/game/vinto/app/AfterReporter.kt, ...). Commits are at most M (SLAP 35), with no override (R22): over 6 files that is at most 210 lines (207 in 1 file, 250 in 5 files, 126 in 10 files, 79 in 20 files). Split it: stage fewer files (git restore --staged <file>) or part of a file (git add -p), and commit each part. `k slap --staged` measures what is staged.
+s4 exit 1
+[38;2;0;0;0m╭[38;2;5;5;5m─[38;2;11;11;11m─[38;2;16;16;16m─[38;2;19;19;19m─[38;2;23;23;23m─[38;2;26;26;26m─[38;2;29;29;29m─[38;2;32;32;32m─[38;2;35;35;35m─[38;2;39;39;39m─[38;2;42;42;42m─[38;2;45;45;45m─[38;2;49;49;49m─[38;2;52;52;52m─[38;2;56;56;56m─[38;2;56;56;56m─[38;2;52;52;52m─[38;2;49;49;49m─[38;2;45;45;45m─[38;2;42;42;42m─[38;2;39;39;39m─[38;2;35;35;35m─[38;2;32;32;32m─[38;2;29;29;29m─[38;2;26;26;26m─[38;2;23;23;23m─[38;2;19;19;19m─[38;2;16;16;16m─[38;2;11;11;11m─[38;2;5;5;5m─[38;2;0;0;0m─[38;2;0;0;0m─[38;2;5;5;5m─[38;2;11;11;11m─[38;2;16;16;16m─[38;2;19;19;19m─[38;2;23;23;23m─[38;2;26;26;26m─[38;2;29;29;29m─[38;2;32;32;32m─[38;2;35;35;35m─[38;2;39;39;39m─[38;2;42;42;42m╮[m
+[38;2;0;0;0m│[m 🥊 lefthook  v2.1.12   hook:  [1mpre-commit[m [38;2;52;52;52m│[m
+[38;2;6;6;6m╰[38;2;12;12;12m─[38;2;17;17;17m─[38;2;20;20;20m─[38;2;24;24;24m─[38;2;27;27;27m─[38;2;31;31;31m─[38;2;34;34;34m─[38;2;38;38;38m─[38;2;41;41;41m─[38;2;45;45;45m─[38;2;48;48;48m─[38;2;52;52;52m─[38;2;56;56;56m─[38;2;56;56;56m─[38;2;52;52;52m─[38;2;48;48;48m─[38;2;45;45;45m─[38;2;41;41;41m─[38;2;38;38;38m─[38;2;34;34;34m─[38;2;31;31;31m─[38;2;27;27;27m─[38;2;24;24;24m─[38;2;20;20;20m─[38;2;17;17;17m─[38;2;12;12;12m─[38;2;6;6;6m─[38;2;0;0;0m─[38;2;0;0;0m─[38;2;5;5;5m─[38;2;11;11;11m─[38;2;16;16;16m─[38;2;19;19;19m─[38;2;23;23;23m─[38;2;26;26;26m─[38;2;29;29;29m─[38;2;32;32;32m─[38;2;35;35;35m─[38;2;39;39;39m─[38;2;42;42;42m─[38;2;45;45;45m─[38;2;49;49;49m─[38;2;52;52;52m╯[m
+┃  detekt ❯ 
+Starting a Gradle Daemon (subsequent builds will be faster)
+Reusing configuration cache.
+> Task :installGitHooks SKIPPED
+> Task :shared:detekt NO-SOURCE
+> Task :detekt NO-SOURCE
+> Task :worker:detekt UP-TO-DATE
+> Task :shared:bot:detekt UP-TO-DATE
+> Task :androidApp:detekt UP-TO-DATE
+> Task :shared:room:detekt UP-TO-DATE
+> Task :composeApp:detekt UP-TO-DATE
+> Task :shared:shapes:detekt UP-TO-DATE
+> Task :shared:engine:detekt UP-TO-DATE
+> Task :shared:protocol:detekt UP-TO-DATE
+> Task :shared:client:detekt UP-TO-DATE
+
+BUILD SUCCESSFUL in 4s
+9 actionable tasks: 9 up-to-date
+Configuration cache entry reused.
+
+┃  no-python ❯ 
+
+│  translations (skip) no matching staged files
+[38;2;56;56;56m  ────────────────────────────────────[m
+summary: (done in 4.96 seconds)
+✔️ detekt (4.84 seconds)
+✔️ no-python (0.03 seconds)
+[master b30a9e7e] The web build picks its after-reporter hook: nothing in what ships, the proof's crash only under -Pvinto.webProof=true (vinto/sentry-7817278407-original-failure S-4)
+ 4 files changed, 66 insertions(+)
+ create mode 100644 composeApp/src/webProofWasmJs/kotlin/game/vinto/app/AfterReporter.kt
+ create mode 100644 composeApp/src/webShipWasmJs/kotlin/game/vinto/app/AfterReporter.kt
+[38;2;0;0;0m╭[38;2;5;5;5m─[38;2;11;11;11m─[38;2;16;16;16m─[38;2;19;19;19m─[38;2;23;23;23m─[38;2;26;26;26m─[38;2;29;29;29m─[38;2;32;32;32m─[38;2;35;35;35m─[38;2;39;39;39m─[38;2;42;42;42m─[38;2;45;45;45m─[38;2;49;49;49m─[38;2;52;52;52m─[38;2;56;56;56m─[38;2;56;56;56m─[38;2;52;52;52m─[38;2;49;49;49m─[38;2;45;45;45m─[38;2;42;42;42m─[38;2;39;39;39m─[38;2;35;35;35m─[38;2;32;32;32m─[38;2;29;29;29m─[38;2;26;26;26m─[38;2;23;23;23m─[38;2;19;19;19m─[38;2;16;16;16m─[38;2;11;11;11m─[38;2;5;5;5m─[38;2;0;0;0m─[38;2;0;0;0m─[38;2;5;5;5m─[38;2;11;11;11m─[38;2;16;16;16m─[38;2;19;19;19m─[38;2;23;23;23m─[38;2;26;26;26m─[38;2;29;29;29m─[38;2;32;32;32m─[38;2;35;35;35m─[38;2;39;39;39m─[38;2;42;42;42m╮[m
+[38;2;0;0;0m│[m 🥊 lefthook  v2.1.12   hook:  [1mpre-commit[m [38;2;52;52;52m│[m
+[38;2;6;6;6m╰[38;2;12;12;12m─[38;2;17;17;17m─[38;2;20;20;20m─[38;2;24;24;24m─[38;2;27;27;27m─[38;2;31;31;31m─[38;2;34;34;34m─[38;2;38;38;38m─[38;2;41;41;41m─[38;2;45;45;45m─[38;2;48;48;48m─[38;2;52;52;52m─[38;2;56;56;56m─[38;2;56;56;56m─[38;2;52;52;52m─[38;2;48;48;48m─[38;2;45;45;45m─[38;2;41;41;41m─[38;2;38;38;38m─[38;2;34;34;34m─[38;2;31;31;31m─[38;2;27;27;27m─[38;2;24;24;24m─[38;2;20;20;20m─[38;2;17;17;17m─[38;2;12;12;12m─[38;2;6;6;6m─[38;2;0;0;0m─[38;2;0;0;0m─[38;2;5;5;5m─[38;2;11;11;11m─[38;2;16;16;16m─[38;2;19;19;19m─[38;2;23;23;23m─[38;2;26;26;26m─[38;2;29;29;29m─[38;2;32;32;32m─[38;2;35;35;35m─[38;2;39;39;39m─[38;2;42;42;42m─[38;2;45;45;45m─[38;2;49;49;49m─[38;2;52;52;52m╯[m
+┃  detekt ❯ 
+Calculating task graph as configuration cache cannot be reused because output of the external process 'git' has changed.
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :build-logic:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :build-logic:compilePluginsBlocks UP-TO-DATE
+> Task :build-logic:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :build-logic:generateScriptPluginAdapters UP-TO-DATE
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+
+> Configure project :shared:bot
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+w: [33m[1m⚠️ Native task 'iosX64Test' is disabled[0m[0m
+Task 'iosX64Test' for target 'ios_x64' cannot run on the current host (macos-aarch64).
+Reason: architecture mismatch - target requires X64, current host is ARM64
+[32m[1mSolution:[0m[0m
+[32m[3mTo suppress this warning, add 'kotlin.native.ignoreDisabledTargets=true' to gradle.properties.[0m[0m
+
+
+> Configure project :shared:client
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :shared:engine
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :shared:protocol
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :shared:shapes
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Task :installGitHooks SKIPPED
+> Task :detekt NO-SOURCE
+> Task :shared:detekt NO-SOURCE
+> Task :worker:detekt UP-TO-DATE
+> Task :shared:client:detekt UP-TO-DATE
+> Task :shared:bot:detekt UP-TO-DATE
+> Task :androidApp:detekt UP-TO-DATE
+> Task :shared:engine:detekt UP-TO-DATE
+> Task :shared:protocol:detekt UP-TO-DATE
+> Task :shared:shapes:detekt UP-TO-DATE
+> Task :composeApp:detekt UP-TO-DATE
+> Task :shared:room:detekt UP-TO-DATE
+
+[Incubating] Problems report is available at: file:///Users/volha/sources/vinto/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 8s
+18 actionable tasks: 18 up-to-date
+Configuration cache entry stored.
+
+┃  no-python ❯ 
+
+│  translations (skip) no matching staged files
+[38;2;56;56;56m  ────────────────────────────────────[m
+summary: (done in 8.33 seconds)
+✔️ detekt (8.28 seconds)
+✔️ no-python (0.02 seconds)
+[master c9e7f54a] A web proof trigger for a coroutine whose handler throws, held by a test that it is reported whole (vinto/sentry-7817278407-original-failure S-4)
+ 2 files changed, 194 insertions(+)
+ create mode 100644 composeApp/src/jvmTest/kotlin/game/vinto/app/ACoroutineWhoseHandlerThrowsIsReportedWholeTest.kt
+ create mode 100644 composeApp/src/webProofMain/kotlin/game/vinto/app/proof/WebProof.kt
+c9e7f54a A web proof trigger for a coroutine whose handler throws, held by a test that it is reported whole (vinto/sentry-7817278407-original-failure S-4)
+b30a9e7e The web build picks its after-reporter hook: nothing in what ships, the proof's crash only under -Pvinto.webProof=true (vinto/sentry-7817278407-original-failure S-4)
+896085e3 Run the web proof check before any web upload (vinto/sentry-7817278407-original-failure S-4)
+1e57c33c kirunak: plan vinto/sentry-7817278407-original-failure: S-4 commits S-3's two new folders and compiles the proof build
+ M kirunak/tasks/sentry-7817278407-original-failure/progress.md
+?? .build/
+?? kirunak/tasks/sentry-7817278407-original-failure/evidence/S-4-green.txt
+s4b exit 0
