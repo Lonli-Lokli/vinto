@@ -1,0 +1,89 @@
+# S-6: the proof build on the owner's iPhone 18 Pro (00008160-0011381420E14036), over Wi-Fi or cable as devicectl finds it
+# the owner's yes (2026-12-07): "Yes but only if it will not affect my vocab if uninstalled"; installed over the App Store Vinto in place, nothing uninstalled
+2026-12-07T06:51:48Z installed before:
+Apps installed:
+2026-12-07T06:51:50Z install:
+       ----------------------------------------
+               Failed to install embedded profile for app.kupalinka.vinto : 0xe8008012 (This provisioning profile cannot be installed on this device.) (MIInstallerErrorDomain error 13 (0x0D))
+               SourceFileLine = 336
+               LegacyErrorString = ApplicationVerificationFailed
+               LibMISErrorNumber = -402620398
+               FunctionName = -[MIInstallableBundle _installEmbeddedProfilesWithError:]
+2026-12-07T06:51:53Z installed after:
+Apps installed:
+2026-12-07T06:56:15Z profile devices: 0 line(s) name this iPhone
+2026-12-07T06:56:15Z install over the App Store Vinto, in place:
+               LibMISErrorNumber = -402620398
+               LegacyErrorString = ApplicationVerificationFailed
+               FunctionName = -[MIInstallableBundle _installEmbeddedProfilesWithError:]
+               SourceFileLine = 336
+2026-12-07T06:56:18Z installed:
+Apps installed:
+2026-12-07T06:56:19Z launch trouble
+Help:  -t <seconds>  The overall command timeout in seconds. If this limit is exceeded the command is abandoned as a failure.
+Usage: devicectl [--verbose] [--quiet] [--timeout <seconds>] [--json-output <path>] [--omit-deprecated-fields-in-json] [--log-output <path>] <subcommand>
+  See 'devicectl --help' for more information.
+2026-12-07T06:56:44Z launch uncaught
+Help:  -t <seconds>  The overall command timeout in seconds. If this limit is exceeded the command is abandoned as a failure.
+Usage: devicectl [--verbose] [--quiet] [--timeout <seconds>] [--json-output <path>] [--omit-deprecated-fields-in-json] [--log-output <path>] <subcommand>
+  See 'devicectl --help' for more information.
+2026-12-07T06:57:04Z launch plain
+Launched application with app.kupalinka.vinto bundle identifier.
+2026-12-07T06:57:45Z launch swift-early
+Help:  -t <seconds>  The overall command timeout in seconds. If this limit is exceeded the command is abandoned as a failure.
+Usage: devicectl [--verbose] [--quiet] [--timeout <seconds>] [--json-output <path>] [--omit-deprecated-fields-in-json] [--log-output <path>] <subcommand>
+  See 'devicectl --help' for more information.
+2026-12-07T06:57:55Z launch plain
+Launched application with app.kupalinka.vinto bundle identifier.
+2026-12-07T06:58:37Z terminate
+Sent signal to terminate process sent to pid 30657
+2026-12-07T06:58:39Z done
+# 06:56 run, read afterwards: the re-export reused Xcode's cached team profile (UUID d9236cf0, two devices, not this
+# iPhone), so -allowProvisioningDeviceRegistration registered nothing and the install failed again. The script went on:
+# the three -vintoProof launches failed in devicectl itself (it read -vintoProof as its own option; arguments for the app
+# need `--` first), and the two plain launches opened the App Store Vinto. No proof report was set off by this run.
+# 2026-12-07T07:10:54Z second run: the proof archive exported ad hoc (release-testing; profile 78182348, which names this iPhone); the owner unlocked the phone
+2026-12-07T07:10:54Z profile devices: 1 line(s) name this iPhone
+2026-12-07T07:10:54Z install over the App Store Vinto, in place:
+• launchServicesIdentifier: unknown
+• databaseUUID: 77C67A5A-68A5-4C0B-A9B5-4CCF17E77CB9
+• databaseSequenceNumber: 2292
+• options: 
+2026-12-07T07:10:58Z installed:
+------   -------------------   -------   --------------
+Vinto!   app.kupalinka.vinto   1.5       899           
+2026-12-07T07:10:58Z launch trouble
+Launched application with app.kupalinka.vinto bundle identifier.
+2026-12-07T07:11:24Z launch uncaught
+Launched application with app.kupalinka.vinto bundle identifier.
+2026-12-07T07:11:45Z launch plain
+Launched application with app.kupalinka.vinto bundle identifier.
+2026-12-07T07:12:27Z launch swift-early
+Launched application with app.kupalinka.vinto bundle identifier.
+2026-12-07T07:12:38Z launch plain
+Launched application with app.kupalinka.vinto bundle identifier.
+2026-12-07T07:13:19Z terminate
+Sent signal to terminate process sent to pid 30683
+2026-12-07T07:13:21Z done
+
+# Read back from the phone at 2026-12-07T07:16:18Z (reads only): the system's crash logs for Vinto, and sentry-cocoa's
+# folders in Vinto's container. Two crashes logged (uncaught at 07:11:31, swift-early at 07:12:29); the SDK's
+# envelope queue and SentryCrash reports are empty, so it sent what it wrote.
+Vinto-2026-12-07-071131.ips  Writable, Readable  33 KB  07/12/2026, 07:11
+Vinto-2026-12-07-071229.ips  Writable, Readable  31 KB  07/12/2026, 07:12
+SentryCrash  Writable, Readable, Directory  96 bytes  07/12/2026, 07:10
+SentryCrash/Vinto  Writable, Readable, Directory  128 bytes  07/12/2026, 07:10
+SentryCrash/Vinto/Data  Writable, Readable, Directory  96 bytes  07/12/2026, 07:10
+SentryCrash/Vinto/Data/CrashState.json  Writable, Readable  248 bytes  07/12/2026, 07:12
+SentryCrash/Vinto/Reports  Writable, Readable, Directory  64 bytes  07/12/2026, 07:12
+io.sentry  Writable, Readable, Directory  96 bytes  07/12/2026, 07:10
+io.sentry/1456d35618822c0387e8a7f24ab77dbff06319f8  Writable, Readable, Directory  352 bytes  07/12/2026, 07:12
+io.sentry/1456d35618822c0387e8a7f24ab77dbff06319f8/app.state  Writable, Readable  306 bytes  07/12/2026, 07:12
+io.sentry/1456d35618822c0387e8a7f24ab77dbff06319f8/breadcrumbs.1.state  Writable, Readable  2 KB  07/12/2026, 07:12
+io.sentry/1456d35618822c0387e8a7f24ab77dbff06319f8/context.state  Writable, Readable  686 bytes  07/12/2026, 07:12
+io.sentry/1456d35618822c0387e8a7f24ab77dbff06319f8/envelopes  Writable, Readable, Directory  64 bytes  07/12/2026, 07:12
+io.sentry/1456d35618822c0387e8a7f24ab77dbff06319f8/extras.state  Writable, Readable  2 bytes  07/12/2026, 07:12
+io.sentry/1456d35618822c0387e8a7f24ab77dbff06319f8/fingerprint.state  Writable, Readable  2 bytes  07/12/2026, 07:12
+io.sentry/1456d35618822c0387e8a7f24ab77dbff06319f8/previous.app.state  Writable, Readable  307 bytes  07/12/2026, 07:12
+io.sentry/1456d35618822c0387e8a7f24ab77dbff06319f8/tags.state  Writable, Readable  21 bytes  07/12/2026, 07:12
+io.sentry/1456d35618822c0387e8a7f24ab77dbff06319f8/timezone.offset  Writable, Readable  1 byte  07/12/2026, 07:10
