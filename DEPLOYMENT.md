@@ -597,32 +597,38 @@ You get the value from Sentry → **Settings** → **Client Keys (DSN)**; it loo
 `https://<a long string>@<something>.ingest.us.sentry.io/<a number>`. `/health` answers
 `"reporting": true` on a room that has it.
 
-### The apps report too, and they need the same key put somewhere else
+### The apps report too, and their key is not in the repository either
 
 The room service reads its key from the command above. The phone, tablet and browser apps
-cannot — they run on other people's devices, where a Cloudflare secret does not exist — so
-their copy is compiled **into** the app.
+cannot: they run on other people's devices, where a Cloudflare secret does not exist, so their
+copy is compiled into the app when it is built. It is never committed. A committed copy is how
+strangers reported into the room's project, and when the key was replaced on 2026-11-30 the
+apps' committed copy kept the old one, so every app reported nowhere and nothing said so.
 
-It lives in `composeApp/src/commonMain/kotlin/game/vinto/app/App.kt`, in the line that reads:
+The build takes the apps' key from the first of these that is set:
 
-```kotlin
-private const val SENTRY_DSN = ""
-```
+- `-Pvinto.sentryDsn=https://…` on the Gradle command line.
+- `VINTO_SENTRY_DSN` in the shell. **CI** takes it from the repository secret of that name
+  (GitHub → Settings → Secrets and variables → Actions).
+- **The Mac** takes it from `local.properties` at the top of the repository, one line
+  `vinto.sentryDsn=https://…` beside `sdk.dir`. Git ignores that file.
 
-Put the same DSN between those quotes before building a release, and leave it empty otherwise.
-Empty means the apps report nothing at all, which is what a development build should do.
+A build that reaches players refuses to build without one: the Android release (`assembleRelease`
+and `bundleRelease`), the iOS Release configuration, so every archive, and the web production
+build (`wasmJsBrowserDistribution`). It stops with one line saying where to put the key. Debug
+builds, the capture build and the tests build without one. An empty value, such as
+`-Pvinto.sentryDsn=`, switches reporting off, and a release refuses that too.
 
-> **Is it safe to have the key inside an app anybody can unzip?** Yes, with one caveat, and
-> it is the same one as §7a: the key can only *send* reports, never read them. The worst
-> somebody can do with a stolen one is send junk and use up the monthly allowance. Do not
-> post it publicly; if it gets out, make a new one in Sentry and change the line above.
+The value is the same kind of DSN as the room's, from Sentry → **Settings** → **Client Keys
+(DSN)**. A test, `Scripts/no-sentry-dsn-in-source.test.mjs`, fails if a real one is ever
+committed.
 
 > **Is the DSN a secret?** Not in the usual sense — it can only *send* reports, never read
 > them, and it has to be inside the phone apps for them to report at all. What somebody could
 > do with a stolen one is send us junk reports and use up our monthly allowance. So: not a
 > disaster, but not something to post publicly either. If it does get out, make a new one in
-> Sentry and set it again with the command above; the old one can be deleted in the same
-> screen.
+> Sentry, put it in `.deploy.env`, `local.properties` and both GitHub secrets, and only then
+> delete the old one in the same screen, so no build is left reporting to a key that is gone.
 >
 > **Crash reports never contain a room code, a nickname or an address.** Those are stripped
 > before anything is sent, and there is an automatic check that fails the build if the
