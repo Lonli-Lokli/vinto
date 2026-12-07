@@ -15,8 +15,9 @@
  * iosApp/project.yml refuses a Release archive that this script did not start (VINTO_SYMBOLS_AFTER_ARCHIVE).
  *
  * The archive stays at build/Vinto.xcarchive, where the ExportOptions comments and VERSIONING.md put it, and
- * `npm run ios:export` exports to dist/, where vydanne reads the .ipa. DEVELOPER_DIR defaults to Xcode 27.1
- * (VERSIONING.md says why); $XCODE_SIGNING_ARGS is split on whitespace and passed to both xcodebuild calls.
+ * `npm run ios:export` exports to dist/, where vydanne reads the .ipa. It runs the Xcode xcode-select names, the
+ * Mac's only one, unless DEVELOPER_DIR says otherwise; $XCODE_SIGNING_ARGS is split on whitespace and passed
+ * to both xcodebuild calls.
  */
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
@@ -28,7 +29,6 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ARCHIVE = join(ROOT, "build", "Vinto.xcarchive");
 const ORG = "echo-xl";
 const PROJECT = "vinto";
-const XCODE = "/Applications/Xcode-27.1.app/Contents/Developer";
 const EXPORTS = {
   development: join(ROOT, "iosApp", "ExportOptions-development.plist"),
   "app-store": join(ROOT, "iosApp", "ExportOptions.plist"),
@@ -100,7 +100,6 @@ function main(args) {
     return 2;
   }
   const env = { ...process.env, PATH: process.env.PATH ?? "" };
-  env.DEVELOPER_DIR = env.DEVELOPER_DIR || XCODE;
   env.VINTO_SYMBOLS_AFTER_ARCHIVE = "1";
   const signing = (env.XCODE_SIGNING_ARGS ?? "").split(/\s+/).filter(Boolean);
 

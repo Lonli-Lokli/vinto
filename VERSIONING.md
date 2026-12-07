@@ -62,9 +62,9 @@ the two are split).
 # script: it archives to build/Vinto.xcarchive, uploads the archive's dSYMs to Sentry, asks Sentry
 # whether it holds them, and exports only after that check passes. Build 694 shipped without its
 # dSYMs in Sentry, so its iOS crashes had no file and no line; the Xcode phase in project.yml now
-# refuses a Release archive the script did not start. It runs Xcode 27.1 unless DEVELOPER_DIR says
-# otherwise: the app reads the iPhone Duo hinge (`onHingeChange`, iOS 27.1 SDK; ContentView.swift),
-# and this Mac keeps 27.0 as the default for other projects. Underneath it is
+# refuses a Release archive the script did not start. It runs the Xcode xcode-select names (the Mac
+# keeps only the latest; the iPhone Duo hinge, `onHingeChange`, needs the iOS 27.1 SDK or newer)
+# unless DEVELOPER_DIR says otherwise. Underneath it is
 #   xcodebuild archive -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Release
 #     -destination 'generic/platform=iOS' -archivePath build/Vinto.xcarchive -allowProvisioningUpdates
 #     CURRENT_PROJECT_VERSION="$(Scripts/build-number.sh)" VINTO_SYMBOLS_AFTER_ARCHIVE=1
