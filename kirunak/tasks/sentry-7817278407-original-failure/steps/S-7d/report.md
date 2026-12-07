@@ -1,0 +1,20 @@
+# S-7d Read the second proof back from Sentry
+
+Done 2026-12-07, GET only. One event: `000001a250a19aa58869e9803146e915` (issue 7886794613, VINTO-3H), release vinto@1.5, dist 200971, environment development, commit tag bb2ae527, received 13:11:37Z and already processed at the first read. Evidence: `evidence/S-7d-events.txt` (the section numbers below are its own). Written by the session from the agent's hand-back; the agent's own write of this file was refused.
+
+| Criterion | Met? | Why |
+| --- | --- | --- |
+| AC-5 the proof's event reaches Sentry | **Met** | The one envelope S-7c sent is in the project as event `000001a250a19aa58869e9803146e915`, issue 7886794613 (VINTO-3H, count 1), environment **development**, not production. It carries all four values of the chain: the handler's failure, the DiagnosticCoroutineContextException, the job's failure and kotlinx.coroutines' wrapper (§2, §3, §5) |
+| AC-6 sentry-readable reads it as readable, and the wasm frames of both halves carry a Kotlin file and line | **Met** | `judge()` on the event JSON returns nothing: verdict readable, `found: []` (§4). The event's `errors` is `[]`, so it has no `js_` processing error, and `_meta` is empty (§3). All five JavaScript frames resolve through `composeApp.js.map` to `webpack://composeApp/./kotlin/vinto-kmp-composeApp.import-object.mjs` lines 37 and 116, with source context and no frame errors; in S-7 they stayed at `composeApp.js:4:<col>` with `js_no_source` (§5). The bundle they resolved through is 359c4df5, associated with {vinto@1.5, dist 200971} (§7). Both halves are symbolicated in-app wasm frames with the right source line: the handler's at `WebProof.kt:71` `HandlerThatFallsOver.handleException`, and the job's at `WebProof.kt:57` `WebProof$coroutineHandlerThrows$slambda.invoke_53867`, both checked against bb2ae527 (§5). `node ~/sources/gulnya/tools/sentry-readable.mjs` exits 0 and leaves this event out as one of "2 events outside production", so that run alone shows nothing; `judge()` above is the real check (§1) |
+| AC-7 the debug file is listed under Debug Files with its sources, uploaded through tools/wasm-symbols.mjs | **Met** | Debug id db27a789-f1eb-426a-688b-a002b98bbed9 lists two files: `6b4a5c20b4e184498ec7.wasm.debug.wasm` (wasm32, features `symtab, debug`) and its source bundle (feature `sources`), both uploaded at 13:11:11-12Z, before the crash (§6). The event's debug image is `found` with `has_sources: true` and both candidates downloaded (§3). `tools/wasm-symbols.mjs` wrote the file and `upload-web-sourcemaps.mjs`'s `debug-files upload --include-sources`, the deploy's own path, sent it, as in S-7 |
+| E-2 the proof event is told apart by its own dist | **Met** | The event and its tag carry dist 200971. No other event in 30 days has that dist: the shipped vinto@1.5 events carry 900 (iOS, production), and the first proof carries 100957 (§2, §3) |
+
+## What is left
+
+No criterion here is still unmet, so S-7d needs no new step.
+
+## Surprising
+
+- **The grouping moved.** The resolved JS frames (the Kotlin/Wasm import-object glue, `kotlin.createJsError` at line 37) are now marked in-app, so they became the culprit, `importObject.js_code(kotlin/vinto-kmp-composeApp.import-object)`, and the event opened a new issue (7886794613) rather than joining the first proof's 7886759466. On a shipped build every Kotlin/Wasm crash would group by that glue line, not by the Kotlin frame that threw, and unrelated crashes could merge. A stack-trace rule marking `webpack://composeApp/./kotlin/*.import-object.mjs` as not in-app fixes it; it is a Sentry setting this step must not change. Filed as the kirunak bug vinto/sentry-web-groups-by-wasm-glue.
+- The event still carries a `user` tag and field with the IP Sentry inferred (redacted in the evidence): the bug vinto/sentry-stores-reporter-ip.
+- The `source-map-debug` endpoint reports "unsuccessful" lookups for a frame already resolved, because it looks up the rewritten `webpack://` path; the event's `errors` is the field to read.
