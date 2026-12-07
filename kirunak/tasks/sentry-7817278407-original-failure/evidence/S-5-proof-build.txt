@@ -1,0 +1,227 @@
+proof at 31859e27e546f0c60015c789efa70c63833ec803, dist 100957
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as configuration cache cannot be reused because Gradle property 'versionCode' has changed.
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :build-logic:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :build-logic:compilePluginsBlocks UP-TO-DATE
+> Task :build-logic:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :build-logic:generateScriptPluginAdapters UP-TO-DATE
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+
+> Configure project :shared:bot
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+w: [33m[1m⚠️ Native task 'iosX64Test' is disabled[0m[0m
+Task 'iosX64Test' for target 'ios_x64' cannot run on the current host (macos-aarch64).
+Reason: architecture mismatch - target requires X64, current host is ARM64
+[32m[1mSolution:[0m[0m
+[32m[3mTo suppress this warning, add 'kotlin.native.ignoreDisabledTargets=true' to gradle.properties.[0m[0m
+
+
+> Configure project :shared:client
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :shared:engine
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :shared:protocol
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :shared:shapes
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+Mocha test framework for Wasm target is not supported. For KotlinWasmNode used
+Mocha test framework for Wasm target is not supported. For KotlinWasmNode used
+Mocha test framework for Wasm target is not supported. For KotlinWasmNode used
+Mocha test framework for Wasm target is not supported. For KotlinWasmNode used
+Mocha test framework for Wasm target is not supported. For KotlinWasmNode used
+
+> Task :kotlinWasmRestoreYarnLock UP-TO-DATE
+> Task :composeApp:wasmJsResolveResourcesFromDependencies UP-TO-DATE
+> Task :composeApp:convertXmlValueResourcesForWasmJsMain NO-SOURCE
+> Task :composeApp:convertXmlValueResourcesForWebMain NO-SOURCE
+> Task :composeApp:copyNonXmlValueResourcesForWasmJsMain NO-SOURCE
+> Task :composeApp:copyNonXmlValueResourcesForWebMain NO-SOURCE
+> Task :composeApp:prepareComposeResourcesTaskForWasmJsMain NO-SOURCE
+> Task :composeApp:prepareComposeResourcesTaskForWebMain NO-SOURCE
+> Task :composeApp:checkReleaseSentryDsn
+> Task :composeApp:kmpPartiallyResolvedDependenciesChecker
+> Task :kotlinWasmKotlinNpmCachesSetup
+> Task :composeApp:checkWasmJsMainComposeLibrariesCompatibility
+> Task :composeApp:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :composeApp:generateResourceAccessorsForWasmJsMain NO-SOURCE
+> Task :composeApp:generateResourceAccessorsForWebMain NO-SOURCE
+> Task :composeApp:generateComposeResClass UP-TO-DATE
+> Task :composeApp:generateExpectResourceCollectorsForCommonMain UP-TO-DATE
+> Task :shared:engine:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:bot:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:bot:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:engine:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:shapes:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:shapes:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:client:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:client:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:protocol:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:protocol:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:shapes:wasmJsPackageJson UP-TO-DATE
+> Task :shared:engine:wasmJsPackageJson UP-TO-DATE
+> Task :composeApp:convertXmlValueResourcesForCommonMain UP-TO-DATE
+> Task :shared:protocol:wasmJsPackageJson UP-TO-DATE
+> Task :composeApp:kotlinWasmBinaryenSetup UP-TO-DATE
+> Task :shared:shapes:compileKotlinWasmJs UP-TO-DATE
+> Task :shared:engine:wasmJsTestPackageJson UP-TO-DATE
+> Task :shared:shapes:wasmJsTestPackageJson UP-TO-DATE
+> Task :shared:protocol:wasmJsTestPackageJson UP-TO-DATE
+> Task :composeApp:generateBuildInfo
+> Task :shared:engine:wasmJsPublicPackageJson UP-TO-DATE
+> Task :shared:engine:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :shared:protocol:wasmJsPublicPackageJson UP-TO-DATE
+> Task :shared:protocol:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :shared:shapes:wasmJsPublicPackageJson UP-TO-DATE
+> Task :shared:shapes:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :composeApp:unpackSkikoWasmRuntime UP-TO-DATE
+> Task :composeApp:processSkikoRuntimeForKWasm UP-TO-DATE
+> Task :composeApp:copyNonXmlValueResourcesForCommonMain UP-TO-DATE
+> Task :composeApp:prepareComposeResourcesTaskForCommonMain UP-TO-DATE
+> Task :composeApp:generateResourceAccessorsForCommonMain UP-TO-DATE
+> Task :composeApp:generateActualResourceCollectorsForWasmJsMain UP-TO-DATE
+> Task :composeApp:assembleWasmJsMainResources UP-TO-DATE
+> Task :shared:bot:wasmJsPackageJson UP-TO-DATE
+> Task :composeApp:wasmJsResolveSelfResourcesCopyHierarchicalMultiplatformResources UP-TO-DATE
+> Task :kotlinWasmNodeJsSetup UP-TO-DATE
+> Task :shared:bot:wasmJsPublicPackageJson UP-TO-DATE
+> Task :shared:bot:wasmJsTestPackageJson UP-TO-DATE
+> Task :shared:client:wasmJsPackageJson UP-TO-DATE
+> Task :shared:bot:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :shared:client:wasmJsTestPackageJson UP-TO-DATE
+> Task :shared:client:wasmJsPublicPackageJson UP-TO-DATE
+> Task :kotlinWasmYarnSetup UP-TO-DATE
+> Task :shared:client:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :composeApp:wasmJsAggregateResources UP-TO-DATE
+> Task :shared:engine:compileKotlinWasmJs UP-TO-DATE
+> Task :shared:bot:compileKotlinWasmJs UP-TO-DATE
+> Task :composeApp:wasmJsProcessResources UP-TO-DATE
+> Task :composeApp:wasmJsPackageJson UP-TO-DATE
+> Task :kotlinWasmToolingSetup UP-TO-DATE
+> Task :shared:protocol:compileKotlinWasmJs UP-TO-DATE
+> Task :composeApp:wasmJsTestPackageJson UP-TO-DATE
+> Task :composeApp:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :composeApp:wasmJsPublicPackageJson UP-TO-DATE
+> Task :kotlinWasmPackageJsonUmbrella UP-TO-DATE
+> Task :wasmRootPackageJson UP-TO-DATE
+> Task :kotlinWasmNpmInstall UP-TO-DATE
+> Task :kotlinWasmStoreYarnLock UP-TO-DATE
+> Task :shared:client:compileKotlinWasmJs UP-TO-DATE
+> Task :composeApp:compileKotlinWasmJs
+> Task :composeApp:wasmJsMainClasses
+> Task :composeApp:compileProductionExecutableKotlinWasmJs
+> Task :composeApp:compileProductionExecutableKotlinWasmJsOptimize
+> Task :composeApp:wasmJsProductionExecutableCompileSync
+
+> Task :composeApp:wasmJsBrowserProductionWebpack
+assets by status 8.25 MiB [cached] 1 asset
+asset 9ab18f5c153789968f61.wasm 10.4 MiB [emitted] [immutable] [from: kotlin/vinto-kmp-composeApp.wasm] [big] (auxiliary name: main)
+asset composeApp.js 523 KiB [emitted] [minimized] [big] (name: main) 2 related assets
+runtime modules 4.38 KiB 7 modules
+cacheable modules 934 KiB (javascript) 18.7 MiB (asset)
+  javascript modules 934 KiB
+    modules with warnings 47.5 KiB [true warnings]
+      ./kotlin/vinto-kmp-composeApp.mjs 2.79 KiB [built] [code generated] [4 warnings]
+      ./kotlin/vinto-kmp-composeApp.import-object.mjs 44.8 KiB [built] [code generated] [1 warning]
+    ./kotlin/skiko.mjs 492 KiB [built] [code generated]
+    ../../node_modules/@js-joda/core/dist/js-joda.esm.js 392 KiB [built] [code generated]
+    ./kotlin/vinto-kmp-composeApp.js-builtins.mjs 2.05 KiB [built] [code generated]
+  asset modules 18.7 MiB (asset) 84 bytes (javascript)
+    ./kotlin/vinto-kmp-composeApp.wasm 10.4 MiB (asset) 42 bytes (javascript) [built] [code generated]
+    ./kotlin/skiko.wasm 8.25 MiB (asset) 42 bytes (javascript) [built] [code generated]
+webpack 5.101.3 compiled with 3 warnings in 2162 ms
+asset size limit: The following asset(s) exceed the recommended size limit (244 KiB).
+This can impact web performance.
+Assets: 
+  composeApp.js (523 KiB)
+  658820f72b4617efb380.wasm (8.25 MiB)
+  9ab18f5c153789968f61.wasm (10.4 MiB)
+entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244 KiB). This can impact web performance.
+Entrypoints:
+  main (523 KiB)
+      composeApp.js
+webpack performance recommendations: 
+You can limit the size of your bundles by using import() or require.ensure to lazy load some parts of your application.
+For more info visit https://webpack.js.org/guides/code-splitting/
+
+> Task :composeApp:wasmJsBrowserDistribution
+
+[Incubating] Problems report is available at: file:///Users/volha/sources/vinto/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 3m 21s
+76 actionable tasks: 16 executed, 60 up-to-date
+Configuration cache entry stored.
+web-proof-check: vinto-web-proof-5c1e found in 9ab18f5c153789968f61.wasm.
+{
+  "file": "9ab18f5c153789968f61.wasm",
+  "buildId": "3651dbd1f0bbcfab4de64b8ce408950f",
+  "debugId": "3651dbd1f0bbcfab4de64b8ce408950f0",
+  "debugFile": "composeApp/build/wasm-symbols/9ab18f5c153789968f61.wasm.debug.wasm",
+  "functions": 18270,
+  "named": 18163,
+  "rows": 597193,
+  "sources": {
+    "ours": 213,
+    "libraries": 1618
+  },
+  "agreement": 0.999
+}
+> Searching composeApp/build/dist/wasmJs/productionExecutable/composeApp.js
+> Found 1 file
+> Searching composeApp/build/dist/wasmJs/productionExecutable/composeApp.js.map
+> Found 1 file
+> Analyzing 2 sources
+> Injecting debug ids
+
+Source Map Debug ID Injection Report
+  Modified: The following source files have been modified to have debug ids
+    f612f865-48fe-59e9-bf6e-1bd9ac052ccf - composeApp/build/dist/wasmJs/productionExecutable/composeApp.js
+  Modified: The following sourcemap files have been modified to have debug ids
+    f612f865-48fe-59e9-bf6e-1bd9ac052ccf - composeApp/build/dist/wasmJs/productionExecutable/composeApp.js.map
+
+sentry-cli sourcemaps upload --org echo-xl --project vinto --release vinto@1.5 --url-prefix ~/ composeApp/build/dist/wasmJs/productionExecutable/composeApp.js composeApp/build/dist/wasmJs/productionExecutable/composeApp.js.map
+> Found 1 file
+> Found 1 file
+> Analyzing 2 sources
+> Rewriting sources
+> Adding source map references
+> Bundled 2 files for upload
+> Bundle ID: 4aaaa564-f239-5b3b-942d-84c009f2ff0d
+> Uploaded files to Sentry
+> File upload complete (processing pending on server)
+> Organization: echo-xl
+> Projects: vinto
+> Release: vinto@1.5
+> Dist: None
+> Upload type: artifact bundle
+
+Source Map Upload Report
+  Scripts
+    ~/composeApp.js (sourcemap at composeApp.js.map, debug id f612f865-48fe-59e9-bf6e-1bd9ac052ccf)
+  Source Maps
+    ~/composeApp.js.map (debug id f612f865-48fe-59e9-bf6e-1bd9ac052ccf)
+sentry-cli debug-files upload --org echo-xl --project vinto --include-sources --wait composeApp/build/wasm-symbols/9ab18f5c153789968f61.wasm.debug.wasm   # build id 3651dbd1f0bbcfab4de64b8ce408950f
+> Found 1 debug information file
+> Resolved source code for 1 debug information file
+> Prepared debug information files for upload
+> Uploaded 2 missing debug information files
+> File processing complete:
+
+       OK 3651dbd1-f0bb-cfab-4de6-4b8ce408950f (9ab18f5c153789968f61.wasm.debug.wasm; wasm32 debug companion)
+       OK 3651dbd1-f0bb-cfab-4de6-4b8ce408950f (9ab18f5c153789968f61.wasm.debug.wasm; wasm32 sources)
+2026-12-07T12:48:42Z
+s5 exit 0
