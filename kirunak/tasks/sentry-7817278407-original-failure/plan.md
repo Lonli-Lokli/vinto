@@ -101,15 +101,45 @@ inputs: task, plan.md, steps/S-6/report.md, evidence/S-5-proof-build.txt, eviden
 outputs: steps/S-7/report.md, evidence/S-7-events.txt
 what: a general-purpose agent, GET only, the token from `~/.sentryclirc`, never written into a file. `node ~/sources/gulnya/tools/sentry-readable.mjs vinto` into the evidence. The vinto events from S-6's time on with the proof's dist, each read in full; the proof event judged with `judge()` imported from that tool; for each half of the chain, its type, its value, and its in-app frames with their file and line, into the evidence. Sentry's debug files for the proof's build id, with their features (sources among them). The report is a table, one row per AC and edge case it covers, met or not and why. A criterion not met is a new step, not a note
 
+### S-7a The source map goes up under the build's own dist (AC-6, found by S-7) [agent, opus, high]
+needs: S-7
+covers: AC-6
+inputs: task, plan.md, steps/S-7/report.md, tools/upload-web-sourcemaps.mjs, composeApp/build.gradle.kts, composeApp/src/commonMain/kotlin/game/vinto/app/crash/Crashes.kt
+outputs: steps/S-7a/report.md
+what: the `builder` agent, in vinto's main checkout, no Gradle run. S-7 found the proof event's JavaScript frames refused as `wrong-dist`: `Crashes` sends `dist = BUILD_NUMBER`, and `upload-web-sourcemaps.mjs` uploads the source map with no `--dist`, so its artifact bundle is dist null and matches no event with a dist, shipped ones included. Test first: a `node --test` file beside the script, over a small fixture, that fails because the `sourcemaps upload` arguments carry no `--dist`, seen failing. Then the fix: the script reads the dist from the build's own generated `BuildInfo.kt` (`BUILD_NUMBER`, composeApp/build/generated/build-info), refuses with a clear message when it is missing or empty, and passes `--dist` to `sourcemaps upload` (the debug file stays matched by build id). The test then green, the script's header and RELIABILITY.md made true, committed with no Kotlin in it, named `(vinto/sentry-7817278407-original-failure S-7a)`. If a CI job should run the new test, the report names where
+
+### S-7b Build the second proof under a new dist and upload its symbols [heavy]
+needs: S-7a, S-8
+covers: AC-6, AC-7, D-4, E-2
+command: set -o pipefail; T=~/sources/vinto/kirunak/tasks/sentry-7817278407-original-failure; D=composeApp/build/dist/wasmJs/productionExecutable; cd ~/sources/vinto && { V=$(( $(Scripts/build-number.sh) + 200000 )); echo "second proof at $(git rev-parse HEAD), dist $V"; ./gradlew :composeApp:wasmJsBrowserDistribution -Pvinto.webProof=true -PversionCode=$V && node tools/web-proof-check.mjs $D --present && node tools/wasm-symbols.mjs $D && node tools/upload-web-sourcemaps.mjs $D && rm -rf composeApp/build/web-proof && cp -R $D composeApp/build/web-proof && rm -rf $D && date -u +%FT%TZ; } 2>&1 | tee $T/evidence/S-7b-proof-build.txt
+what: S-5 again with S-7a's fix, under dist build number + 200000 so it is told apart from the first proof; the upload must show `--dist` with that number
+expect-minutes: 20
+max-minutes: 40
+outputs: evidence/S-7b-proof-build.txt
+
+### S-7c Crash the second proof once in Chrome [agent, opus, medium]
+needs: S-7b
+covers: AC-5, E-2
+inputs: task, plan.md, steps/S-6/report.md, evidence/S-7b-proof-build.txt
+outputs: steps/S-7c/report.md, evidence/S-7c-chrome.txt
+what: this session, as S-6 did: `composeApp/build/web-proof` served from localhost, opened once in this Mac's Chrome at `/?proof=coroutine` (the browser tools, or playwright-core with channel chrome when the extension is not connected), the crash lines, the envelope and its answer and the time into the evidence; then the server stopped and `composeApp/build/web-proof` deleted
+
+### S-7d Read the second proof back from Sentry [agent, opus, medium]
+needs: S-7c
+covers: AC-5, AC-6, AC-7, E-2
+inputs: task, plan.md, steps/S-7/report.md, steps/S-7c/report.md, evidence/S-7b-proof-build.txt, evidence/S-7c-chrome.txt
+outputs: steps/S-7d/report.md, evidence/S-7d-events.txt
+what: S-7 again for the second proof's event, GET only: `judge()` must return nothing, no `js_` processing error on the event, the JavaScript frames resolved through the source map and the wasm frames of both halves carrying a Kotlin file and line. The same table, one row per criterion. A criterion still not met is a new step
+
 ### S-8 Read Sentry for the original failure, on or after 2026-12-07 (A-1) [agent, opus, medium]
 needs: S-7
 covers: AC-1, AC-2, AC-3, E-1
 inputs: task, plan.md, notes.md
 outputs: steps/S-8/report.md, evidence/S-8-events.txt
-what: a general-purpose agent, GET only, started no earlier than 2026-12-07 (A-1). Issue 7817278407 and its events; every vinto issue seen since 2026-11-10 whose events come from the web app (platform javascript, surface not `worker`, and the proof's dist left out); for each, its title, count, first and last seen, release and dist, and whether its chain names a coroutine handler's failure or the failure it was handed (E-1). Written into notes.md under a dated heading (AC-1). If one shows the original failure, the report names it and this session adds a step that fixes it, test first, named for the report (AC-2); if none does, the report says so with the dates read, for review.md (AC-3)
+what: a general-purpose agent, GET only, started no earlier than 2026-12-07 (A-1). Issue 7817278407 and its events; every vinto issue seen since 2026-11-10 whose events come from the web app (platform javascript, surface not `worker`, and every proof dist left out: a dist 100000 or more above the build number); for each, its title, count, first and last seen, release and dist, and whether its chain names a coroutine handler's failure or the failure it was handed (E-1). Written into notes.md under a dated heading (AC-1). If one shows the original failure, the report names it and this session adds a step that fixes it, test first, named for the report (AC-2); if none does, the report says so with the dates read, for review.md (AC-3)
 
 ### S-9 Review [review]
-needs: S-8
+needs: S-8, S-7d
 covers: all
 inputs: task, diff, evidence/
 outputs: review.md

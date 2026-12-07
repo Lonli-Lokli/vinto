@@ -1,0 +1,152 @@
+S-7: the proof read back from Sentry (2026-12-07). GET requests only; token read from ~/.sentryclirc inside a Node
+script, never printed or written. The user tag (an IP Sentry inferred from the request) is redacted below.
+
+== 1. node ~/sources/gulnya/tools/sentry-readable.mjs vinto (run 2026-12-07T12:51:34Z, full output) ==
+note: the token can also change Sentry (event:write); this gate only needs project:read and event:read.
+
+vinto
+  cocoa       vinto@1.5, dist 900: readable, 4 issues
+  javascript  undefined, dist -: readable, 2 issues
+  left out: 1 event outside production
+
+The newest build of every project reads in Sentry.
+exit 0
+-> As planned, it judges only production builds: the proof event (environment "development") is the
+   "1 event outside production" it left out. Its "javascript undefined, dist -" row is the room Worker's two
+   production events of 2026-11-30 (surface worker, no release), not the web app.
+
+== 2. vinto events from 12:49Z on ==
+GET /projects/echo-xl/vinto/events/?statsPeriod=1h  (read at about 12:52Z: one event, already processed):
+  000001a2508e1737885dda27ca080c07  2026-12-07T12:50:19.064000Z  javascript  release vinto@1.5  dist 100957  env development  "RuntimeException: Exception while trying to handle coroutine exception"
+GET ...?statsPeriod=30d: 7 events in all; javascript ones: the proof event above, and two Worker events of
+2026-11-30 (surface worker, no release or dist). No other event carries dist 100957, and no shipped web-app event
+exists in the window to compare with.
+
+== 3. GET /projects/echo-xl/vinto/events/000001a2508e1737885dda27ca080c07/ (trimmed) ==
+eventID 000001a2508e1737885dda27ca080c07  groupID (issue) 7886759466  platform javascript  size 61856
+dateCreated 2026-12-07T12:50:19.064000Z  dateReceived 2026-12-07T12:50:20.165985Z
+title "RuntimeException: Exception while trying to handle coroutine exception"  culprit "kotlin.createJsError(composeApp)"
+release vinto@1.5  dist 100957  sdk {"name":"vinto-app","version":"1"}
+tags {"commit":"31859e27","dist":"100957","environment":"development","interface_type":"exception","level":"error","logger":"vinto-app","os":"Web (Kotlin/Wasm)","release":"vinto@1.5","surface":"MENU","user":"ip:<redacted>"}
+errors [{"type":"js_no_source","message":"Source code was not found","data":{"symbolicator_type":"missing_source","url":"http://localhost:8765/composeApp.js"}}]
+_meta {"entries":{},"message":null,"user":null,"contexts":null,"sdk":null,"context":null,"packages":null,"tags":{}}  (nothing trimmed or rejected)
+entries: exception, debugmeta
+debug_meta images:
+  type wasm  code_file http://localhost:8765/9ab18f5c153789968f61.wasm  debug_id 3651dbd1-f0bb-cfab-4de6-4b8ce408950f  code_id 3651dbd1f0bbcfab4de64b8ce408950f  arch wasm32
+  debug_status found  features {"has_debug_info":true,"has_sources":true,"has_symbols":true,"has_unwind_info":false}
+    candidate sentry://project_debug_file/1288712129: download ok {"has_debug_info":true,"has_sources":false,"has_symbols":true,"has_unwind_info":false}, debug ok
+    candidate sentry://project_debug_file/1288712130: download ok {"has_debug_info":false,"has_sources":true,"has_symbols":false,"has_unwind_info":false}
+    (Android/Apple/Microsoft/NuGet public symbol servers: notfound, as expected)
+(No sourcemap image: the hand-built envelope names only the wasm module, so the JS frames can be matched only by
+ release + dist + file name.)
+
+== 4. judge() from ~/sources/gulnya/tools/sentry-readable.mjs on that event JSON ==
+{
+  "event": "000001a2508e1737885dda27ca080c07",
+  "platform": "javascript",
+  "verdict": "UNREADABLE",
+  "found": [
+    "Sentry reports js_no_source for http://localhost:8765/composeApp.js"
+  ]
+}
+
+== 5. The chain, value by value (exception entry; hasSystemFrames true; frames oldest first) ==
+Every value has mechanism null (no handled flag). "sym" is the frame's symbolicatorStatus; the composeApp.js frames
+carry none (JavaScript, not processed by symbolicator: see 7).
+
+-- value[0]  type IllegalStateException  value "vinto web proof: the handler fell over"  mechanism null
+    0        kotlinx.coroutines.StandaloneCoroutine.handleJobException  Builders.common.kt:524  abs /Users/volha/sources/vinto/Builders.common.kt  addr 0x31113f  sym symbolicated
+    1        kotlinx.coroutines.handleCoroutineException  CoroutineExceptionHandler.kt:23  abs /Users/volha/sources/vinto/CoroutineExceptionHandler.kt  addr 0x3132b1  sym symbolicated
+    2 IN-APP game.vinto.app.proof.HandlerThatFallsOver.handleException  WebProof.kt:71  abs /Users/volha/sources/vinto/composeApp/src/webProofMain/kotlin/game/vinto/app/proof/WebProof.kt  addr 0x7929f4  sym symbolicated  source line: "        error(WebProof.HANDLER_FAILED)"
+    3        kotlin.IllegalStateException.<T>_3026  -:-  abs -  addr 0x2a7b77  sym symbolicated
+    4        kotlin.RuntimeException.<T>_3012  -:-  abs -  addr 0x2a7a92  sym symbolicated
+    5        kotlin.Exception.<T>_3021  -:-  abs -  addr 0x2a7af1  sym symbolicated
+    6        kotlin.Throwable.<T>_2769  -:-  abs -  addr 0x2a5f39  sym symbolicated
+    7        kotlin.Throwable.<T>_2768  -:-  abs -  addr 0x2a5efa  sym symbolicated
+    8        kotlin.createJsError  /composeApp.js:4:309357  abs http://localhost:8765/composeApp.js  addr -  sym -
+
+-- value[1]  type DiagnosticCoroutineContextException  value "[CoroutineName(vinto-web-proof-5c1e), game.vinto.app.proof.HandlerThatFallsOver@1687488730, StandaloneCoroutine{Cancelling}@141561241, WindowDispatcher@156930078]"  mechanism null
+    0        kotlinx.coroutines.StandaloneCoroutine.handleJobException  Builders.common.kt:524  abs /Users/volha/sources/vinto/Builders.common.kt  addr 0x31113f  sym symbolicated
+    1        kotlinx.coroutines.handleCoroutineException  CoroutineExceptionHandler.kt:27  abs /Users/volha/sources/vinto/CoroutineExceptionHandler.kt  addr 0x3132c4  sym symbolicated
+    2        kotlinx.coroutines.internal.handleUncaughtCoroutineException  CoroutineExceptionHandlerImpl.kt:15  abs /Users/volha/sources/vinto/internal/CoroutineExceptionHandlerImpl.kt  addr 0x3222de  sym symbolicated
+    3        kotlin.RuntimeException.<T>_3012  -:-  abs -  addr 0x2a7a92  sym symbolicated
+    4        kotlin.Exception.<T>_3021  -:-  abs -  addr 0x2a7af1  sym symbolicated
+    5        kotlin.Throwable.<T>_2769  -:-  abs -  addr 0x2a5f39  sym symbolicated
+    6        kotlin.Throwable.<T>_2768  -:-  abs -  addr 0x2a5efa  sym symbolicated
+    7        kotlin.createJsError  /composeApp.js:4:309357  abs http://localhost:8765/composeApp.js  addr -  sym -
+
+-- value[2]  type IllegalStateException  value "vinto web proof: the job fell over"  mechanism null
+    0        kotlinx.coroutines.DispatchedTask.run  DispatchedTask.kt:100  abs /Users/volha/sources/vinto/internal/DispatchedTask.kt  addr 0x322a56  sym symbolicated
+    1        kotlin.coroutines.CoroutineImpl.resumeWith  -:-  abs -  addr 0x2a7dfd  sym symbolicated
+    2        kotlin.coroutines.intrinsics.<T>.doResume  -:-  abs -  addr 0x2a829b  sym symbolicated
+    3        kotlin.coroutines.intrinsics.startCoroutineUninterceptedOrReturnImpl  -:-  abs -  addr 0x2a8229  sym symbolicated
+    4 IN-APP game.vinto.app.proof.WebProof$coroutineHandlerThrows$slambda.invoke_53867  WebProof.kt:57  abs /Users/volha/sources/vinto/composeApp/src/webProofMain/kotlin/game/vinto/app/proof/WebProof.kt  addr 0x7929dd  sym symbolicated  source line: "        return scope.launch { error(JOB_FAILED) }"
+    5        kotlin.IllegalStateException.<T>_3026  -:-  abs -  addr 0x2a7b77  sym symbolicated
+    6        kotlin.RuntimeException.<T>_3012  -:-  abs -  addr 0x2a7a92  sym symbolicated
+    7        kotlin.Exception.<T>_3021  -:-  abs -  addr 0x2a7af1  sym symbolicated
+    8        kotlin.Throwable.<T>_2769  -:-  abs -  addr 0x2a5f39  sym symbolicated
+    9        kotlin.Throwable.<T>_2768  -:-  abs -  addr 0x2a5efa  sym symbolicated
+   10        kotlin.createJsError  /composeApp.js:4:309357  abs http://localhost:8765/composeApp.js  addr -  sym -
+
+-- value[3]  type RuntimeException  value "Exception while trying to handle coroutine exception"  mechanism null
+    0        ?  /composeApp.js:4:311120  abs http://localhost:8765/composeApp.js  addr -  sym -
+    1        kotlin.js.__callFunction_  -:-  abs -  addr 0x2a6206  sym symbolicated
+    2        kotlinx.coroutines.WindowMessageQueue$process$ref.invoke_9532  JSDispatcher.kt:66  abs /Users/volha/sources/vinto/JSDispatcher.kt  addr 0x32603c  sym symbolicated
+    3        kotlinx.coroutines.MessageQueue.process  JSDispatcher.kt:127  abs /Users/volha/sources/vinto/internal/JSDispatcher.kt  addr 0x326867  sym symbolicated
+    4        kotlinx.coroutines.DispatchedTask.run  DispatchedTask.kt:100  abs /Users/volha/sources/vinto/internal/DispatchedTask.kt  addr 0x322a56  sym symbolicated
+    5        kotlin.coroutines.CoroutineImpl.resumeWith  DispatchedContinuation.kt:-  abs /Users/volha/sources/vinto/internal/DispatchedContinuation.kt  addr 0x2a7fc7  sym symbolicated
+    6        kotlinx.coroutines.AbstractCoroutine.resumeWith  AbstractCoroutine.kt:99  abs /Users/volha/sources/vinto/AbstractCoroutine.kt  addr 0x310ae4  sym symbolicated
+    7        kotlinx.coroutines.JobSupport.makeCompletingOnce  JobSupport.kt:859  abs /Users/volha/sources/vinto/JobSupport.kt  addr 0x315b18  sym symbolicated
+    8        kotlinx.coroutines.JobSupport.tryMakeCompleting  JobSupport.kt:946  abs /Users/volha/sources/vinto/JobSupport.kt  addr 0x315dbc  sym symbolicated
+    9        kotlinx.coroutines.JobSupport.finalizeFinishingState  JobSupport.kt:222  abs /Users/volha/sources/vinto/JobSupport.kt  addr 0x314c56  sym symbolicated
+   10        kotlinx.coroutines.StandaloneCoroutine.handleJobException  Builders.common.kt:524  abs /Users/volha/sources/vinto/Builders.common.kt  addr 0x31113f  sym symbolicated
+   11        kotlinx.coroutines.handleCoroutineException  CoroutineExceptionHandler.kt:27  abs /Users/volha/sources/vinto/CoroutineExceptionHandler.kt  addr 0x3132c1  sym symbolicated
+   12        kotlinx.coroutines.handlerException  CoroutineExceptionHandler.kt:36  abs /Users/volha/sources/vinto/CoroutineExceptionHandler.kt  addr 0x3132ef  sym symbolicated
+   13        kotlin.RuntimeException.<T>_3013  -:-  abs -  addr 0x2a7ac3  sym symbolicated
+   14        kotlin.Exception.<T>_3022  -:-  abs -  addr 0x2a7b1f  sym symbolicated
+   15        kotlin.Throwable.<T>_2768  -:-  abs -  addr 0x2a5efa  sym symbolicated
+   16        kotlin.createJsError  /composeApp.js:4:309357  abs http://localhost:8765/composeApp.js  addr -  sym -
+
+The two halves:
+  the job's failure     value[2] IllegalStateException "vinto web proof: the job fell over"
+                        in-app frame WebProof$coroutineHandlerThrows$slambda.invoke_53867  WebProof.kt:57, symbolicated,
+                        abs composeApp/src/webProofMain/kotlin/game/vinto/app/proof/WebProof.kt, source context shown
+  the handler's failure value[0] IllegalStateException "vinto web proof: the handler fell over"
+                        in-app frame HandlerThatFallsOver.handleException  WebProof.kt:71, symbolicated, same file,
+                        source context shown
+  plus value[1] DiagnosticCoroutineContextException naming CoroutineName(vinto-web-proof-5c1e) and HandlerThatFallsOver,
+  and value[3] RuntimeException "Exception while trying to handle coroutine exception" (kotlinx.coroutines' wrapper),
+  neither with an in-app frame. Library frames (kotlinx.coroutines) are symbolicated too, but their abs paths are
+  the library file name joined to this checkout (/Users/volha/sources/vinto/JobSupport.kt), which does not exist.
+  Repository check: WebProof.kt line 57 is `return scope.launch { error(JOB_FAILED) }`, line 71 is
+  `error(WebProof.HANDLER_FAILED)` (commit 31859e27).
+
+== 6. Debug files: GET /projects/echo-xl/vinto/files/dsyms/?debug_id=3651dbd1-f0bb-cfab-4de6-4b8ce408950f ==
+(The undashed ?debug_id=3651dbd1f0bbcfab4de64b8ce408950f answers [] ; the dashed form and ?query= in either form
+ answer the two files below.)
+  id 1288712130  9ab18f5c153789968f61.wasm.debug.wasm  wasm32  symbolType sourcebundle  debugId 3651dbd1-f0bb-cfab-4de6-4b8ce408950f  codeId 3651dbd1f0bbcfab4de64b8ce408950f  size 1015016  created 2026-12-07T12:48:42.122428Z  features ["sources"]
+  id 1288712129  9ab18f5c153789968f61.wasm.debug.wasm  wasm32  symbolType wasm  debugId 3651dbd1-f0bb-cfab-4de6-4b8ce408950f  codeId 3651dbd1f0bbcfab4de64b8ce408950f  size 4687441  created 2026-12-07T12:48:42.104393Z  features ["debug","symtab"]
+Uploaded 12:48:42Z, the second as `sentry-cli debug-files upload --include-sources` (S-5 evidence lines 217-225), the
+command upload-web-sourcemaps.mjs runs on the debug file tools/wasm-symbols.mjs wrote
+(composeApp/build/wasm-symbols/9ab18f5c153789968f61.wasm.debug.wasm, S-5 lines 168-181).
+
+== 7. The source map: artifact bundles ==
+GET /projects/echo-xl/vinto/files/artifact-bundles/?query=f612f865-48fe-59e9-bf6e-1bd9ac052ccf
+  [{"bundleId":"4aaaa564-f239-5b3b-942d-84c009f2ff0d","associations":[{"release":"vinto@1.5","dist":null}],"fileCount":2,"dateModified":"2026-12-07T12:48:39Z","date":"2026-12-07T12:48:39Z"}]
+GET ...?query=vinto@1.5 (first five of ten): every bundle for vinto@1.5, the shipped deploys' included, has dist null:
+  4aaaa564-f239-5b3b-942d-84c009f2ff0d  [{"release":"vinto@1.5","dist":null}]  2026-12-07T12:48:39Z
+  20ce26f5-988f-5a8f-81e3-ef3fac344a6a  [{"release":"vinto@1.5","dist":null}]  2026-12-07T09:56:22Z
+  2330f9d3-3340-5041-bfcf-4df8cb9694d1  [{"release":"vinto@1.5","dist":null}]  2026-12-01T19:35:09Z
+  78fe753b-42fb-51e5-8945-5c82dbe598ed  [{"release":"vinto@1.5","dist":null}]  2026-11-24T23:03:38Z
+  14816d7d-4f50-5c74-a689-44aee98e9cca  [{"release":"vinto@1.5","dist":null}]  2026-11-15T22:16:01Z
+
+GET /projects/echo-xl/vinto/events/000001a2508e1737885dda27ca080c07/source-map-debug/?exception_idx=0&frame_idx=8
+  event release vinto@1.5  dist 100957
+  frame 8 (kotlin.createJsError in composeApp.js) release_process {"abs_path":"http://localhost:8765/composeApp.js","matching_source_file_names":["http://localhost:8765/composeApp.js","~/composeApp.js"],"matching_source_map_name":null,"source_map_reference":null,"source_file_lookup_result":"wrong-dist","source_map_lookup_result":"unsuccessful"}
+  debug_id_process {"debug_id":null,"uploaded_source_file_with_correct_debug_id":false,"uploaded_source_map_with_correct_debug_id":false}
+  scraping_process {"source_file":{"status":"failure","url":"http://localhost:8765/composeApp.js","reason":"invalid_host","details":"Can't connect to restricted host localhost"},"source_map":null}
+-> The bundle was found by release and file name and refused as "wrong-dist": the event says dist 100957, the
+   bundle was uploaded with no dist (S-5 line 209 "Dist: None"; upload-web-sourcemaps.mjs passes no --dist). That
+   is the js_no_source in the event's errors, and the reason judge() calls the event unreadable. Shipped web builds
+   are built with -PversionCode (deploy-web.yml:133), Crashes.kt:102 sends dist = BUILD_NUMBER, and their bundles
+   also carry dist null, so the same refusal would meet every shipped web-app event's JavaScript frames.
