@@ -1,0 +1,70 @@
+S-8: Sentry read for the original failure behind 7817278407 (2026-12-07, read ending 12:57Z). GET requests only,
+through a Node script that read the token from ~/.sentryclirc at runtime; nothing printed or written. Org echo-xl,
+project vinto (id 4510118789251072, the org's only vinto project). Every `user` tag (an IP Sentry inferred) is
+redacted as <redacted>.
+
+== 1. Issue 7817278407 ==
+GET /organizations/echo-xl/issues/7817278407/
+  shortId VINTO-38  platform javascript  status unresolved (substatus ongoing)  level error  priority high
+  title   "BrowserCrash: Uncaught RuntimeException: Exception while trying to handle coroutine exception"
+  culprit "importObject.js_code(kotlin/vinto-kmp-composeApp.import-object)"
+  metadata type BrowserCrash, value "Uncaught RuntimeException: Exception while trying to handle coroutine exception",
+           filename ./kotlin/vinto-kmp-composeApp.import-object.mjs, function importObject.js_code, in_app_frame_mix mixed
+  count 2   userCount 0   firstSeen 2026-10-28T20:27:33.363Z   lastSeen null
+  firstRelease vinto@1.5   lastRelease vinto@1.5   tags []   stats 30d: 0 every day
+  activity: first_seen 2026-10-28T20:27:33Z, auto_set_ongoing 2026-11-04T20:30:47Z
+GET .../issues/7817278407/events/?full=true                  -> [] (0 events)
+GET .../issues/7817278407/events/?statsPeriod=90d&full=true  -> [] (0 events)
+GET .../issues/7817278407/hashes/?full=true                  -> [] ; tags/ -> [] ; events/latest/ and events/oldest/ -> 404
+-> The issue's two events of 2026-10-28 are past the project's event retention and can no longer be read: no
+   release/dist/environment, no chain, no frames are left. lastSeen null and empty tags are the same fact. What they
+   held is only what the bug recorded on 2026-11-01 (bug.md: web, 1.5 (720), surface MENU, the handler's failure
+   alone, neither half kept). The retention edge is between 2026-11-05 (2 accepted errors in stats, section 4, no
+   event retrievable) and 2026-11-30 (the oldest retrievable event), so the whole window from 2026-11-10 is retained.
+
+== 2. Every vinto issue and event in the window ==
+GET /projects/echo-xl/vinto/issues/?start=2026-11-10T00:00:00&end=2026-12-08T00:00:00&query=   -> 7 issues
+GET /organizations/echo-xl/issues/?project=4510118789251072&statsPeriod=90d&query=             -> the same 7
+GET /projects/echo-xl/vinto/events/?full=true&start=2026-11-10T00:00:00&end=2026-12-08T00:00:00 -> 7 events
+GET /projects/echo-xl/vinto/events/?full=true&statsPeriod=90d                                   -> the same 7
+GET /organizations/echo-xl/events/?project=...&statsPeriod=90d&dataset=errors (Discover)        -> the same 7
+
+issue        short    platform    count  first = last seen        release    dist    env          surface / server_name   title
+7886759466   VINTO-3G javascript  1      2026-12-07T12:50:19Z     vinto@1.5  100957  development  MENU / -                "RuntimeException: Exception while trying to handle coroutine exception"
+7886371096   VINTO-3F cocoa       1      2026-12-07T07:55:40Z     vinto@1.5  900     production   - / -                   "Proof.trapInSwift"
+7886370102   VINTO-3E cocoa       1      2026-12-07T07:54:42Z     vinto@1.5  900     production   SOLO / -                "game.vinto.app.VintoProofCrash: vinto proof: uncaught"
+7886369468   VINTO-3C cocoa       1      2026-12-07T07:54:16Z     vinto@1.5  900     production   SOLO / -                "game.vinto.app.TableTrouble: STAGE_STALLED in SOLO"
+7886369696   VINTO-3D cocoa       1      2026-12-07T07:54:11Z     vinto@1.5  900     production   - / -                   "WatchdogTermination: The OS watchdog terminated your app, possibly because it overused RAM."
+7873882722   VINTO-3B javascript  1      2026-11-30T01:57:16Z     -          -       production   worker / vinto-room     "Error: internal error; reference = 9oui8ilngnvml2os7rmglpbt"
+7873881828   VINTO-3A javascript  1      2026-11-30T01:56:06Z     -          -       production   worker / vinto-room     "Error: internal error; reference = 3j9s8s7jsg4r9vrq5ns5iki6"
+
+Events (one per issue): 000001a2508e1737885dda27ca080c07 (3G), 448070c4ee7448cf85be4a470bde9b57 (3F),
+1c34490b013743a2b04d88fcbf758af5 (3E), 552c8b43a9bd48748aa87bea0f15982e (3C), 6514060bc91d443fb677d2e74024a443 (3D),
+3e842a31cb714e9bb4d20ae7d3301594 (3B), f064b41452f348b592c79c0f17fb1954 (3A).
+
+== 3. Sorted against the filter (platform javascript, surface not worker, proof dists out) ==
+- cocoa x4 (3C, 3D, 3E, 3F): not javascript. The iOS proof build of ios-crash-frames-have-no-lines (dist 900, commit 23023dce).
+- 3A, 3B: javascript but surface=worker, server_name=vinto-room, logger vinto-room, no release or dist: the room
+  Worker, not the web app. Their one exception value each is `Error: internal error; reference = ...`, mechanism none,
+  frames (3B: 5, 3A: 0) in a wrangler dev bundle (file:///workspace/vinto/worker/cloudflare/.wrangler/tmp/dev-*/index.js)
+  ending in miniflare's Ratelimit.limit. No coroutine handler in either chain.
+- 3G: javascript, surface MENU, but dist 100957 = build 957 + 100000, environment development: the S-6 proof
+  (issue 7886759466, named in the brief as the proof). Left out. Its chain, for the record (oldest value last):
+  IllegalStateException "vinto web proof: the handler fell over" (in-app HandlerThatFallsOver.handleException WebProof.kt:71);
+  DiagnosticCoroutineContextException [CoroutineName(vinto-web-proof-5c1e), ...];
+  IllegalStateException "vinto web proof: the job fell over" (in-app WebProof$coroutineHandlerThrows$slambda WebProof.kt:57);
+  RuntimeException "Exception while trying to handle coroutine exception".
+-> Web-app issues left after the filter: NONE. Not one event from a shipped web build between 2026-11-10T00:00Z and
+   2026-12-07T12:57Z, under any title (E-1).
+
+== 4. What Sentry accepted or dropped for the project (GET /organizations/echo-xl/stats_v2/, 2026-11-01..2026-12-07, by day) ==
+category error, outcome accepted: 2026-11-05: 2, 2026-11-30: 2, 2026-12-07: 5. Nothing else.
+No error was filtered, rate-limited or invalid for the project in the window. (transaction/span rows on 11-06, 11-07
+and 11-13 only; log rows on 11-06.) A report sent with the removed key b72aaadb... is refused before Sentry can tie
+it to the project, so these numbers cannot show the blind window from 2026-11-30 (notes.md, "The web was blind").
+
+== 5. Windows the evidence covers ==
+- 2026-11-10 .. 2026-11-30 (about 20 days): the web carried a live key. No web-app event.
+- 2026-11-30 .. today's redeploy (2026-12-07): the live site carried a key the project no longer had; web reports
+  could not arrive. Says nothing either way.
+- today's redeploy .. 2026-12-07T12:57Z: live key again. No web-app event (the only javascript event is the proof).
