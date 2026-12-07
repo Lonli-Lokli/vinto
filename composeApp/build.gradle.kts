@@ -354,38 +354,91 @@ compose.desktop {
 }
 
 /**
- * Where a crash is reported, as a build input rather than a source constant.
+ * Where a crash is reported: a build input, never a source constant, and never in git.
  *
  * It was `private const val SENTRY_DSN = ""` in `App.kt`, which meant crash reporting was off
- * in **every** build there has ever been — including the one that shipped. A DSN is not a
- * secret in the usual sense (its key is write-only: it can submit an event and cannot read
- * one back, and it has to be inside the app for the app to report at all), but it is still not
- * something to commit: what somebody could do with a stolen one is spend the project's quota.
+ * in every build there had ever been, the one that shipped included. Then the project's own DSN
+ * was committed here as the default, so that every build reported somewhere. That is reversed
+ * (owner, 2026-12-07: "Keep it out of the repo"), for a reason that cost real reports: on
+ * 2026-11-30 the project's key was rotated, because strangers' dev servers had reported into the
+ * live project through a committed DSN (the room had the same fault, VINTO-3A/3B, and
+ * .github/workflows/deploy-room.yml now takes its DSN from a secret). The room moved to the new
+ * key; the clients' committed copy kept the removed one, and every Android, iOS and web build
+ * reported nowhere without a sound (kirunak bug vinto/sentry-dsn-key-gone).
  *
- * **The project's own DSN is the default**, at the product owner's direction. Defaulting to
- * empty meant every build any of us made reported nowhere, which is how a crash on opening an
- * online game came and went with nothing to look at. The trade is real and small: a DSN's key
- * is write-only — it can submit an event and cannot read one back — so what somebody could do
- * with this one is spend the project's Sentry quota, and Sentry's own guidance is that a
- * client DSN is not a secret. It is still overridable, so a fork or a separate environment can
- * point somewhere else without touching source:
+ * So the DSN is, in order: the Gradle property `vinto.sentryDsn`, the environment variable
+ * `VINTO_SENTRY_DSN` (CI: the repository secret of that name), the `vinto.sentryDsn` line of
+ * the root `local.properties` (gitignored, beside `sdk.dir`), or none. An explicitly empty value
+ * (`-Pvinto.sentryDsn=`, `VINTO_SENTRY_DSN=`) is a value: reporting off, whatever
+ * local.properties says, which is what a test that must not talk to the network passes.
  *
- *     ./gradlew :androidApp:assembleRelease -Pvinto.sentryDsn=https://key@host/1
- *     VINTO_SENTRY_DSN=https://key@host/1 ./gradlew :androidApp:assembleRelease
- *
- * Setting it to an empty string switches reporting off entirely, which is what a test that
- * must not talk to the network passes.
- *
- * DEPLOYMENT.md §7a is the maintainer's copy of this. **The Worker's half is committed the same
- * way**, in `worker/cloudflare/wrangler.jsonc`. It was meant to be a wrangler secret, and that
- * is precisely how it came to not exist: nothing named it, no deploy checked for it, and the
- * live room reported nowhere for its whole life. A key that can submit and cannot read belongs
- * where a gate can see it.
+ * A build that reaches a player refuses to build without one (`checkReleaseSentryDsn` below), so
+ * a missing or mistyped DSN stops a release instead of shipping silence. Debug builds, the capture
+ * build, the desktop window and every test still build without one.
+ * Scripts/no-sentry-dsn-in-source.test.mjs fails while a real DSN is tracked anywhere in git.
+ * DEPLOYMENT.md §7a is the maintainer's copy of this.
  */
-// The project's Sentry project, for every client. See the note above for why this is in
-// source and what it would cost somebody to misuse it.
-val DEFAULT_SENTRY_DSN =
-    "https://b72aaadb269f6ba420258c6e930b6f8f@o473632.ingest.us.sentry.io/4510118789251072"
+val clientSentryDsn: Provider<String> =
+    providers.gradleProperty("vinto.sentryDsn")
+        .orElse(providers.environmentVariable("VINTO_SENTRY_DSN"))
+        .orElse(
+            // `fileContents`, so the configuration cache sees the file as an input and an edit to it
+            // reconfigures; a file read at configuration time any other way would be cached stale.
+            providers.fileContents(rootProject.layout.projectDirectory.file("local.properties")).asText
+                .map { text -> Properties().apply { load(text.reader()) }.getProperty("vinto.sentryDsn") },
+        )
+        .orElse("")
+        .map { it.trim() }
+
+/**
+ * Refuses a build that reaches a player with no DSN, or one that is not `https://key@host/project`.
+ *
+ * A task the player-facing tasks depend on, rather than a check at configuration time, so that
+ * configuring the project (an IDE sync, `./gradlew help`, a test run) never needs a DSN. It waits
+ * on nothing, so Gradle runs it among the first and a refused release stops before the long
+ * compile rather than after it. Wired from here to the release iOS
+ * frameworks and the production web distribution, and from `androidApp` to its `release`
+ * build type.
+ */
+abstract class CheckReleaseSentryDsn : DefaultTask() {
+
+    @get:Input
+    abstract val dsnUsable: Property<Boolean>
+
+    @TaskAction
+    fun check() {
+        if (!dsnUsable.get()) {
+            throw GradleException(
+                "No Sentry DSN for a release build: put vinto.sentryDsn=https://… in local.properties, " +
+                    "or set VINTO_SENTRY_DSN (CI: the repository secret of that name).",
+            )
+        }
+    }
+}
+
+val checkReleaseSentryDsn =
+    tasks.register<CheckReleaseSentryDsn>("checkReleaseSentryDsn") {
+        description = "Fails when a build that reaches a player has no usable Sentry DSN."
+        group = "verification"
+        // A boolean, not the DSN: the task's input is whether there is one, and nothing more.
+        dsnUsable.set(clientSentryDsn.map { Regex("""https://[^@\s]+@[^/\s]+/\d+""").matches(it) })
+    }
+
+/**
+ * The iOS frameworks a player runs: every release link, which Xcode's Release configuration (so
+ * every archive and the release smoke) builds through `embedAndSignAppleFrameworkForXcode`.
+ * Except under the Capture configuration, which links a release framework too
+ * (`KOTLIN_FRAMEWORK_BUILD_TYPE: release` in iosApp/project.yml) and never ships. And the
+ * production web distribution, which is what deploy-web.yml publishes. The development
+ * webpack, the development server and the debug frameworks build with none.
+ */
+tasks.matching { task ->
+    val iosRelease = task.name.startsWith("linkRelease") && task.name.contains("FrameworkIos")
+    val web = task.name == "wasmJsBrowserDistribution" || task.name == "wasmJsBrowserProductionWebpack"
+    (iosRelease && !captureFramework) || web
+}.configureEach {
+    dependsOn(checkReleaseSentryDsn)
+}
 
 abstract class GenerateBuildInfo : DefaultTask() {
 
@@ -413,7 +466,7 @@ abstract class GenerateBuildInfo : DefaultTask() {
             |/**
             | * The Sentry DSN this build reports to, or empty for a build that reports nowhere.
             | *
-            | * Supplied by `-Pvinto.sentryDsn=` or `VINTO_SENTRY_DSN`; see the task in
+            | * Supplied by `-Pvinto.sentryDsn=`, `VINTO_SENTRY_DSN` or local.properties; see
             | * composeApp/build.gradle.kts for why it is not a source constant.
             | */
             |internal const val SENTRY_DSN: String = "${sentryDsn.get().replace("\"", "\\\"")}"
@@ -477,11 +530,7 @@ val generateBuildInfo =
                 .standardOutput.asText.map { it.trim().ifEmpty { "unknown" } }
                 .orElse("unknown"),
         )
-        sentryDsn.set(
-            providers.gradleProperty("vinto.sentryDsn")
-                .orElse(providers.environmentVariable("VINTO_SENTRY_DSN"))
-                .orElse(DEFAULT_SENTRY_DSN),
-        )
+        sentryDsn.set(clientSentryDsn)
         outputDir.set(layout.buildDirectory.dir("generated/build-info/kotlin"))
     }
 
