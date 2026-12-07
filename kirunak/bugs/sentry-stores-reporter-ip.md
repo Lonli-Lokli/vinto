@@ -2,7 +2,7 @@
 id: vinto/sentry-stores-reporter-ip
 title: Sentry stores each crash reporter's IP address
 written: 2026-12-07
-quad-damage: no
+quad-damage: yes
 ---
 
 ## Who raised it
@@ -22,11 +22,12 @@ its `user` and its `user` tag, or GET the project and read `scrubIPAddresses`.
 - GET projects/echo-xl/vinto/ gives `scrubIPAddresses: false` and `dataScrubber: true`; GET organizations/echo-xl/ gives `scrubIPAddresses: false` and `dataScrubber: false` [command node scratchpad/sentry-ipsetting.mjs, 2026-12-07]
 - The crash pipe's own envelope sets no `user` field anywhere [command grep -rn 'ip_address\|"user"' composeApp/src/commonMain/kotlin/game/vinto/app/crash]
 - CrashReportTest holds what the envelope carries, not what Sentry adds on arrival, so no test can see this fault [file docs/kotlin/ARCHITECTURE.md]
+- The room Worker already stops it for its own reports: `sdk: { settings: { infer_ip: 'never' } }`, added after VINTO-3A arrived carrying an IP (2026-11-30); the app's envelope has no such setting [file worker/cloudflare/sentry.mjs]
 - The project's platform reads `javascript-nextjs`, left over from the retired Next.js client [command node scratchpad/sentry-ipsetting.mjs, 2026-12-07]
 
 ## Questions
 1. Where should the fix go: the Sentry setting, the envelope, or both?
-   Proposed: both. The owner switches on "Prevent Storing of IP Addresses" in the vinto project (and the org, so every portfolio app's project gets it), since it changes an account setting this session may not change on its own. In the code, the envelope sends `"user": {"ip_address": null}` if Sentry's docs confirm that this stops the inference, held by a CrashReportTest line, so the fault cannot come back if the setting is reset.
+   Proposed: the envelope first, as the room Worker does: `Crashes` sends `"sdk": {"settings": {"infer_ip": "never"}}` on every client, held by a CrashReportTest line written first and seen failing, so no account setting is needed for the fix. The owner may also switch on "Prevent Storing of IP Addresses" for the project and the org as a second guard; that is an account change only the owner makes.
 2. Should the IP addresses already stored be scrubbed?
    Proposed: no. Sentry's setting only affects new events; the stored ones age out under the plan's retention (90 days). Deleting the few existing web and phone events by hand loses crash history for little gain. What is missing is the owner's view on that trade.
 3. Does this apply to the portfolio's other apps' Sentry projects?
