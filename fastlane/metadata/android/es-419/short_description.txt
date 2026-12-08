@@ -1,0 +1,1 @@
+Juego de cartas de memoria y engaño. Funciona sin conexión y sin anuncios.
