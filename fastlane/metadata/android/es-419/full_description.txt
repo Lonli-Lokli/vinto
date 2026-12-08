@@ -24,7 +24,7 @@ Una sala puede ser privada, solo con código, o pública, para que entre cualqui
 
 Los temas claro y oscuro están comprobados en contraste, y nada en la mesa se distingue solo por el color. Se puede reducir el movimiento, el ritmo va de Tranquilo a Rápido y cada botón tiene una etiqueta para lectores de pantalla.
 
-La app es gratuita y nada en ella está bloqueado. No hay anuncios. Una propina opcional en Ajustes va para el desarrollador y no añade nada al juego.
+La app es gratuita y nada en ella está bloqueado. No hay anuncios. Una propina opcional en Ajustes va para el desarrollador y no agrega nada al juego.
 
 La app guarda recuentos anónimos de cómo se juegan las rondas, sin ningún nombre. Puedes desactivar el recuento en Ajustes.
 
