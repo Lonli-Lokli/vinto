@@ -38,3 +38,4 @@ dist/
 *.pyc
 *.ttf
 *.wav
+fixtures/recordings/*.json
