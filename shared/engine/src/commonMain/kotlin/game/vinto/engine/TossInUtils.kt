@@ -43,6 +43,21 @@ fun clearTossInReadyList(state: MutableGameState) {
 fun queuedTossInCardId(turnNumber: Int, playerId: String, rank: Rank, remaining: Int): String =
     "tossin_queued_${turnNumber}_${playerId}_${rank.serialName}_$remaining"
 
+/**
+ * Whether [card] is the throw at the head of the queue, being played now.
+ *
+ * A queue that is not empty does not make the card in play its head. A King leaves the queue when
+ * it declares, and the card it wins is then played in front of whatever was thrown in behind it.
+ * Taking the head off for that card lost the throw and its card both: "I toss in two cards but
+ * played only one" (reported 2026-12-07). The id tells them apart where a seat and a rank cannot,
+ * since a King may win a card of the very rank queued behind it.
+ */
+fun isThrowInPlay(state: MutableGameState, card: MutableCard?): Boolean {
+    val queue = state.activeTossIn?.queuedActions.orEmpty()
+    val head = queue.firstOrNull() ?: return false
+    return card?.id == queuedTossInCardId(state.turnNumber, head.playerId, head.rank, queue.size)
+}
+
 fun areAllPlayersReady(state: MutableGameState): Boolean {
     val tossIn = state.activeTossIn ?: return false
     return state.players.size == tossIn.playersReadyForNextTurn.size
@@ -232,8 +247,8 @@ fun clearTossInAfterActionableCard(
         return
     }
 
+    if (isThrowInPlay(state, pendingCard)) tossIn.queuedActions.removeAt(0)
     state.pendingAction = null
-    tossIn.queuedActions.removeAt(0)
 
     if (tossIn.queuedActions.isNotEmpty()) {
         val nextAction = tossIn.queuedActions[0]

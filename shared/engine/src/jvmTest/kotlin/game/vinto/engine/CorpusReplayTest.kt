@@ -12,14 +12,14 @@ import kotlin.test.assertTrue
  * engine, and the canonical state hash is compared **after every action**.
  *
  * This is the check the whole migration rests on. It is not a sample or a smoke test — it is
- * all 50 recordings and all 13,988 actions. A single wrong branch anywhere in the engine moves
+ * all 50 recordings and all 13,797 actions. A single wrong branch anywhere in the engine moves
  * a hash and names the action it happened on.
  *
  * A matching hash mostly still means two independent implementations of the rules produced
- * byte-identical state. There are two exceptions, both because the corpus turned out to record
- * a defect *both* engines had: what each seat has been *shown*, whose hashes were regenerated
- * on 2026-09-07, and the tails of six games from the `CALL_VINTO` that used to drop a queued
- * toss-in, regenerated on 2026-09-15 — 206 of these actions are this engine's own.
+ * byte-identical state. The exceptions are there because the corpus turned out to record a
+ * defect *both* engines had: what each seat has been *shown*, whose hashes were regenerated on
+ * 2026-09-07, and the tails of seven games where a queued toss-in was lost, regenerated on
+ * 2026-09-15, 2026-09-20 and 2026-12-07 — 288 of these actions are this engine's own.
  * `fixtures/recordings/README.md` names them file by file, with what provably did not move.
  *
  * JVM-only because it reads the 4.5 MB corpus from disk; the platform-independent parts of
@@ -55,7 +55,7 @@ class CorpusReplayTest {
 
         val totalActions = results.sumOf { it.second.steps }
         assertTrue(
-            totalActions >= 13_988,
+            totalActions >= 13_797,
             "expected the whole corpus to replay, only $totalActions actions did",
         )
     }

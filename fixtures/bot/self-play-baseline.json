@@ -21,8 +21,8 @@
             "endedOnVinto": 12,
             "callerWins": 4,
             "coalitionWins": 8,
-            "meanHandTotalCentis": 668,
-            "meanActionsCentis": 20250,
+            "meanHandTotalCentis": 591,
+            "meanActionsCentis": 20183,
             "bestHandTotal": -2,
             "worstHandTotal": 27
         },
@@ -34,7 +34,7 @@
             "callerWins": 6,
             "coalitionWins": 6,
             "meanHandTotalCentis": 722,
-            "meanActionsCentis": 21500,
+            "meanActionsCentis": 21525,
             "bestHandTotal": -1,
             "worstHandTotal": 31
         }
