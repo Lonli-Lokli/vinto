@@ -6,11 +6,13 @@ import game.vinto.engine.ReduceResult
 import game.vinto.engine.Validation
 import game.vinto.engine.calculateCardTotal
 import game.vinto.engine.calculateRoundPoints
+import game.vinto.engine.everyCardByRank
 import game.vinto.engine.initializeGame
 import game.vinto.shapes.Difficulty
 import game.vinto.shapes.GameAction
 import game.vinto.shapes.GamePhase
 import game.vinto.shapes.GameState
+import game.vinto.shapes.Rank
 import game.vinto.shapes.SelectActionTargetPayload
 import kotlinx.serialization.Serializable
 import kotlin.random.Random
@@ -70,6 +72,11 @@ internal data class PlayedGame(
      * cards and left every watcher's memory pinned to the old addresses.
      */
     val falseBelief: String = "",
+    /**
+     * Non-empty when a move made or lost a card; says which move. The same fifty-four cards are
+     * in the game from the deal to the score ([everyCardByRank]).
+     */
+    val cardsWentWrong: String = "",
     /** How long [BotRunner.nextAction] spent thinking, and how many times it was asked. */
     val decisionNanos: Long = 0,
     val decisions: Int = 0,
@@ -182,6 +189,8 @@ private fun playOut(
     var decisions = 0
     var falseBelief = ""
     var aimedAnAce = ""
+    val dealt = everyCardByRank(start)
+    var cardsWentWrong = ""
 
     while (actions < ACTION_LIMIT && state.phase != GamePhase.SCORING) {
         val startedAt = System.nanoTime()
@@ -218,6 +227,7 @@ private fun playOut(
             is Applied.Accepted -> state = applied.state
         }
         falseBelief = falseBelief.ifEmpty { falseBeliefIn(state, action, actions) }
+        cardsWentWrong = cardsWentWrong.ifEmpty { cardsGoneWrong(dealt, state, action, actions) }
         aimedAnAce = aimedAnAce.ifEmpty { aceAimedInTheFinalRound(before, action, actions) }
         if (action is GameAction.CallVinto) {
             calledVinto = true
@@ -250,6 +260,7 @@ private fun playOut(
         callerHandChanged = callerFrozenHand != null && callerFrozenHand != caller?.cards?.map { it.id },
         aimedAnAce = aimedAnAce,
         falseBelief = falseBelief,
+        cardsWentWrong = cardsWentWrong,
         decisionNanos = decisionNanos,
         decisions = decisions,
     )
@@ -289,6 +300,12 @@ private fun falseBeliefIn(state: GameState, after: GameAction, index: Int): Stri
         }
     }
     return ""
+}
+
+/** What [state] holds when it is not what was [dealt], or "" — see [PlayedGame.cardsWentWrong]. */
+private fun cardsGoneWrong(dealt: Map<Rank, Int>, state: GameState, after: GameAction, index: Int): String {
+    val held = everyCardByRank(state)
+    return if (held == dealt) "" else "after action #$index (${after.type}): $held"
 }
 
 private sealed interface Applied {

@@ -32,6 +32,8 @@ import kotlin.test.assertTrue
  *   had the same defect, so its hashes recorded the wrong answer (see
  *   `fixtures/recordings/README.md`). Asserting the beliefs are *true* is the stronger
  *   question anyway — two engines agreeing about memory never said either was right.
+ * - a **lost card**. The same fifty-four cards are in the game after every move, and a throw
+ *   that falls out of the toss-in queue is the one way a card has ever left it.
  *
  * The loop itself lives in [playSelfPlayGame], shared with the tournament in
  * [TournamentDeepTest]: legality and strength are two questions about one table, and they should
@@ -57,6 +59,13 @@ class SelfPlayGateDeepTest {
             lied.isEmpty(),
             "a seat was told something untrue about another seat's hand:\n" +
                 lied.joinToString("\n") { "seed " + it.seed + ": " + it.falseBelief },
+        )
+
+        val miscounted = played.filter { it.cardsWentWrong.isNotEmpty() }
+        assertTrue(
+            miscounted.isEmpty(),
+            "a move made or lost a card:\n" +
+                miscounted.joinToString("\n") { "seed " + it.seed + ": " + it.cardsWentWrong },
         )
 
         val moved = played.filter { it.callerHandChanged }
