@@ -915,7 +915,7 @@ private fun ReportRow(onReport: () -> Unit) {
     // around one action is furniture. The two of them sit together and are the same shape, which
     // is what makes them read as a pair of things you *do* rather than settings you change. The
     // sentence that was here is on the dialog the button opens, where it is about to matter.
-    val ink = Rail.ink
+    val ink = ButtonTone.NEUTRAL.ink
     GameButton(
         label = stringResource(Res.string.header_report),
         tone = ButtonTone.NEUTRAL,
@@ -933,7 +933,7 @@ private fun RateRow() {
     // A button, not a panel. There is nothing to choose and nothing to explain — a title, a
     // sentence and an (i) around one action is furniture, and this is the one row on the page
     // whose whole content is "press this".
-    val ink = Rail.ink
+    val ink = ButtonTone.NEUTRAL.ink
     GameButton(
         label = stringResource(Res.string.settings_rate),
         tone = ButtonTone.NEUTRAL,
