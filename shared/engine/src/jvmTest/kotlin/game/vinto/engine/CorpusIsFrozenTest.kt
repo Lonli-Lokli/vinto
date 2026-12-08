@@ -9,17 +9,19 @@ import kotlin.test.assertTrue
 /**
  * The corpus is frozen, and this is what makes that a rule rather than a preference.
  *
- * `fixtures/recordings` holds 50 games and 13,988 actions. Almost all of them carry what
+ * `fixtures/recordings` holds 50 games and 13,797 actions. Almost all of them carry what
  * **TypeScript computed**, and that is the whole value of it: an independent implementation,
  * written from the rules rather than from this code, agreed on every one of those numbers. The
  * TypeScript engine is gone, so what is lost cannot be recovered.
  *
- * Two exceptions are on the record, and both happened because the corpus recorded a defect the
+ * The exceptions are on the record, and all happened because the corpus recorded a defect the
  * two engines *shared*: on 2026-09-07 the hashes of what each seat has been **shown** were
- * regenerated, and on 2026-09-15 the tails of six games were, from the `CALL_VINTO` that used
- * to drop a queued toss-in. `fixtures/recordings/README.md` says what moved each time, what
- * provably did not, and what covers those rules instead. Both were deliberate and both are
- * written down — which is the difference between a decision and the failure below.
+ * regenerated; on 2026-09-15, and for four of them again on 2026-09-20, the tails of six games
+ * were, from the `CALL_VINTO` that used to drop a queued toss-in; and on 2026-12-07 the tail of
+ * one more, from the King whose won card dropped another. `fixtures/recordings/README.md` says
+ * what moved each time, what provably did not, and what covers those rules instead. All were
+ * deliberate and all are written down — which is the difference between a decision and the
+ * failure below.
  *
  * The failure this guards against is not malice. It is somebody in a year's time, facing a red
  * `CorpusReplayTest` after a deliberate rules change, reaching for the obvious fix: write the

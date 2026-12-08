@@ -41,8 +41,10 @@ val PlayerView.tossInIsOpen: Boolean
  * identical, and the bot put every throw after the first one down unplayed for want of this line.
  *
  * The queue is the discriminator because it is the engine's own record of the fact: a queued
- * action stays at the head of `queuedActions` for exactly as long as it is the one being played
- * (`clearTossInAfterActionableCard` removes it on the way out).
+ * action stays at the head of `queuedActions` while it is the one being played
+ * (`clearTossInAfterActionableCard` removes it on the way out). A King leaves as it declares, so
+ * the card it wins is played with the *next* throw at the head: the queue says a toss-in is being
+ * resolved, and only [isThrowInPlay] says whether its head is the card in play.
  */
 val GameState.resolvingATossIn: Boolean
     get() = activeTossIn?.queuedActions.orEmpty().isNotEmpty()

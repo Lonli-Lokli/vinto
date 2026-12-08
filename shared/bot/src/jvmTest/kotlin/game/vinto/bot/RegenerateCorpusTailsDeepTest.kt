@@ -38,11 +38,19 @@ import kotlin.test.assertTrue
  * before anything is written. So a run that rewrites a file has proved that the part it did not
  * touch is unmoved — which is the claim the README has to make afterwards, and the one worth
  * checking by machine rather than by eye.
+ *
+ * **A moved hash stops the run**, because it is almost always an accident in the engine. A rules
+ * fix can also move a state whose action stays legal, and then the recording is named:
+ * `-PcorpusMoved=selfplay-moderate-27.json` (several with commas) cuts that one, and only that
+ * one, at the first action whose hash moved.
  */
 class RegenerateCorpusTailsDeepTest {
 
     private val dir = File(System.getProperty("vinto.fixtures") ?: "../../fixtures", "recordings")
     private val writing = System.getProperty("vinto.corpus.write") == "true"
+
+    /** The recordings a deliberate rules change is allowed to move, by file name. */
+    private val mayMove = System.getProperty("vinto.corpus.moved").orEmpty().split(",").toSet()
 
     /** Pretty-printed to match the files on disk; the canonical hash never goes through this. */
     private val pretty = Json(VintoJson) { prettyPrint = true; prettyPrintIndent = "  " }
@@ -52,7 +60,7 @@ class RegenerateCorpusTailsDeepTest {
         val keptActions: Int,
         val droppedActions: Int,
         val writtenActions: Int,
-        val firstRefused: String,
+        val cutBecause: String,
         val text: String,
     )
 
@@ -71,7 +79,7 @@ class RegenerateCorpusTailsDeepTest {
             "recordings the current rules refuse:\n" +
                 retailed.joinToString("\n") {
                     "  ${it.file.name}: kept ${it.keptActions}, dropped ${it.droppedActions}, " +
-                        "wrote ${it.writtenActions} (first refused: ${it.firstRefused})"
+                        "wrote ${it.writtenActions} (cut at ${it.cutBecause})"
                 },
         )
 
@@ -89,34 +97,40 @@ class RegenerateCorpusTailsDeepTest {
     private fun retail(file: File): Retail? {
         val recording = VintoJson.decodeFromString(GameRecording.serializer(), file.readText())
         var state = recording.initialState
-        var refusedAt = -1
+        var cutAt = -1
         var why = ""
 
         for ((index, entry) in recording.actions.withIndex()) {
             val validation = ActionValidator.validate(state, entry.action)
             if (validation is Validation.Invalid) {
-                refusedAt = index
-                why = "#$index ${entry.action.type} — ${validation.reason}"
+                cutAt = index
+                why = "#$index ${entry.action.type}, refused: ${validation.reason}"
+                break
             }
-            if (refusedAt >= 0) break
 
-            state = (GameEngine.reduce(state, entry.action) as ReduceResult.Success).state
+            val after = (GameEngine.reduce(state, entry.action) as ReduceResult.Success).state
             val recorded = entry.stateHash
-            check(recorded == null || recorded == hashGameState(state)) {
-                "${file.name} action $index already diverges; fix the engine, do not regenerate"
+            if (recorded != null && recorded != hashGameState(after)) {
+                check(file.name in mayMove) {
+                    "${file.name} action $index already diverges; fix the engine, do not regenerate"
+                }
+                cutAt = index
+                why = "#$index ${entry.action.type}, whose hash moved"
+                break
             }
+            state = after
         }
-        if (refusedAt < 0) return null
+        if (cutAt < 0) return null
 
         val played = playOnFrom(state, recording.settings.seed, recording.settings.difficulty)
         val ending = played.lastOrNull()?.second ?: state
         return Retail(
             file = file,
-            keptActions = refusedAt,
-            droppedActions = recording.actions.size - refusedAt,
+            keptActions = cutAt,
+            droppedActions = recording.actions.size - cutAt,
             writtenActions = played.size,
-            firstRefused = why,
-            text = splice(file.readText(), refusedAt, played.map { it.first }, ending),
+            cutBecause = why,
+            text = splice(file.readText(), cutAt, played.map { it.first }, ending),
         )
     }
 

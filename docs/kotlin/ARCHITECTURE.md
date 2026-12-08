@@ -55,11 +55,12 @@ named here so that the claim can be checked rather than believed.
 | Invariant | Held by |
 | --- | --- |
 | `reduce` is pure, total and deterministic — no clock, no ambient randomness, no I/O | `CorpusReplayTest`, and the seeded `Prng` in `GameState.rngState` |
-| The same actions produce the same state, byte for byte, on every target | `CorpusReplayTest` (50 recordings, 13,988 actions, hashed per action) |
-| A seat can only act for itself | `ValidatorImpersonationTest` — 18,099 re-attributed actions, none accepted |
+| The same actions produce the same state, byte for byte, on every target | `CorpusReplayTest` (50 recordings, 13,797 actions, hashed per action) |
+| A seat can only act for itself | `ValidatorImpersonationTest` — 17,838 re-attributed actions, none accepted |
 | A client is never sent another seat's hidden cards | `projectView`, `PeekPrivacyTest`, and the per-socket envelopes in `shared/room` |
 | A solo game touches no network | `NoNetworkGuardTest`, which installs a `SecurityManager` and proves it bites first |
 | A bot follows the rules, and games end | `SelfPlayGateDeepTest` — every proposed action through `ActionValidator`, every game to `scoring` |
+| The same fifty-four cards are in the game after every move | `EveryCardStaysInTheGameTest` (every move of the corpus), `SelfPlayGateDeepTest` (twelve whole games) |
 | No seat is ever told something untrue about another seat's hand — what the table watched move, its memory follows | `SelfPlayGateDeepTest` (twelve whole games, every belief against the table), `SwapKnowledgeTest`, `KingActionTest`, `ReportedGamesTest` |
 | Nothing identifying is ever counted or reported | `AnalyticsPrivacyTest` (types), `AnalyticsPrivacyUiTest` (the app), `gate-analytics.mjs` (the wire), `CrashReportTest` (crashes) |
 | Every screen's text clears WCAG AA, in both themes | `ContrastTest` (every declared pair of colours), `ScreenContrastTest` (every screen, measured from its own pixels) |
@@ -169,15 +170,15 @@ whole UI.
 
 ## 7. The cross-implementation contract, and what it is now
 
-`fixtures/recordings` holds 50 games and 13,988 actions, each carrying a canonical state hash
+`fixtures/recordings` holds 50 games and 13,797 actions, each carrying a canonical state hash
 the Kotlin engine reproduces, per action. `legacy-web/` generated them and is gone, so the
 corpus is a **frozen artefact**: a real gate against the engine drifting, no longer evidence
 that two implementations agree *today*, and impossible to extend.
 
 **Whose numbers they are is not one answer any more, and the distinction is load-bearing.**
 Mostly they are TypeScript's — an independent implementation, written from the rules, agreeing
-byte for byte. There are two exceptions, both recorded in `fixtures/recordings/README.md`
-with the argument and the numbers, and both taken because the corpus turned out to record a
+byte for byte. There are three exceptions, all recorded in `fixtures/recordings/README.md`
+with the argument and the numbers, and all taken because the corpus turned out to record a
 defect *both* engines had rather than the rule:
 
 - the engine's record of what each seat has been **shown**: those hashes were regenerated on
@@ -186,11 +187,14 @@ defect *both* engines had rather than the rule:
   in the corpus lost its provenance;
 - the **tails of six games**, from the `CALL_VINTO` that used to drop a queued toss-in
   onward, regenerated on 2026-09-15 — and four of those six again on 2026-09-20, when the
-  call turned out to be legal *over the caller's own* queued throw. 207 of the 13,988 actions
-  are this engine's, named file by file in that README; the other 13,781 are TypeScript's.
-  Neither could be repaired by rewriting hashes: playing the throw the call had eaten, or
-  refusing the call until the caller's own throw has played, makes the recorded action stream
-  itself illegal.
+  call turned out to be legal *over the caller's own* queued throw;
+- the **tail of one game more**, regenerated on 2026-12-07 from the move where a throw queued
+  behind a King was lost, and its card with it.
+
+288 of the 13,797 actions are this engine's, named file by file in that README; the other
+13,509 are TypeScript's. No tail could be repaired by rewriting hashes: playing the throw that
+had been eaten, or refusing the call until the caller's own throw has played, makes the recorded
+action stream itself illegal.
 
 Regenerating is not a reflex to reach for: the first answer is a test that says which rule.
 
