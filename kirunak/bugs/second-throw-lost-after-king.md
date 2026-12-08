@@ -23,7 +23,13 @@ second King was gone, with 53 cards left of 54. To see it: replay the owner's ga
 - Without the fix the four new tests fail: the throw behind the King is never played, and the recording has three Kings of four after action 57 [command heavy-lock run: :shared:engine:jvmTest, 2026-12-07 23:32]
 - With it, detekt and the 1,159 everyday tests of shapes, engine, bot, client and room pass [command heavy-lock run: detekt and jvmTest, 2026-12-07 23:46]
 - The deep suites pass too, the bots' own twelve games counted card by card among them; the bots' baseline moved (moderate hand 6.68 to 5.91, hard moves 215.00 to 215.25, the same wins) and passes rewritten [command heavy-lock run: -Pgames.suite=deep, 2026-12-08]
-- The fix is whole but not committed: it is staged in the worktree `~/sources/vinto-second-throw`, and kirunak's size limit refused the commit, since the recording alone changes 3,076 lines and `.slapignore` does not list it [command k slap --staged]
+- A fresh review of the diff found nothing against merging it, and the branch is merged into master as 80730a05 [command git log master, 2026-12-08]
+
+## Fix written
+- A throw queued behind a King is played, not lost [commit de130d47]
+- Every move is checked to keep the same fifty-four cards [commit b9391f97]
+- The recordings' new counts, and the tool that remade the tail [commit 322703e2]
+- The CI comment counts the recordings' moves as they are [commit 88b6a15b]
 
 ## Questions
 1. May recordings be left out of a commit's size, by the line `fixtures/recordings/*.json` in `.slapignore`?
@@ -31,4 +37,4 @@ second King was gone, with 53 cards left of 54. To see it: replay the owner's ga
 2. May the recording's last 272 moves, the original engine's, be replaced by 81 of ours?
    Proposed: yes. They follow from a lost card, so no correct engine can replay them; its first 57 moves stay byte for byte, as do the other 49 games.
 3. The task, whole?
-   Proposed: goal, every card thrown in is played, and a game holds the same 54 cards after every move. AC-1 `AKingsWonCardDoesNotEatTheNextThrowTest` passes. AC-2 `EveryCardStaysInTheGameTest` finds 54 cards after every move of the fifty recordings, and `SelfPlayGateDeepTest` after every move of the bots' games. AC-3 the other everyday and deep suites and detekt pass. Edge cases: both Kings thrown by one seat; another seat's throw behind the King; a King that wins a King. Aspects: no strings and no screens; a game already in progress cannot get its lost card back, and the online room gets the fix only when its Worker is deployed. Plan: S-1 commit the staged fix in small parts on `bug/second-throw-lost-after-king`. S-2 review and merge it.
+   Proposed: goal, every card thrown in is played, and a game holds the same 54 cards after every move. AC-1 `AKingsWonCardDoesNotEatTheNextThrowTest` passes. AC-2 `EveryCardStaysInTheGameTest` finds 54 cards after every move of the fifty recordings, and `SelfPlayGateDeepTest` after every move of the bots' games. AC-3 the other everyday and deep suites and detekt pass. Edge cases: both Kings thrown by one seat; another seat's throw behind the King; a King that wins a King. Aspects: no strings and no screens; a game already in progress cannot get its lost card back, and the online room gets the fix only when its Worker is deployed. Plan: none left, the fix is merged.
