@@ -1,4 +1,4 @@
-# The parity corpus — frozen, and three times repaired
+# The parity corpus — frozen, and four times repaired
 
 50 games. Every action carries a canonical state hash, and the Kotlin engine reproduces every
 one of them, per action, in `CorpusReplayTest`.
@@ -6,8 +6,8 @@ one of them, per action, in `CorpusReplayTest`.
 **These files are frozen.** `CorpusIsFrozenTest` fails if any of them changes, and
 `MANIFEST.sha256` beside this file is what it checks against.
 
-They have been changed **three times** — on 2026-09-07, 2026-09-15 and 2026-09-20 — and all
-three are recorded below rather than in a commit message, because a reader needs to know which
+They have been changed **four times** — on 2026-09-07, 2026-09-15, 2026-09-20 and 2026-12-07 —
+and all four are recorded below rather than in a commit message, because a reader needs to know which
 of these numbers TypeScript computed and which this engine did.
 
 ---
@@ -30,6 +30,42 @@ JVM, JS and Wasm; the tournament baseline pins the bot's strength against commit
 `CorpusReplayTest` holds these fifty. What none of those can catch is a handler that was ported
 *wrong from the start*, in a way that is self-consistent. Only an implementation written from
 the rules can catch that, and there is no longer one.
+
+## The 2026-12-07 tail regeneration
+
+A player threw in two Kings and only one was played: *"I toss in two cards but played only one."*
+
+A King thrown in leaves the queue when it declares. When it rightly names an action card, that
+card is played next, and as it finished the engine took the head off the queue for it, as it does
+for every card that came *from* the queue. This one had not: the head was the next throw. It was
+dropped unplayed, and its card with it, so fifty-four cards became fifty-three. `isThrowInPlay`
+now asks whether the card just played is the head before taking it off.
+
+TypeScript did the same, and one of the fifty games shows it: in `selfplay-moderate-27.json` the
+`CONFIRM_PEEK` at action 57 finishes the card a King won, with another King waiting behind it.
+That King vanished, and the rest of the game was played without it.
+
+**What moved, exactly.** The first 57 actions of that file, and everything before them, are
+byte-for-byte what they were. The action at 57 is still legal, but the state after it is not the
+one recorded, so the tail is this engine's from there. The other 49 files are untouched.
+
+| Recording | Unchanged through action | Replaced | Written |
+| --- | --- | --- | --- |
+| `selfplay-moderate-27.json` | 56 | 272 | 81 |
+
+The corpus is **13,797 actions now, of which 13,509 are TypeScript's and 288 are this engine's**.
+It is the dearest of the tail regenerations: 272 of TypeScript's own moves went, since the fault
+came early in a long game.
+
+The tool below stops when a hash moves, because that is almost always an accident in the engine.
+Here it was the rule, so the one file was named:
+
+```sh
+./gradlew :shared:bot:jvmTest -Pgames.suite=deep --tests '*RegenerateCorpusTailsDeepTest*' -Pcorpus=write -PcorpusMoved=selfplay-moderate-27.json
+```
+
+Two tests hold the rule: `AKingsWonCardDoesNotEatTheNextThrowTest` says which one it is, and
+`EveryCardStaysInTheGameTest` counts the cards after every move of all fifty games.
 
 ## The 2026-09-20 tail regeneration
 
@@ -66,8 +102,8 @@ asterisk, and it recomputes every kept hash and refuses to write if one has move
 | `selfplay-moderate-29.json` | 281 | 19 | 21 |
 | `selfplay-moderate-45.json` | 251 | 36 | 30 |
 
-The corpus is **13,988 actions now, of which 13,781 are TypeScript's and 207 are this engine's**.
-The other 46 files are untouched.
+That made the corpus 13,988 actions, of which 13,781 were TypeScript's and 207 this engine's;
+the standing figures are 2026-12-07's, above. The other 46 files were untouched.
 
 **This one left a tool behind**, which the first two did not:
 
@@ -77,8 +113,8 @@ The other 46 files are untouched.
 ```
 
 It only ever *shortens* a recording to the last action the rules still accept and plays on from
-there with this engine's bots, and it refuses a file whose every recorded action is still legal.
-It is not a way to extend the corpus, and it is a deep test: the everyday
+there with this engine's bots, and it refuses a file whose every recorded action is still legal,
+unless that file is named because a rule moved it (`-PcorpusMoved`, 2026-12-07 above). It is not a way to extend the corpus, and it is a deep test: the everyday
 `jvmTest` leaves it out, and it writes nothing without `-Pcorpus=write`.
 
 The rule the four tails now follow is held by a test that says which rule it is:
@@ -125,8 +161,8 @@ The other 44 files are untouched.
 | `selfplay-moderate-45.json` | action 252 | 19 | 35 |
 
 That made the corpus 13,991 actions, of which 13,785 were TypeScript's and 206 this engine's.
-Four of these six were retailed again on 2026-09-20, above, so the standing figures are the ones
-there; the 206 are named here rather than scattered. Read a tail in one of those six files as you
+Four of these six were retailed again on 2026-09-20, above, and the standing figures are
+2026-12-07's; the 206 are named here rather than scattered. Read a tail in one of those six files as you
 would read anything in `fixtures/kotlin-recordings/`: a regression gate, not evidence. The
 pre-regeneration files are in git history, and the diff in each is a single contiguous block
 starting at that call's hash.
@@ -193,8 +229,8 @@ Two possibilities, and they need opposite responses:
 - **An accident.** Almost always. Fix the engine; the corpus is the thing that was right.
 - **A deliberate rules change**, where the new behaviour is correct and the old recordings
   describe the old rules. Then the corpus genuinely cannot be satisfied. Regenerating is not
-  the reflex — it was done once, above, and it cost the cross-implementation proof for one
-  channel permanently. Prefer narrowing what the gate replays, or replaying under the recorded
+  the reflex — each time it was done, above, it cost some of the cross-implementation proof
+  permanently. Prefer narrowing what the gate replays, or replaying under the recorded
   rule, and if you do regenerate, say so here with what moved and what did not. A silent
   rewrite converts a cross-implementation proof into a self-check and leaves every test green,
   which is why `CorpusIsFrozenTest` exists to make it loud.

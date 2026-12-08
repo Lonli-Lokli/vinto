@@ -8,6 +8,7 @@ import game.vinto.engine.PublicReveal
 import game.vinto.engine.clearTossInReadyList
 import game.vinto.engine.getAutomaticallyReadyPlayers
 import game.vinto.engine.getTargetTypeFromRank
+import game.vinto.engine.isThrowInPlay
 import game.vinto.engine.shiftDeclarationsAfterRemoval
 import game.vinto.engine.shiftSeenCardsAfterRemoval
 import game.vinto.shapes.ActionPhase
@@ -42,6 +43,10 @@ fun handleDeclareKingAction(state: MutableGameState, action: GameAction.DeclareK
 
     // Mid-queue, the King must land beneath the top card so an unplayed action stays on top.
     val isTossInPhase = state.activeTossIn?.queuedActions?.isNotEmpty() == true
+
+    // A King thrown in has had its turn at the head of the queue. One that another King won was
+    // never in it, and the throw waiting there is somebody's to play yet.
+    if (isThrowInPlay(state, pending.card)) state.activeTossIn?.queuedActions?.removeAt(0)
 
     val discardedKing = pending.card.copy().also { it.played = true }
     if (isTossInPhase) {
@@ -171,13 +176,6 @@ private fun setupKingTossIn(
 
     for (rank in kingRanks) {
         if (!tossIn.ranks.contains(rank)) tossIn.ranks.add(rank)
-    }
-
-    // This King came off the queue, so take it off.
-    tossIn.queuedActions.firstOrNull()?.let { first ->
-        if (first.rank == Rank.KING && first.playerId == playerId) {
-            tossIn.queuedActions.removeAt(0)
-        }
     }
 
     clearTossInReadyList(state)

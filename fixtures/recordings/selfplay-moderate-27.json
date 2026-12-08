@@ -1010,7 +1010,29 @@
           "playerId": "bot-1"
         }
       },
-      "stateHash": "e1b075b6f65695149b1391569a35f9739787db5c71a4b2b6fcc56a22ff0011f9"
+      "stateHash": "585c13a629725147da8aba4b54a65cd6533d9eeed869becb77567ca16a3c2ab6"
+    },
+    {
+      "action": {
+        "type": "SELECT_ACTION_TARGET",
+        "payload": {
+          "rank": "Any",
+          "playerId": "bot-2",
+          "targetPlayerId": "bot-2",
+          "position": 0
+        }
+      },
+      "stateHash": "01644a96c7502fe089ea086dab0a729f6e04553aa568393863a2e9e9c1b2cddf"
+    },
+    {
+      "action": {
+        "type": "DECLARE_KING_ACTION",
+        "payload": {
+          "playerId": "bot-2",
+          "declaredRank": "6"
+        }
+      },
+      "stateHash": "61d11983eb7e0a39a662a5632ce28cde9e0b92162eeb33821d5b3bb28eb72f9b"
     },
     {
       "action": {
@@ -1019,7 +1041,7 @@
           "playerId": "human-1"
         }
       },
-      "stateHash": "c72a90cc278387aa686054c5bb0dfb14ce85aa66327ba55b163407bfcfe6f4c5"
+      "stateHash": "4d7516f0fdd932d6a5579e5f35b3cf9a25e77e18fba69f380e12e92cc783bf79"
     },
     {
       "action": {
@@ -1028,7 +1050,7 @@
           "playerId": "bot-1"
         }
       },
-      "stateHash": "b9b0b98a8f8407416f760c98846c64d921e0a95022047605b242d2247df50c84"
+      "stateHash": "b98798ad4cdf0c04efd063fd412a8091344ce58664957a04a1c9cc7b9ab3620c"
     },
     {
       "action": {
@@ -1037,7 +1059,7 @@
           "playerId": "bot-2"
         }
       },
-      "stateHash": "8d95f23ecf52d0b5195d36b9d92583418eb731175cf94146176d5dbd1bf3d984"
+      "stateHash": "0e75867ddb34b1ec3574d823474539118639be4e1e4e7361a99be31a3b0b45fb"
     },
     {
       "action": {
@@ -1049,7 +1071,7 @@
           ]
         }
       },
-      "stateHash": "972ed7584e40498e3d5e0b593da51a707050a0a6d1b1ae9437deaee61105f6f9"
+      "stateHash": "09794b7881a92a65bc3cf165798db6a8065f7a0d05e852d8d0a2e060484b0b86"
     },
     {
       "action": {
@@ -1058,16 +1080,7 @@
           "playerId": "bot-3"
         }
       },
-      "stateHash": "b3b3cac8e9380a05fe6dfaa0d8e41a9ba619f2f747e1245687a9d910d10c0202"
-    },
-    {
-      "action": {
-        "type": "USE_CARD_ACTION",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "9bae26b21311a11aa00027dc6752811a4b3288d80e48e920413d33ce48b123b9"
+      "stateHash": "65b651842d6bb1e82c8bab0ad1aabf510a4a91f87e3bf1fbbf74984e2770a538"
     },
     {
       "action": {
@@ -1076,10 +1089,10 @@
           "rank": "Any",
           "playerId": "bot-3",
           "targetPlayerId": "bot-3",
-          "position": 3
+          "position": 2
         }
       },
-      "stateHash": "78944b95886d673ae1c18cf57d4fc25caee4badb970f7bbde347452356445063"
+      "stateHash": "d2026106e7d672b8d581c4256eb7a92fe83f6d9350cd4d5aaa0719ebe9a5b568"
     },
     {
       "action": {
@@ -1088,7 +1101,7 @@
           "playerId": "bot-3"
         }
       },
-      "stateHash": "8b74b02beef93890ab290cb16fb669e9c74bbb797958666f12dc4072b9bc41f3"
+      "stateHash": "af01e03adafed129386e9ba40310ad2719158fa711a420ccd87f2d0adb0605ff"
     },
     {
       "action": {
@@ -1097,7 +1110,7 @@
           "playerId": "human-1"
         }
       },
-      "stateHash": "3db7b75cb20aaed26e1805603235a63ed4bb087f631d62128fe14b3bf6f77636"
+      "stateHash": "829e6f35b81087f45d4e8c14eefa72efd93d80fc26f7f5d59c23938a984f4f92"
     },
     {
       "action": {
@@ -1106,7 +1119,7 @@
           "playerId": "bot-1"
         }
       },
-      "stateHash": "be493511f9f5efbd5701cfa3fd4663586d8c3f0cba71fa940fdf3a630ced2493"
+      "stateHash": "dea04bd18c6124fd27225bd50b2198b207fd92a4d71a226ee2df2c340c810f5b"
     },
     {
       "action": {
@@ -1115,7 +1128,7 @@
           "playerId": "bot-2"
         }
       },
-      "stateHash": "bdc57451d5366dc31e869bbe235282a97520d7dd3d5d9108e69682b7f908c0d1"
+      "stateHash": "5362c6748b65e5a854bc50dc4b395ffeac055e224b355e1a1c8a558e7baf64d2"
     },
     {
       "action": {
@@ -1124,7 +1137,7 @@
           "playerId": "bot-3"
         }
       },
-      "stateHash": "8a2186bf73676c1cb783259e6cc63e6b57540613942c6c1ec67c8afa3744d510"
+      "stateHash": "8bd9f4ff3a3e8eb2a906a770563a646b696d1a77a414a2f739049e10f322d050"
     },
     {
       "action": {
@@ -1133,7 +1146,7 @@
           "playerId": "bot-1"
         }
       },
-      "stateHash": "f13df90084d13bde60954e2b77e66800cb69855a2bb799d9eef3bf2ad41a99c7"
+      "stateHash": "d28d068f660347737d734d47503e542b21888f754de701fb6bb5420e9af51e6a"
     },
     {
       "action": {
@@ -1142,7 +1155,7 @@
           "playerId": "bot-1"
         }
       },
-      "stateHash": "1ad6ddd3b55313c49901a4e0aeca22045c420aa80991a87367ad42783fb9c67f"
+      "stateHash": "90f72ee6396f1a7efa930a2ba1c53b7cb7f6329f2fe0b0035475e46907076e9a"
     },
     {
       "action": {
@@ -1151,7 +1164,7 @@
           "playerId": "human-1"
         }
       },
-      "stateHash": "d9151de985e7bfba80493bdfeb32ff8c3f96700d3b0af4c0a2d5dc290550c8a5"
+      "stateHash": "dd6881197fe1d04ae4aa2d3e524524d7d5f7dd281e3f017fb82d19a5210ababc"
     },
     {
       "action": {
@@ -1163,7 +1176,7 @@
           ]
         }
       },
-      "stateHash": "02a8b4023efa7307e45afff302e4d618fa86c5dabdf6f479543cd4f1024cc058"
+      "stateHash": "2e0c74ccc6b21ca100c3eab36fc02399b6fa201423df4e377fe09740e70c9fde"
     },
     {
       "action": {
@@ -1172,7 +1185,7 @@
           "playerId": "bot-1"
         }
       },
-      "stateHash": "39920d30af7a0cccef7e4cc228514fbff1a2aa6299ae0eff08bdf773065b7f1f"
+      "stateHash": "693dbda4348af5fcdc278f460745b6f67495d2d03952f2e3f89399f56810da19"
     },
     {
       "action": {
@@ -1181,7 +1194,7 @@
           "playerId": "bot-2"
         }
       },
-      "stateHash": "5c38e4ad05d2778bf6a258ae052323018ddf68eb1c322c66eb54e73e009e9f17"
+      "stateHash": "9708b7e0e690142922853576cdbf7b2d200bd3172619d5005e25dfb21fac4a1c"
     },
     {
       "action": {
@@ -1193,7 +1206,7 @@
           ]
         }
       },
-      "stateHash": "78671bd809895cc663a292668f55e161748f3ec2d542c317fa6cb8ce9e30a608"
+      "stateHash": "e3f5085a9148a0e995d519dc1c2b71edda6e2ea6e1b3dba830659e12d1dad1a5"
     },
     {
       "action": {
@@ -1202,7 +1215,7 @@
           "playerId": "bot-3"
         }
       },
-      "stateHash": "a88cdd4c0b2344e53e6594493830516f92c730b4a758029e961ce67e93264b95"
+      "stateHash": "442a1b4a8f2be9d7103f543ec60361dd4b332f0e328e9c45155e01bab86d5560"
     },
     {
       "action": {
@@ -1211,7 +1224,7 @@
           "playerId": "bot-2"
         }
       },
-      "stateHash": "214030be612d800f7a3fe8569915e11e81e9f50fd79619eb27caf63f4b04528d"
+      "stateHash": "19f189b865994ebc14a63e23f6212ed086a3dd26b2b5f7fad55893731ccc716b"
     },
     {
       "action": {
@@ -1221,7 +1234,7 @@
           "position": 1
         }
       },
-      "stateHash": "bb944d1d106f734c245d38ee8d371d0aea313d6f767e4215443644f8e1218f4b"
+      "stateHash": "63434c4686bbc4bb48bf46f72969b5e7a5e48d056981bfea6a30f3d2f24cb5ab"
     },
     {
       "action": {
@@ -1230,7 +1243,19 @@
           "playerId": "human-1"
         }
       },
-      "stateHash": "1ec561fd428ca3a903b57fb1d14dbdaf2a65800582b5eda6ae39570fa40d7dd3"
+      "stateHash": "29a73811bb3d6e4893c4d4f9dd964dc12b3fcdc6c4943836e1c58c1147932e30"
+    },
+    {
+      "action": {
+        "type": "PARTICIPATE_IN_TOSS_IN",
+        "payload": {
+          "playerId": "bot-1",
+          "positions": [
+            1
+          ]
+        }
+      },
+      "stateHash": "e60a0ce5ba2329ddc1a4253d70bc4e72f673e8670a3b9abd4750bc9fd58281ed"
     },
     {
       "action": {
@@ -1239,7 +1264,7 @@
           "playerId": "bot-1"
         }
       },
-      "stateHash": "9132362c0aada22128b47e068b11798b6249b512fe19b10fc78384cf729fb40f"
+      "stateHash": "17646b0297cef826c063ce214f2b08a1a5e9796a62a184a49585c7ba46c40fab"
     },
     {
       "action": {
@@ -1248,7 +1273,7 @@
           "playerId": "bot-2"
         }
       },
-      "stateHash": "e7e43a374d6155e7f44874231ac3cd4ceeb40a58839796403a5064df5b884ca9"
+      "stateHash": "63a542b3956b89295181040b544875bba77989fc3342f9e6e699217033248860"
     },
     {
       "action": {
@@ -1257,7 +1282,7 @@
           "playerId": "bot-3"
         }
       },
-      "stateHash": "87591f07cbe12b9e9644903edc7b1a503a28714d8a5646ebfd9c55644d8326ad"
+      "stateHash": "1ff7c41d46e2abb887bff85f4e67cda005f007e553804139f6efee0ff47e7e6a"
     },
     {
       "action": {
@@ -1266,7 +1291,7 @@
           "playerId": "bot-3"
         }
       },
-      "stateHash": "fcc4fea022a975a388e8ca148915fbf9a26e9bd283e4b230042891b362c86568"
+      "stateHash": "8b6ce26309b4751db3409c2ade1131e229ac6c9b2e49982499a9cd4cc80b8be3"
     },
     {
       "action": {
@@ -1275,7 +1300,7 @@
           "playerId": "bot-3"
         }
       },
-      "stateHash": "db2179364c821523f4c98c0141dfa01c1c332830fc14e58816d26b1773579c80"
+      "stateHash": "059c45ad03d64c2cba688a37cb0ebdd2be4c1ea45cd776318ce9717c8bf35e00"
     },
     {
       "action": {
@@ -1287,7 +1312,7 @@
           "position": 2
         }
       },
-      "stateHash": "94c59afed62e7a5824bd8805c9be53bf68e2ec6072268a5143fa8b59d036ad12"
+      "stateHash": "c316eb2acdff8a1196474c4f9a6e5b7f49b552dbdc0da59e3a25164b853f7072"
     },
     {
       "action": {
@@ -1295,11 +1320,11 @@
         "payload": {
           "rank": "Any",
           "playerId": "bot-3",
-          "targetPlayerId": "bot-2",
-          "position": 1
+          "targetPlayerId": "human-1",
+          "position": 2
         }
       },
-      "stateHash": "3625dc5392d8345d701c4285e650b49c10469e6def51a32191da587c0067a303"
+      "stateHash": "8a8c7e3bd60a32eb1da092690a3a9352cd57c62c635eaf3d372a187aa511bd8a"
     },
     {
       "action": {
@@ -1308,7 +1333,7 @@
           "playerId": "bot-3"
         }
       },
-      "stateHash": "6f0464fc06f77bf84fe4286eedc1a957e9218b412f041a1450a216de561724b2"
+      "stateHash": "1d01115dbd04ba4ae41c31f5246b1d1017bde7925a225fff9f017c98e16ab46f"
     },
     {
       "action": {
@@ -1317,7 +1342,7 @@
           "playerId": "human-1"
         }
       },
-      "stateHash": "09016ac744ffb7bb2b8e8012c4cd279ac726d14d6b8300d7040ec9c6d70aa671"
+      "stateHash": "4546f2312a5985732af4f60f758abfd44c2abc930fd23093098ea2df6ef9807f"
     },
     {
       "action": {
@@ -1326,7 +1351,7 @@
           "playerId": "bot-1"
         }
       },
-      "stateHash": "a456b8b93a10c851b4a1dfb1214834405d54f7e78516e9c8001d2be9f351f254"
+      "stateHash": "f657ab7304ec31aea2a3ff15f0ef6b9cb8183d502c86d6209482b7068d88e8b4"
     },
     {
       "action": {
@@ -1335,7 +1360,7 @@
           "playerId": "bot-2"
         }
       },
-      "stateHash": "3490aa034661cbe4f53cafe5fdaf4f997f4b404b78b2a0df2043bcdfd3f248b7"
+      "stateHash": "6f483568abd40cfc59a79038e62dea97a6e02c6921ba86cc14610c197e16b7c9"
     },
     {
       "action": {
@@ -1344,7 +1369,7 @@
           "playerId": "bot-3"
         }
       },
-      "stateHash": "73574b26b49d37043eca6bccbd388091d263279f122de3f0d4b493fe9787b8d2"
+      "stateHash": "e91619ac4df1bd99c40b7a3f1db052f7313a7fe357e9d94166a431e841b71c70"
     },
     {
       "action": {
@@ -1353,7 +1378,7 @@
           "playerId": "human-1"
         }
       },
-      "stateHash": "6eae12a5fbfb21c4f17a547b166b5a14d459217636af1f8aed55a97e410688b1"
+      "stateHash": "c92ca602a7c53f13574fc93a523cabc8322dc75f717f3013dc88c4e45c98e20c"
     },
     {
       "action": {
@@ -1362,7 +1387,7 @@
           "playerId": "human-1"
         }
       },
-      "stateHash": "26e01c560e3b897b2cf5f3d6001b4f414f5209879459118d4f68052c0001098a"
+      "stateHash": "f47dcd6e58ea06d61ebc263b2b534a103d2690ad9cf65f7526a779ded1614850"
     },
     {
       "action": {
@@ -1371,10 +1396,10 @@
           "rank": "Any",
           "playerId": "human-1",
           "targetPlayerId": "bot-3",
-          "position": 2
+          "position": 1
         }
       },
-      "stateHash": "c446fe56cdb4f053a754881633f4500c29ca259c59edb4a3480f95ef7b29ef4d"
+      "stateHash": "815555db27d3464b28513b5f3563253297f2bf48c824ea6024a51d119518081b"
     },
     {
       "action": {
@@ -1383,7 +1408,7 @@
           "playerId": "human-1"
         }
       },
-      "stateHash": "a9519cde7ab20f9749c4cad994d47f1b6100d654fc36aedd5ecf2b0d92f8e947"
+      "stateHash": "f1a93fdf8e11956913c79a650a2520d183471ac1d902f8b5fb25b322832b1187"
     },
     {
       "action": {
@@ -1392,7 +1417,7 @@
           "playerId": "human-1"
         }
       },
-      "stateHash": "aa35a655a73743ccdc02683c6b9b1899e696295280a126ab4e74916518dc40bc"
+      "stateHash": "8732f7a5875cb31b17721eec6c67d0eb0a08a33be8578d2d86b67ff2a11860e9"
     },
     {
       "action": {
@@ -1401,7 +1426,7 @@
           "playerId": "bot-1"
         }
       },
-      "stateHash": "9f116e2f76e21dac9648f010907f4d5c8701a0621d25c00faa12efae746d40da"
+      "stateHash": "dad458f64d2267125bd8b68df4f0b3d41a02c4bd980bcd871ad1c5f8fa12b90d"
     },
     {
       "action": {
@@ -1410,7 +1435,7 @@
           "playerId": "bot-2"
         }
       },
-      "stateHash": "b4b6a9368e541d2abccef6b49a9179da88b9cc1d70d93469a70a47443379fe8c"
+      "stateHash": "5702b43e7f09e0026b32474a0dd225b2af9a8dbc91ed22015dbaf9328c6a0ab7"
     },
     {
       "action": {
@@ -1419,7 +1444,7 @@
           "playerId": "bot-3"
         }
       },
-      "stateHash": "75febebd3aabe906cd3b811e8f39e1988df145a43acb43cdf344e6f8bd454837"
+      "stateHash": "7ef296b6f9d513fc8966489cf854cf02b977c588280a719ad66f6e993044161a"
     },
     {
       "action": {
@@ -1428,279 +1453,7 @@
           "playerId": "bot-1"
         }
       },
-      "stateHash": "e9c795201e9adb6c8de69896be055ac3b9a50ddb528e01b9637e51bb71c9b6f1"
-    },
-    {
-      "action": {
-        "type": "USE_CARD_ACTION",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "66af80cb12aa1d3aaf108873b487b1ef23375cb131be9e820d6ab17921ea5093"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "bot-1",
-          "targetPlayerId": "bot-1",
-          "position": 0
-        }
-      },
-      "stateHash": "d3620ce2a0ba6b42312843e483f00da5122fdc1fafd2f90ad872d0c44e4ec72a"
-    },
-    {
-      "action": {
-        "type": "CONFIRM_PEEK",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "7cf089da9cf3476cebc206865c87cfe0647da7fc5868f035018821f0f5e6dc22"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "ca71a8230cc591e08065ada319906c7a3ee9af4a299e22ea5597076dd23b22f6"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "7bae0a43c5ba1e5ccca97857362c7c8968225efc1fd2244be04af3e1bcabde57"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "01046b347f6c0aff327a125754a8995931621a176b52140352d1fb7ef15a9ff9"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "0612fb9161349abc1e8849715d16be66853e564831c4c0c78646e895be6f4288"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "f704b99daba6249823f919537b32655975d0a7d100ca05b8d1c59ea812c89449"
-    },
-    {
-      "action": {
-        "type": "SWAP_CARD",
-        "payload": {
-          "playerId": "bot-2",
-          "position": 0
-        }
-      },
-      "stateHash": "9168470f72273cf4d55995c34c8bf04abfacfcf046a07298c48cb02a0428e485"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "9b65571b0525c2e1fa396217b0095dbbdef294f3a3448aea1f38e6984f9f7b85"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "8cba21c09a00c180f6a0ba4e02e7deb4cbfedc656f0cea9188c973d5b480c6bc"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "54a30785292b93e08efd97049fe4f9c51fcc32970fa7b61d3542f1c21eef0c02"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "e31d28f592025ccbe2ff708e7e806447fa0a307057e16b9679f5a4196485a790"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "6366ac93a340dcdbc4e8ae8a8d742894d3cfbd560c651dc46134b9c2dc082605"
-    },
-    {
-      "action": {
-        "type": "USE_CARD_ACTION",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "db737be9e394e2153281cd7828150b0ad9d1df888c9f26629aaad4c0e1d14cc4"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "bot-3",
-          "targetPlayerId": "bot-3",
-          "position": 1
-        }
-      },
-      "stateHash": "12e89c3dd803c7f6b34bbd5ddd6805519d45adddf2b16e1a73a4cf39d25662fa"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "bot-3",
-          "targetPlayerId": "bot-2",
-          "position": 1
-        }
-      },
-      "stateHash": "b4df2bcd2957a6c65e997676da6c4ebe254ec7bbd7fd859c906d66ea8bd166be"
-    },
-    {
-      "action": {
-        "type": "SKIP_QUEEN_SWAP",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "ab20ec8b603f95c718d11ff7df6788b95db7ffcef28b36cb1282274755161179"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "4a54ba3a4a597a2990788aa28fc6a4f24ee6fb474188bfb5e054a11016771092"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "49edca82c39863242e87dcd28ef71a18a9cc938b57d3ca62cebbcbfed41548d4"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "e6ef776694ad7ab6f7225909515d138d7727a26a569abd92f3be27686fae463e"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "59a0459a0d5c7fae3f8efd659adbf338a0e3eef7761cc0078af0b8bd8a5fd8d5"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "b52b584366fceba229ddac9d5e8fb276f7627115cfa7e22876226b295b3a6744"
-    },
-    {
-      "action": {
-        "type": "SWAP_CARD",
-        "payload": {
-          "playerId": "human-1",
-          "position": 1
-        }
-      },
-      "stateHash": "0b5e46fc48515fad22a82730f6bd6d1f2734077646b040af0ace7c9186b7d223"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "94dcd45ba1be23882f2b4ca823d24fc37fbedf3614a132b6b590cd4b86efce41"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "ddf2cf9386aa59367447d6d41228a05db0123a05412cb16b83ab5477b4f28eaa"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "8fb1870a2884da35c89e6bd585572afbb37fde75ae4cf9f4b1464359fab26ef6"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "f3bb6d7b07204003614f480f624c69fc1316bc79215679142ebf03002fcdd498"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "8b850ad82eac1aefc3031376c982b87f8b2172532a3806b789e067519057e88c"
+      "stateHash": "798868d0592025bb14af08efccdc2e9073ef817a98d45c2c08ba1d758c4de1b9"
     },
     {
       "action": {
@@ -1709,7 +1462,7 @@
           "playerId": "bot-1"
         }
       },
-      "stateHash": "f9fbd5ba653b5d00738340201ff10e803efe56d9b78949d64a2ea1cbb0ddee65"
+      "stateHash": "9e90519be62996459449bc992954ec2d4f5b7ac8f39f7fccbbd2d63a361c4ec4"
     },
     {
       "action": {
@@ -1718,1783 +1471,274 @@
           "playerId": "human-1"
         }
       },
-      "stateHash": "42e5d52884d13edb35a1c9aa43faebada732ee9ac1723f0f87252385b7d0da86"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "d7dad8403c35940479ab18d71e6c680c73006294e0309c9de885d96b504b8536"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "98a5de7a6325cd29588e56da5542a966ca25b2d5ad07fe47c2dfcdd008196b94"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "bd4931ef5572848aaeafff5100fb5e9de044254e8d61d7d4837d50162bddeca2"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "e0f8ca6dfa651e81b3ccf73317b0e73eee6b2acb446764c6e00deee00d7aee6d"
-    },
-    {
-      "action": {
-        "type": "USE_CARD_ACTION",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "5fd89df2888a4b69bc6d5488daddb8cbc6be4048d088ae43989e8549a1be4d25"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "bot-2",
-          "targetPlayerId": "human-1",
-          "position": 0
-        }
-      },
-      "stateHash": "467f07ce48e906bca800e48728503d06720161fd4549cb2dfadf62fbb8a7539e"
-    },
-    {
-      "action": {
-        "type": "CONFIRM_PEEK",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "d8868a36bf3da8a005b005fd4a9631c69e618734f3ef8190e972e349547cd82f"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "a8687c876740b87878a4a2c087b89e993acfdc18e42006976684bf6f6ad1b4a5"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "f266d79564f206b191896aca68e5afc5ebf6bc271e933c35777079d27c08b5cd"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "0d9d89551696c5c39916ea2459f3f16daa2b405f10ed94f8b845f4e3ef12b064"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "c83881626601927c594c2b21c9f49edf12846b36da701cfcd732366a925b1dd7"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "b264e86f259810100adc69f93d4298923d29050ee325cc20ca20682448bc0567"
-    },
-    {
-      "action": {
-        "type": "USE_CARD_ACTION",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "efe8798acb52d6ca15d3d7aafbcb2cd7d94bb35c2cde63537df380e1543474d7"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "bot-3",
-          "targetPlayerId": "bot-3",
-          "position": 1
-        }
-      },
-      "stateHash": "199eeb886bb23eb122c63b155d1ef792fb152917329fba0ddef5d43989533779"
-    },
-    {
-      "action": {
-        "type": "CONFIRM_PEEK",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "b00caca460d5cb1acecfeaf6f9af100212f9883c67d1a2e8287ac10d9c20938c"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "61d9b678fe64177e49b590a49c298ad1c4e19b2c9bdfedee8aa41add5f41e4c7"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "eb87077b3f246d1cef43e0b00f7365ce998f46c2122b14eb8f58f0304fef7ab9"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "b25cf9ea3bdeaba51b7e031eb7084400a41bc77bb35c0f2037b22359b2283433"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "b14224b14ae53cf997abfa0232300c69ce72ff6e5ec3fbc274a20ff67924eb1e"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "f03a13d8fedc6a7facba24d0789ac1b96a5374e8e368ad2431daf411ccaa4e65"
-    },
-    {
-      "action": {
-        "type": "USE_CARD_ACTION",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "91b96e37b4a1689df04e194f263bc1bae4cae86ad9561a089ca9c56acb6f79c5"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "human-1",
-          "targetPlayerId": "human-1",
-          "position": 3
-        }
-      },
-      "stateHash": "c866912372e7d7d41892f0b6e8d0765ac73290512aff0ff403820fcf4e572507"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "human-1",
-          "targetPlayerId": "bot-1",
-          "position": 0
-        }
-      },
-      "stateHash": "d9bf4462d10448d16cf823eb6b1d4dc1ff7f32eacc56ec18805763aa29354b35"
-    },
-    {
-      "action": {
-        "type": "EXECUTE_JACK_SWAP",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "83b68cb6bacd322229bff866ba1d70d6d32929b02a08902b14e03e3c1cdac760"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "cf2cd3f8b587dea98c292b116cf3e5d04bdcb19bcb3911cb12a5b9ecfd91e663"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "e1085da61846ff4bf2ed499c734c2af05775974489fea0034bd5e2a40ab263e4"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "d2da0c3fac1ffac6cd83f0e82ee5df7d5df33d75a95d7d4716f66e22e81e8912"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "392d92cabb33bd3a7faee35e6f2c87e6723031db984af2333a4e149b1d04e74d"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "793421d8fe33c45d7d5308dc5218a3297825f121f80e8d169501f2a5cf1ef1f9"
-    },
-    {
-      "action": {
-        "type": "DISCARD_CARD",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "c592e1e5d98111bc0526f2f48e3b5c20889ba9c93688359ce4c78236eaac2162"
-    },
-    {
-      "action": {
-        "type": "PARTICIPATE_IN_TOSS_IN",
-        "payload": {
-          "playerId": "human-1",
-          "positions": [
-            1
-          ]
-        }
-      },
-      "stateHash": "23af1387fe2f2750ac2d6fbf782d9352701621533950a8dd79b44f80279e1986"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "1dcef6cc3ba9b2dd47a8489fb9daf3ec8bf5eeebd2051220bb3788b52a81bef2"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "01c5a2a8225d86d0f0225a150548ffa112df48b0726009a836b268b349f688be"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "943ddff8abbcab736186b11255e87082a388d65af38eb02172c800eef3cafda2"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "90e61b7278ba7407b93f96f8c69dcdc5dca20296f5efd7bd96573689e86750e2"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "8d4fbf994ac9f951ed7edf7f764d04a7f8a263aaad58754abf6cf99c38a2cb9f"
-    },
-    {
-      "action": {
-        "type": "USE_CARD_ACTION",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "37a62456c36d9f042523f0cbfa7cb529e65af8688353048f6e0ca709b73b9d6e"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "bot-2",
-          "targetPlayerId": "bot-2",
-          "position": 1
-        }
-      },
-      "stateHash": "f01881835524da7f9b8dfe639da6e4515160cc5cdbd36929e10a7be198b60bea"
-    },
-    {
-      "action": {
-        "type": "CONFIRM_PEEK",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "ed347d676b38a6448dceac3b677014cef0566a4b9e3fc5e1e15225b37e33afa7"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "37b029035576cd1e4cb3b2d5f07c814d351a203b94960f2abc51f1ee364647f4"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "4daac345e582d2638f58c2822c78f9288238f19533b5b83d8905d4c3a79fef23"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "f37134264e39bd2150ba0bed1db2108ed73f039535706ab4e486d8ae9cfdce4b"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "9e2f0320b907bb96159ab7f10ec3159369de1ef03901e92767b9a966e2921507"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "5c7dee1a45fddf49756f840b947c2cc2c8e8bc7819eb39446e03e2e4ec6b6edd"
-    },
-    {
-      "action": {
-        "type": "USE_CARD_ACTION",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "d09df8b59cfe77661ae170a07ffbf06429e6eec3774beea72e8cac85472d26d1"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "bot-3",
-          "targetPlayerId": "bot-1",
-          "position": 0
-        }
-      },
-      "stateHash": "dafb11ddc3b026246e8bba254955dfcfb3892ec923280bb0798391ff249d52ff"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "ae347c824d23cc3613a6c8b6d24bbc315c44d54742f5b75a2519e03775b0024b"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "5eaa70b49b572ee1bf23a72ca391b6c50c80e8a2caa24421d558a2764912105d"
-    },
-    {
-      "action": {
-        "type": "PARTICIPATE_IN_TOSS_IN",
-        "payload": {
-          "playerId": "bot-2",
-          "positions": [
-            1
-          ]
-        }
-      },
-      "stateHash": "3ffa18abbdf3a900fbdf8597e6aa7e374416782c44855d60244579b468ee4e62"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "1eee1b7bc2a0323094cc86eb397394b7bbfc4ac5686f01824222fc557b730947"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "248b9f2bd5248db80076fecdb7fb5ff38829557c63322588458683f38e4ee524"
-    },
-    {
-      "action": {
-        "type": "CONFIRM_PEEK",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "4f4720adad55b71c3f9ebdf813fef3ebae46057ab0f071d29fd167d8192ad884"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "12a1a94b41caea64c40ac3a405d1d4121165b50c7c18090c25236384f5cd627e"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "637e08a9b75267d30ebe4183eec9823ad8c1eab6d05192efb2021c379e5851f9"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "7f491b7d5d7000de462075e530f744837374cc9a4b6c1407e9ab00c00e713b0b"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "14e47ea11cc4abe2bf02aaf4e608b3cd09c8751323a94d657573a174f91fb9e1"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "d61e7567e8c217ae7c7e93b1ab5df2ac70ca85804ab42fbbf13b3d01d00c81e0"
-    },
-    {
-      "action": {
-        "type": "USE_CARD_ACTION",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "a574c112c57f597878eae2b7849c27bc867d57431de5e439845e50eb58785664"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "human-1",
-          "targetPlayerId": "human-1",
-          "position": 1
-        }
-      },
-      "stateHash": "af746c84d5cccb5187043152776a73587d6530a40f954d3481070a7cb2ab12e7"
-    },
-    {
-      "action": {
-        "type": "CONFIRM_PEEK",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "4d0fa47688e193b919bf4708efe135b44877617041ac94232bcdd11948eeaf28"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "801bc3a3544fca44666f91f6f38ada0c8e18aa0a189ff082b79baaac98d1a685"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "72b9a2656a14de33523813887233ab3bd08da4df9ef2c86904460185a6f84939"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "0aabd0b4cd2e08a3554710c4b5b61f4a9838d5c5863bb22266b74d93632ad4a6"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "869f073aeedd86042e0e83a824d1f0e155690b09acad90c4c848ee6df6d95611"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "c96faa76f2da79240a829f446188c00924a642b91d4bab90cacc995a74a6fd85"
-    },
-    {
-      "action": {
-        "type": "USE_CARD_ACTION",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "5859a48714adae592e6fd9668578b67302f2739baafb61d3a876b9b2341171b0"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "bot-1",
-          "targetPlayerId": "human-1",
-          "position": 0
-        }
-      },
-      "stateHash": "4d0d9a4ab5c56d140e66b82b921b0386e9fc8aa52c5d8f1febec4b8735baea81"
-    },
-    {
-      "action": {
-        "type": "CONFIRM_PEEK",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "6e74ce412f786dcaf25d8d42fffab47f89e2a56bdfcfb892c40635a0323b7dfc"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "aa69b78a337a97b3e0bcb52914ae898cd53d83c858b23efe9fa4c68a8827df23"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "36ee8d903c8cb16685025c1d07d002a9c62f2e92aab0573ac240ada7ae82f9a7"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "5535c5b0411f3737745966027d0b2f09362a763247d44676b2cb385999036289"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "ca83275e076b234a52e7e59c77eb044f13363ff9c7e8e95f4aff114acb9a95af"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "d9779bdf314539b025ccc8526d3a515133409643bad8afe0642e911072cfc730"
-    },
-    {
-      "action": {
-        "type": "SWAP_CARD",
-        "payload": {
-          "playerId": "bot-2",
-          "position": 0
-        }
-      },
-      "stateHash": "76ee2db08481f6c9d573385842ba38a3a8421b27357e2ca1a34964f0ef661544"
-    },
-    {
-      "action": {
-        "type": "PARTICIPATE_IN_TOSS_IN",
-        "payload": {
-          "playerId": "human-1",
-          "positions": [
-            0
-          ]
-        }
-      },
-      "stateHash": "2710d0235e4546cc3ca46983259d50cd3d04c4366fbe8c6e84d2100d4036501c"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "06329275c9fb7837ed056f1ba2bba66a5c9e4969c3915013b71c729e4b504975"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "f2aeca0c8a8a52e6d252e8a128a49c368e0497cd730b533bb7a5fcd3bbad6918"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "a4d02f6f9a91ac8e4ea2055e93d5b0db733f6607ec56ccd04e0ab6b6c08b50ca"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "9a2d7a0e4f8940fdec2b72b5f43548c9086f43f2cce37ab8bfb79e2fca2a836f"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "d756feb1bc2359c5db1afb0726eb68c6f8e5e1098827119a8e085441cbbe8157"
-    },
-    {
-      "action": {
-        "type": "USE_CARD_ACTION",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "2408bdb39dbb51f6dbe0adf1de5e55bc74be070476d6d98ac5bf1fa4a82db5c3"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "bot-3",
-          "targetPlayerId": "human-1",
-          "position": 0
-        }
-      },
-      "stateHash": "c3d90a174fcd673d62f17c3d68a1901fb98c839442c4fc64a8fc432ef14a2764"
-    },
-    {
-      "action": {
-        "type": "CONFIRM_PEEK",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "5d8d09f37ba767e0231cc614006619bfdb19c3d46a5dfc2366d78c78c12e8a8b"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "febe73c8c4524cf3b3aaf6ca68d55c50641161038bd839762399db250ad581a6"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "33256f79b1272edd7ee900c91e4bc3ed4847ea8d1f7c42ee8d6f7db547bf2de3"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "62a38d6fb96bdf7d41101a983ac2c827eb50286e9ccca80a871db338f68b61e8"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "e1ccc40ddeeb0a6a722ca7c783a45d498e6a312964af1aaab2b535028a718fd5"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "7f39309f7946a3db0d5b119da8f8d295f93bc476d1af2e60b0fb725446e72d99"
-    },
-    {
-      "action": {
-        "type": "USE_CARD_ACTION",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "aa6bd4dc14d914bc4e94a497c90e1e81ab929261ca35428f30e47a16d2667e47"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "human-1",
-          "targetPlayerId": "human-1",
-          "position": 0
-        }
-      },
-      "stateHash": "0f7678510966d1c68df1ac89eafd4f18c367c2a24d18fbef6b5a8ff70fe635f4"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "human-1",
-          "targetPlayerId": "bot-1",
-          "position": 2
-        }
-      },
-      "stateHash": "80f75c4d0267c7cd179d7652fd4f780937646b13a1775e6f8b8caab4d535b26f"
-    },
-    {
-      "action": {
-        "type": "SKIP_QUEEN_SWAP",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "58d58dd42a69f5c2e42383908a4cb15f2b4b121ebca28455adece740ca5bd0f7"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "737c17c842cf5895c7ee6d69f2288ad40bf457491507e8c7d146ae1170dd1c6c"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "693d8bdcb63a7f3056b6e433b5d8907c3b0217a24d82d8a495aab4e5c9b1114a"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "f1c5676a8c0f434c538375e63d040e3df71b0d680760c27aabda8629dfb7ddd3"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "bfdb78c02e86a549f6005ae3f5ac841f25cd1edbfcd5123557064a3cf94067bf"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "1658f383631e85077e9620466f94e41fd4191afc80d8f705fbcba8929d052246"
-    },
-    {
-      "action": {
-        "type": "USE_CARD_ACTION",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "2bffe81827641200a62b6f588fc1a1aab4859fcde398438e8255195c579be7f5"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "bot-1",
-          "targetPlayerId": "bot-2",
-          "position": 0
-        }
-      },
-      "stateHash": "d4f672990fd6fc6dbb5626e4ef4ab47607988ddc403481830808f9b3bdfdf39c"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "29cacf3aef3044194aab7523dd6cb3a84f560e38b6978af04fa95fb42da0dbb2"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "b602ec1a4e807f1ed44c024980397902150b69a65d1476ba05f2991c534041f2"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "7b85c8ad51aaee35881e068898f80546a6382e9f50e6bfda9fbc6c2739836699"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "95f6d433d06fa08e87286e2e1a354bb9866e20c80aca44c8ab2648fcc84e040d"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "d40da7de1371aeee71ce00732f9abd2a3994afd5343182ab56764ad343fb2632"
-    },
-    {
-      "action": {
-        "type": "SWAP_CARD",
-        "payload": {
-          "playerId": "bot-2",
-          "position": 2
-        }
-      },
-      "stateHash": "ce437f5b141e05a41d5acaff36e974a8e7de93ed668187261776b2ae643a8cde"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "e2d752a7ac98eef8129e0a31ef6a9456b16f8875b4342204783401fe15eadb9f"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "b6b0cc35e8f85d50a701a1f2da741055831ba3615c2a8ee6d93bc305d6616f56"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "075d355f8d2021fccd70a084454684f491587f69ad271d06835556a30bd5f762"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "c223bcbbe9ba3a9bda6b3a269e6845aa606c3b684752234b46f5b3a2d32aeed5"
-    },
-    {
-      "action": {
-        "type": "PLAY_DISCARD",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "0515c079eb6ea8b68b137ca9b31379637650b72772060c64a2f2a396c0fa04f9"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "bot-3",
-          "targetPlayerId": "bot-3",
-          "position": 1
-        }
-      },
-      "stateHash": "550676b49ed6793a1c1fbb1738023fc34a8822568944dc7cf384a9c678303dfa"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "bot-3",
-          "targetPlayerId": "bot-1",
-          "position": 0
-        }
-      },
-      "stateHash": "a70899afd70b00124d9a5b13fd4acc8a197b24a5f1477e8746914dcf8aed218b"
-    },
-    {
-      "action": {
-        "type": "EXECUTE_QUEEN_SWAP",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "c6148e721f61928da682dc7f72a5e2ed35ea49668f92d88d39a1d8dd53730b71"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "2d0383ff4f5c6dd386e71e32d8eab1608f6b91b6f0a1a7906142ca2dee26ec22"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "fbc859f3e91990cd41aa0913a9f5b39c8a731334a8d639a1f37334218f249d09"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "0251a9302dc20fb7b9879d0950643c4e4e635ce0d8f1bf07844815ab16b2e0c1"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "d03f9d788d38cd047fe97f4c5138d26ad1887f838347607c0755164265a3869e"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "54d1a65eebd95dc857133a266a4cb5437bbd828e52e456499decbd43a99bee71"
-    },
-    {
-      "action": {
-        "type": "USE_CARD_ACTION",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "23acb7d2480784d7f5eb0d8f397a62a91e2c2a1d196a6a426e240b653f15c97a"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "human-1",
-          "targetPlayerId": "human-1",
-          "position": 1
-        }
-      },
-      "stateHash": "78b69a499e40b9b9eeab1f936a549b8655f38f3b702972672f9c1b633c7087c6"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "human-1",
-          "targetPlayerId": "bot-2",
-          "position": 1
-        }
-      },
-      "stateHash": "1dc6c65b1ca9f3a8ed965f1efbf1b0499a9ddbfdc97bbd18d83b3c5a71920150"
-    },
-    {
-      "action": {
-        "type": "EXECUTE_JACK_SWAP",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "696262c27153e80a252242ea543fe6035abbbe07ac57117b4e297e7ca109b28f"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "f1e83c5a311f7592f04325d09c9088bf5f3f742acbe514ebb5c8269ab9128a85"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "f0346b003509743ac5b844b53749f33ea84452763fabbadb18e9f44aed46ae47"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "13b566f421c6ae6fd33ded9789a8963ffb6c5159c1e0a05a2554d5780a28aaab"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "aa9045329e94ad61cae1df8f999e3b375b3067dcd4d07cf499ecee2b764fc0cd"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "4c1d82b72867fa46f4abb92184a98d9d2b95890b8e3afe1c2deb526ef6e5213a"
-    },
-    {
-      "action": {
-        "type": "SWAP_CARD",
-        "payload": {
-          "playerId": "bot-1",
-          "position": 0
-        }
-      },
-      "stateHash": "55407df9813a14359076e15c1cb4989a9fcc792ba8c5e9f82bce12655097d95c"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "8754f8ffa9bf67bc4656b1a3cdc6657a12d29df2ba57be6d5902e574d7d3ab9d"
-    },
-    {
-      "action": {
-        "type": "PARTICIPATE_IN_TOSS_IN",
-        "payload": {
-          "playerId": "bot-1",
-          "positions": [
-            0
-          ]
-        }
-      },
-      "stateHash": "520e459005b40eea8e2ec898046282387dcd764ee4575cbbd750a6f1ecd4cd2c"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "a4dd690c46a7308b555e54c46b03285e5df60c93f49405712e630d5b21ed07cd"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "9fcc1b2fbe33a651973f44558868baedc227796452e66f08709c30866d1198e4"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "26b59e1f3fb89e3d9a5752bd704032d19b0ed79f0ea5377b1109a2fe3fad9d0a"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "529b9aac3cba31dc6a352d7a153a64437d4d008a1c4a0f5b800f74632efbb035"
-    },
-    {
-      "action": {
-        "type": "SWAP_CARD",
-        "payload": {
-          "playerId": "bot-2",
-          "position": 2
-        }
-      },
-      "stateHash": "ebda61bf3545f97ce16f2fec32ff051c10f050c02d0028af8f0fb72db5b2e540"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "c98c8e97a9d912a3202fd9c377e7cae74bed6d2618a8db825a0e13c47170582f"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "6c37d006fa87458028fbde99aaae5f7728acdffe39644c8ce44c6fd83a41960c"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "a486001b20a815d620ee7a3135c91f8a0966de8761d8f37c658accbb17cf84a6"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "0ad9efec5c0413b39663a1d06a5831cbae0bfa3286c873adb1d07ec6df6a80df"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "b89d89bd77cce47c4c40d13686cc274a519e403a434276f8c2c71fca06515c1d"
-    },
-    {
-      "action": {
-        "type": "SWAP_CARD",
-        "payload": {
-          "playerId": "bot-3",
-          "position": 0
-        }
-      },
-      "stateHash": "e252cefe4bd5cacc79211b80eb677fe1d76a8135d9709ef492b00ae98baf002e"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "8188701a75dd6003d1d8416e396acb2c5d5a4a3e9ffb5565d0ee1f816cb6740b"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "ad4a52866446103714f680f2aebdffcc3c1ba5e29f35f70169a907bdba1e0e01"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "2ba0c5b418acdce0214de915ede648f890b62620bd77dbca238600c943dc3414"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "de391bb03756622f9ef193847835685757671bec2a95a39d81df8471f4f3e7c4"
-    },
-    {
-      "action": {
-        "type": "PLAY_DISCARD",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "fd05739d82fbfc5a6bc01893cad2f7b10efb60de21c4b947aa2f6e9197cb8d77"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "human-1",
-          "targetPlayerId": "human-1",
-          "position": 1
-        }
-      },
-      "stateHash": "928e14ae639132561c8205f93224b06a380072dbe9231d02b67addf4e485bc5e"
-    },
-    {
-      "action": {
-        "type": "CONFIRM_PEEK",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "5576a34b236d3e3dba04492627392ae490500e0cc7ef00918c1bbfbb36866abc"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "2a47c986b486a85b4b954f0e46e290c7c84b36381dc70b447af6590674a2c123"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "94ce187ea5ed404110c7eb0a4872d145009fd3d14a0d03c6cab5b60bcbfc6a26"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "0e23acce3165a00af6713d464f40b1ce25c25093f93355625968d69d9c36b7d8"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "07103af67c66ec5598938d915a2f2345c0e3fd9a2d2c2f849ea9fccccf8f2ec8"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "fd5c0608d97b177df8d62d2c8aa67da3dacd697478a6ab699c1d3da539881825"
-    },
-    {
-      "action": {
-        "type": "SWAP_CARD",
-        "payload": {
-          "playerId": "bot-1",
-          "position": 1
-        }
-      },
-      "stateHash": "204f3c3e85cd9a29fa14bfb9e635740c62fc4c65921298a721d280ea5baab4eb"
-    },
-    {
-      "action": {
-        "type": "PARTICIPATE_IN_TOSS_IN",
-        "payload": {
-          "playerId": "human-1",
-          "positions": [
-            1
-          ]
-        }
-      },
-      "stateHash": "4cf79c63861188fded95d54f6064d98532bc68842aa95e38210c05d2e7555400"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "2f28df916ca5a8f5418c5c3455906668f2684c0a237f935310b02a7385000135"
-    },
-    {
-      "action": {
-        "type": "PARTICIPATE_IN_TOSS_IN",
-        "payload": {
-          "playerId": "bot-1",
-          "positions": [
-            0
-          ]
-        }
-      },
-      "stateHash": "35206ac567ee1fc5b7f323fac5258f796f6c170b6816c1bbde6b3167a58e52d4"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "cb98af40904c737342b0ae9443684f04dab0f2691df2992ebad905a4fd2fc32e"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "05b16a52a75be78c0b37004fd2b76ea4190765951a63117a5c9d7ec888645935"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "639c5167428a38b8a5a8517709ee1650072e1333698786f3d98876bf2497e13a"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "7c535b6a8027df36a00f14f68a002553bd79159f7b6f4295b2c1b2e04dfa5b35"
-    },
-    {
-      "action": {
-        "type": "SWAP_CARD",
-        "payload": {
-          "playerId": "bot-2",
-          "position": 2
-        }
-      },
-      "stateHash": "41b0ca8abc2de5a87b928f7eb8d0620ae89feac374f24bdf24dd3a0c2586483a"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "d89a98b6cc2e4f601c643d2fcc4dbb6974e2687382d9fe6a03a073dec1e8e8a5"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "7be5413bc7067d1590437f3b7d753ea88813ca77efde1add003ea7b77dd3bcad"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "9c733122551ca0148ad8a313d9eebc994ac45c90af6669c3b5cdccec81efc42d"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "4e53449cae87633c1208b687f6293ca1fce504652cbcd8aea57f123dc235dcc2"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "52d2628de40e9c3ccfa68db70ca1a39f860752aae66db6cafa9c6813e623f7e8"
-    },
-    {
-      "action": {
-        "type": "USE_CARD_ACTION",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "8d2331db3cb2def75d48683552fbf0704f7f22a7736dee75354e5678424e4c11"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "bot-3",
-          "targetPlayerId": "bot-3",
-          "position": 2
-        }
-      },
-      "stateHash": "83771b5776d104911a1a397fb4e55ba2d7a2743d7eba99ba0c13265099a9126f"
-    },
-    {
-      "action": {
-        "type": "CONFIRM_PEEK",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "fed3014dac1a15b4b8785e2435108461cc5235a143bd01fbaffa214024f62485"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "208fe885e6b9828f8955d76efdf2d6d98ce1731d08476f93189ce039fe06b11d"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "90bdd30977b2308c878b0a267ddd4517d5a179d2cd3bcca08f1683fe0fec9d91"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "1b340e9604a42471041611fb343a2a919b9330d1cf48421e16efcdd8ad6dc8a7"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "0da0f5e296c3ca738c404e10727bfc6a575e0e3b75fa6220a4c6b7759e385d6d"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "8ef57d43e5edca6d2f78b7ce5fb4a155f8094db893434a6c90d185d23a19d71d"
-    },
-    {
-      "action": {
-        "type": "USE_CARD_ACTION",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "0b2fd8a49c27789c9aae866e126924f015a13d7591da28f8481530599f7f1850"
-    },
-    {
-      "action": {
-        "type": "SELECT_ACTION_TARGET",
-        "payload": {
-          "rank": "Any",
-          "playerId": "human-1",
-          "targetPlayerId": "bot-3",
-          "position": 1
-        }
-      },
-      "stateHash": "fa8062025708a927df0c76dd5f57ded96508e821ab57b4c0f2a282cab27b2134"
-    },
-    {
-      "action": {
-        "type": "CONFIRM_PEEK",
-        "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "f06673ffc53db025aa3a0408970683622002c7fa77613d4ac3d361f130b61269"
+      "stateHash": "7d09f1b2fc98b67b2a99d186de6ad37ff3337d73c92ce45e12437a3b8a41daa9"
     },
     {
       "action": {
         "type": "CALL_VINTO",
         "payload": {
-          "playerId": "human-1"
-        }
-      },
-      "stateHash": "86d7b11a29be835a132d9b40bc7553bc2b0323887a21ff03bd8fcbee9d1b8c00"
-    },
-    {
-      "action": {
-        "type": "SET_COALITION_LEADER",
-        "payload": {
-          "leaderId": "bot-1"
-        }
-      },
-      "stateHash": "c02ded4725fac613c2583ce7094e6495056c818ad2db4a5cf0953b9d2ec98910"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
           "playerId": "bot-1"
         }
       },
-      "stateHash": "1d9ad45be6ea228086cfb9a0cca9d4b91da8a14c2961c260b5fc1594bb263a2f"
+      "stateHash": "17aa3a16d4ec598a605b1da8d0a37be7a14a21b0142e1177ce4e5e5a0b1b9731"
     },
     {
       "action": {
-        "type": "SWAP_CARD",
+        "type": "DECLARE_CARDS",
         "payload": {
-          "playerId": "bot-1",
+          "playerId": "human-1",
+          "about": "human-1",
+          "claims": [
+            {
+              "by": "human-1",
+              "positions": [
+                0
+              ],
+              "ranks": [
+                "3"
+              ]
+            }
+          ]
+        }
+      },
+      "stateHash": "95cc1b5ceeccdd992ebca1fe449d7d578e79a67b83c0cd2bae464b86de224422"
+    },
+    {
+      "action": {
+        "type": "DECLARE_CARDS",
+        "payload": {
+          "playerId": "bot-2",
+          "about": "bot-2",
+          "claims": [
+            {
+              "by": "bot-2",
+              "positions": [
+                1
+              ],
+              "ranks": [
+                "Joker"
+              ]
+            }
+          ]
+        }
+      },
+      "stateHash": "63d59ec51bd44bc76748c08aeb0249151723a87663e51ff937773a14ca5e3574"
+    },
+    {
+      "action": {
+        "type": "DECLARE_CARDS",
+        "payload": {
+          "playerId": "bot-3",
+          "about": "bot-3",
+          "claims": [
+            {
+              "by": "bot-3",
+              "positions": [
+                1
+              ],
+              "ranks": [
+                "5"
+              ]
+            },
+            {
+              "by": "bot-3",
+              "positions": [
+                2
+              ],
+              "ranks": [
+                "K"
+              ]
+            }
+          ]
+        }
+      },
+      "stateHash": "45a2454e7ccf4d92fd29538ddc3525c39a26332466b5c319ac83396cb4dea087"
+    },
+    {
+      "action": {
+        "type": "DECLARE_CARDS",
+        "payload": {
+          "playerId": "human-1",
+          "about": "bot-1",
+          "claims": [
+            {
+              "by": "human-1",
+              "positions": [
+                0
+              ],
+              "ranks": [
+                "3"
+              ]
+            }
+          ]
+        }
+      },
+      "stateHash": "a00d64e6c83f42df3926c3f53896452b74a81d876d64474547a81e8938e7c772"
+    },
+    {
+      "action": {
+        "type": "DECLARE_CARDS",
+        "payload": {
+          "playerId": "human-1",
+          "about": "bot-2",
+          "claims": [
+            {
+              "by": "human-1",
+              "positions": [
+                1
+              ],
+              "ranks": [
+                "Joker"
+              ]
+            }
+          ]
+        }
+      },
+      "stateHash": "5fac94abfc3b231d90bdbdf929d62bd422804a29523e82ff7cff0e9003b975d7"
+    },
+    {
+      "action": {
+        "type": "DECLARE_CARDS",
+        "payload": {
+          "playerId": "human-1",
+          "about": "bot-3",
+          "claims": [
+            {
+              "by": "human-1",
+              "positions": [
+                1
+              ],
+              "ranks": [
+                "5"
+              ]
+            }
+          ]
+        }
+      },
+      "stateHash": "f0cbba873089592ea7334c5b88d643cf8cb72f8060e502b7bd4dc2a1d89fa624"
+    },
+    {
+      "action": {
+        "type": "DECLARE_CARDS",
+        "payload": {
+          "playerId": "bot-2",
+          "about": "bot-1",
+          "claims": [
+            {
+              "by": "bot-2",
+              "positions": [
+                0
+              ],
+              "ranks": [
+                "3"
+              ]
+            }
+          ]
+        }
+      },
+      "stateHash": "f34fb168885c0ccacb376b81b5efaacbd1499eb27321a24fb595265cf078e744"
+    },
+    {
+      "action": {
+        "type": "DECLARE_CARDS",
+        "payload": {
+          "playerId": "bot-3",
+          "about": "bot-1",
+          "claims": [
+            {
+              "by": "bot-3",
+              "positions": [
+                0
+              ],
+              "ranks": [
+                "3"
+              ]
+            }
+          ]
+        }
+      },
+      "stateHash": "012aef62e6a512cd265f3feb1bf85ad33c014379aa04a2f870929d1767cc214d"
+    },
+    {
+      "action": {
+        "type": "DECLARE_CARDS",
+        "payload": {
+          "playerId": "bot-3",
+          "about": "bot-2",
+          "claims": [
+            {
+              "by": "bot-3",
+              "positions": [
+                1
+              ],
+              "ranks": [
+                "Joker"
+              ]
+            }
+          ]
+        }
+      },
+      "stateHash": "66595299b69602693da9bc7891cceaf849c13f29651560c078a7967fa1ffefd5"
+    },
+    {
+      "action": {
+        "type": "PLAY_DISCARD",
+        "payload": {
+          "playerId": "bot-2"
+        }
+      },
+      "stateHash": "e38071b186582e0aed46d6b99ee7211f29eb30aecd5c95bd98e2a12cb1e23894"
+    },
+    {
+      "action": {
+        "type": "SELECT_ACTION_TARGET",
+        "payload": {
+          "rank": "Any",
+          "playerId": "bot-2",
+          "targetPlayerId": "bot-2",
           "position": 0
         }
       },
-      "stateHash": "c4c026c073d2016d7a47ffbd4e8c8ca111e14047807eb779d195258134aa068c"
+      "stateHash": "89a4c28a58ddd2a1d41734e0f535a8751614549576ecc5572c3395c44acf3cba"
     },
     {
       "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-1"
-        }
-      },
-      "stateHash": "b060396ca38f96b6648477acbfb08484f4a6067997f14e121b7ea0f4e2b11f0b"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "bbaf3acf7d61e9ef1180991c9107415b792379c631d1ab12e4aa5cb9d9ca4d93"
-    },
-    {
-      "action": {
-        "type": "PLAYER_TOSS_IN_FINISHED",
-        "payload": {
-          "playerId": "bot-3"
-        }
-      },
-      "stateHash": "d50d0794ecd6794717b17b5be4e5e32f3c73a8cac2c002b4f7dc7a41699b2386"
-    },
-    {
-      "action": {
-        "type": "DRAW_CARD",
-        "payload": {
-          "playerId": "bot-2"
-        }
-      },
-      "stateHash": "a5323a74b535c5a0e457fc9d917f2e5cb9f0b7e53c1e9aabe19e805a865b1b50"
-    },
-    {
-      "action": {
-        "type": "SWAP_CARD",
+        "type": "DECLARE_CARDS",
         "payload": {
           "playerId": "bot-2",
-          "position": 2
+          "about": "bot-2",
+          "claims": [
+            {
+              "by": "bot-2",
+              "positions": [
+                0
+              ],
+              "ranks": [
+                "10"
+              ]
+            }
+          ]
         }
       },
-      "stateHash": "93ce0c38b7d01030d716f0fad91478b6d54ca38cd5a1661d23d3cb2d40354de3"
+      "stateHash": "6c9a1a297d4d5905c687db2bf50ba9b4797d694a2c9081f2904bad539c03df2c"
+    },
+    {
+      "action": {
+        "type": "CONFIRM_PEEK",
+        "payload": {
+          "playerId": "bot-2"
+        }
+      },
+      "stateHash": "17b37f969d1603202654384b95358aa095b5274b054ad50d4816550a1d641bfa"
     },
     {
       "action": {
         "type": "PLAYER_TOSS_IN_FINISHED",
         "payload": {
-          "playerId": "bot-1"
+          "playerId": "human-1"
         }
       },
-      "stateHash": "105985fbd6d158b442900c7abb15b7ddafe8ef8d43b91916766fcfdf39dda406"
+      "stateHash": "c33b4881720e2b8b167d9dc7b2373bcd30c7df502a2b833b67588e6202fe908b"
     },
     {
       "action": {
@@ -3503,7 +1747,7 @@
           "playerId": "bot-2"
         }
       },
-      "stateHash": "2b93105b1f708798453faeeec39a2540e2fe69033d7d66e3b0ca36b2f33f4b04"
+      "stateHash": "c4a4772d7c9e607bbec9dc02722763eb4a960eff1f5b0c8841ec5a3bc10491b2"
     },
     {
       "action": {
@@ -3512,7 +1756,7 @@
           "playerId": "bot-3"
         }
       },
-      "stateHash": "3b001500cf32cbe74a48f1a1bf386eef4663a14713b66f48db48c9f7cb613222"
+      "stateHash": "f005f2a4a91194618c563c597446946b7c573780fb87b08e519be150e7201c6b"
     },
     {
       "action": {
@@ -3521,39 +1765,47 @@
           "playerId": "bot-3"
         }
       },
-      "stateHash": "d3b282a319c51ae5b0ace272cf5ce5bd05604f823026b9c2bc27e57dda408486"
+      "stateHash": "73e8175113f7e86a74b8b3ffcc2c93d07e682e134402e0c8d5c6638ce18f513a"
     },
     {
       "action": {
         "type": "SWAP_CARD",
         "payload": {
           "playerId": "bot-3",
-          "position": 1
+          "position": 2
         }
       },
-      "stateHash": "0a6981e9423aba3185bc87dba894b17adb95d97d732f790dae9f081149a4c80b"
+      "stateHash": "71eeb82955d79dbdfae50a43e156beb9b3b0b6daf86a04be286c27174456339f"
+    },
+    {
+      "action": {
+        "type": "DECLARE_CARDS",
+        "payload": {
+          "playerId": "bot-2",
+          "about": "bot-3",
+          "claims": [
+            {
+              "by": "bot-2",
+              "positions": [
+                2
+              ],
+              "ranks": [
+                "3"
+              ]
+            }
+          ]
+        }
+      },
+      "stateHash": "c40724ad16db0c955767ebb9024acc9231eccc5f0e943bbd07a64d38467494ad"
     },
     {
       "action": {
         "type": "PLAYER_TOSS_IN_FINISHED",
         "payload": {
-          "playerId": "bot-1"
+          "playerId": "human-1"
         }
       },
-      "stateHash": "dbd21c5680d0093d942fb202f69b28b2f1517102cbc7077dc20ab4460798c3b8"
-    },
-    {
-      "action": {
-        "type": "PARTICIPATE_IN_TOSS_IN",
-        "payload": {
-          "playerId": "bot-2",
-          "positions": [
-            1,
-            2
-          ]
-        }
-      },
-      "stateHash": "e453392a95f0e4127ae8c93f1b036c7fee8fba1eccc37be35f72617884e55fc7"
+      "stateHash": "a607165bdda0802fd2c2b562a173215d119ac727f3ccc087669e591ed52ceb93"
     },
     {
       "action": {
@@ -3562,7 +1814,7 @@
           "playerId": "bot-2"
         }
       },
-      "stateHash": "57a9221f1e3df07df89a8c6d4397b6d2b9372e85c010c9deee1e4aafccadaea5"
+      "stateHash": "edf2ec6c7ec3a668569f59ca85ffd6853ded59e7b2045e618eb3a2b020c6ea60"
     },
     {
       "action": {
@@ -3571,13 +1823,113 @@
           "playerId": "bot-3"
         }
       },
-      "stateHash": "6442eba0a9a665d2460bad59107b1a72559db4deb3798bcf64b64df1fda1b1a0"
+      "stateHash": "1132f169f7372c36be8761958731865f69eb893aacd8390c405cd63029df98fa"
+    },
+    {
+      "action": {
+        "type": "PLAY_DISCARD",
+        "payload": {
+          "playerId": "human-1"
+        }
+      },
+      "stateHash": "6d9d7f38879f4d2ca20679633a2dfe143b374c4e8e8e4ee7429e7335bb85e04b"
+    },
+    {
+      "action": {
+        "type": "SELECT_ACTION_TARGET",
+        "payload": {
+          "rank": "Any",
+          "playerId": "human-1",
+          "targetPlayerId": "bot-2",
+          "position": 0
+        }
+      },
+      "stateHash": "5f29e3bb6d0732184412dd0aaa25ce725a527be699891ea6f9b5c89a3c006410"
+    },
+    {
+      "action": {
+        "type": "DECLARE_KING_ACTION",
+        "payload": {
+          "playerId": "human-1",
+          "declaredRank": "10"
+        }
+      },
+      "stateHash": "497bc1e6b4b610c704981449369b4b75c96f35c8d5db000d913e5ea1c14f7cde"
+    },
+    {
+      "action": {
+        "type": "SELECT_ACTION_TARGET",
+        "payload": {
+          "rank": "Any",
+          "playerId": "human-1",
+          "targetPlayerId": "bot-3",
+          "position": 0
+        }
+      },
+      "stateHash": "5cdf62c958b585433cc090ab021b5803b2c7d42403c55dbd82cab18242de84db"
+    },
+    {
+      "action": {
+        "type": "DECLARE_CARDS",
+        "payload": {
+          "playerId": "human-1",
+          "about": "bot-3",
+          "claims": [
+            {
+              "by": "human-1",
+              "positions": [
+                0
+              ],
+              "ranks": [
+                "7"
+              ]
+            }
+          ]
+        }
+      },
+      "stateHash": "72e18b27bf8e4417f610a4c2b300b652d089f7e853271b7a1b39dcdac9e82a67"
+    },
+    {
+      "action": {
+        "type": "CONFIRM_PEEK",
+        "payload": {
+          "playerId": "human-1"
+        }
+      },
+      "stateHash": "764a7990768a195a5ae38c9861a90a4384e598bc004427bd64aa63bbbd98752a"
+    },
+    {
+      "action": {
+        "type": "PLAYER_TOSS_IN_FINISHED",
+        "payload": {
+          "playerId": "human-1"
+        }
+      },
+      "stateHash": "2f52456c3051b4c5042ca0c435f0a3efe69bf971594b75b4c7ddfd1d113e5e86"
+    },
+    {
+      "action": {
+        "type": "PLAYER_TOSS_IN_FINISHED",
+        "payload": {
+          "playerId": "bot-2"
+        }
+      },
+      "stateHash": "ccc49544af86585a606968c73ddde290fbad177eae9430d91a8fd4d8fbc718bc"
+    },
+    {
+      "action": {
+        "type": "PLAYER_TOSS_IN_FINISHED",
+        "payload": {
+          "playerId": "bot-3"
+        }
+      },
+      "stateHash": "ade36d7f1914296a79889991f99947b11f9c0f04bf73f9f9ff19228623456442"
     }
   ],
   "finalState": {
     "gameId": "vinto-27",
-    "roundNumber": 10,
-    "turnNumber": 39,
+    "roundNumber": 4,
+    "turnNumber": 12,
     "phase": "scoring",
     "subPhase": "idle",
     "finalTurnTriggered": true,
@@ -3590,26 +1942,48 @@
         "isBot": true,
         "cards": [
           {
-            "id": "K_3",
-            "rank": "K",
-            "value": 0,
-            "actionText": "Declare any card's action",
+            "id": "3_1",
+            "rank": "3",
+            "value": 3,
+            "played": false
+          },
+          {
+            "id": "J_3",
+            "rank": "J",
+            "value": 10,
+            "actionText": "Swap 2 face-down cards from 2 players",
+            "played": false
+          },
+          {
+            "id": "A_0",
+            "rank": "A",
+            "value": 1,
+            "actionText": "Force opponent to draw",
+            "played": false
+          },
+          {
+            "id": "3_3",
+            "rank": "3",
+            "value": 3,
             "played": false
           }
         ],
         "knownCardPositions": [
           0
         ],
-        "isVintoCaller": true,
-        "coalitionWith": [],
+        "isVintoCaller": false,
+        "coalitionWith": [
+          "human-1",
+          "bot-2",
+          "bot-3"
+        ],
         "opponentKnowledge": {
           "bot-1": {
             "knownCards": {
               "0": {
-                "id": "7_2",
-                "rank": "7",
-                "value": 7,
-                "actionText": "Peek 1 of your cards",
+                "id": "3_0",
+                "rank": "3",
+                "value": 3,
                 "played": false
               }
             }
@@ -3617,7 +1991,7 @@
           "bot-2": {
             "knownCards": {
               "0": {
-                "id": "Joker1",
+                "id": "Joker2",
                 "rank": "Joker",
                 "value": -1,
                 "played": false
@@ -3626,28 +2000,39 @@
           },
           "bot-3": {
             "knownCards": {
-              "0": {
-                "id": "5_3",
+              "1": {
+                "id": "5_0",
                 "rank": "5",
                 "value": 5,
                 "played": false
               },
-              "1": {
-                "id": "tossin_queued_20_bot-2_A_1",
-                "rank": "A",
-                "value": 1,
-                "actionText": "Force opponent to draw",
+              "2": {
+                "id": "3_2",
+                "rank": "3",
+                "value": 3,
                 "played": false
               },
-              "2": {
-                "id": "Joker2",
-                "rank": "Joker",
-                "value": -1,
+              "0": {
+                "id": "7_1",
+                "rank": "7",
+                "value": 7,
+                "actionText": "Peek 1 of your cards",
                 "played": false
               }
             }
           }
-        }
+        },
+        "claims": [
+          {
+            "by": "human-1",
+            "positions": [
+              0
+            ],
+            "ranks": [
+              "3"
+            ]
+          }
+        ]
       },
       {
         "id": "bot-1",
@@ -3657,22 +2042,17 @@
         "isBot": true,
         "cards": [
           {
-            "id": "7_2",
-            "rank": "7",
-            "value": 7,
-            "actionText": "Peek 1 of your cards",
+            "id": "3_0",
+            "rank": "3",
+            "value": 3,
             "played": false
           }
         ],
         "knownCardPositions": [
           0
         ],
-        "isVintoCaller": false,
-        "coalitionWith": [
-          "bot-1",
-          "bot-2",
-          "bot-3"
-        ],
+        "isVintoCaller": true,
+        "coalitionWith": [],
         "opponentKnowledge": {
           "human-1": {
             "knownCards": {}
@@ -3680,7 +2060,7 @@
           "bot-2": {
             "knownCards": {
               "0": {
-                "id": "Joker1",
+                "id": "Joker2",
                 "rank": "Joker",
                 "value": -1,
                 "played": false
@@ -3689,28 +2069,44 @@
           },
           "bot-3": {
             "knownCards": {
-              "0": {
-                "id": "5_3",
-                "rank": "5",
-                "value": 5,
-                "played": false
-              },
-              "1": {
-                "id": "tossin_queued_20_bot-2_A_1",
-                "rank": "A",
-                "value": 1,
-                "actionText": "Force opponent to draw",
-                "played": false
-              },
               "2": {
-                "id": "Joker2",
-                "rank": "Joker",
-                "value": -1,
+                "id": "3_2",
+                "rank": "3",
+                "value": 3,
                 "played": false
               }
             }
           }
-        }
+        },
+        "claims": [
+          {
+            "by": "human-1",
+            "positions": [
+              0
+            ],
+            "ranks": [
+              "3"
+            ]
+          },
+          {
+            "by": "bot-2",
+            "positions": [
+              0
+            ],
+            "ranks": [
+              "3"
+            ]
+          },
+          {
+            "by": "bot-3",
+            "positions": [
+              0
+            ],
+            "ranks": [
+              "3"
+            ]
+          }
+        ]
       },
       {
         "id": "bot-2",
@@ -3720,7 +2116,7 @@
         "isBot": true,
         "cards": [
           {
-            "id": "Joker1",
+            "id": "Joker2",
             "rank": "Joker",
             "value": -1,
             "played": false
@@ -3731,7 +2127,7 @@
         ],
         "isVintoCaller": false,
         "coalitionWith": [
-          "bot-1",
+          "human-1",
           "bot-2",
           "bot-3"
         ],
@@ -3742,38 +2138,53 @@
           "bot-1": {
             "knownCards": {
               "0": {
-                "id": "7_2",
-                "rank": "7",
-                "value": 7,
-                "actionText": "Peek 1 of your cards",
+                "id": "3_0",
+                "rank": "3",
+                "value": 3,
                 "played": false
               }
             }
           },
           "bot-3": {
             "knownCards": {
-              "0": {
-                "id": "5_3",
-                "rank": "5",
-                "value": 5,
-                "played": false
-              },
-              "1": {
-                "id": "tossin_queued_20_bot-2_A_1",
-                "rank": "A",
-                "value": 1,
-                "actionText": "Force opponent to draw",
-                "played": false
-              },
               "2": {
-                "id": "Joker2",
-                "rank": "Joker",
-                "value": -1,
+                "id": "3_2",
+                "rank": "3",
+                "value": 3,
                 "played": false
               }
             }
           }
-        }
+        },
+        "claims": [
+          {
+            "by": "bot-2",
+            "positions": [
+              0
+            ],
+            "ranks": [
+              "Joker"
+            ]
+          },
+          {
+            "by": "human-1",
+            "positions": [
+              0
+            ],
+            "ranks": [
+              "Joker"
+            ]
+          },
+          {
+            "by": "bot-3",
+            "positions": [
+              0
+            ],
+            "ranks": [
+              "Joker"
+            ]
+          }
+        ]
       },
       {
         "id": "bot-3",
@@ -3783,55 +2194,45 @@
         "isBot": true,
         "cards": [
           {
-            "id": "5_3",
+            "id": "7_1",
+            "rank": "7",
+            "value": 7,
+            "actionText": "Peek 1 of your cards",
+            "played": false
+          },
+          {
+            "id": "5_0",
             "rank": "5",
             "value": 5,
             "played": false
           },
           {
-            "rank": "A",
-            "played": false,
-            "id": "tossin_queued_20_bot-2_A_1",
-            "value": 1,
-            "actionText": "Force opponent to draw"
-          },
-          {
-            "id": "Joker2",
-            "rank": "Joker",
-            "value": -1,
+            "id": "3_2",
+            "rank": "3",
+            "value": 3,
             "played": false
           }
         ],
         "knownCardPositions": [
-          2,
           1,
-          0
+          2
         ],
         "isVintoCaller": false,
         "coalitionWith": [
-          "bot-1",
+          "human-1",
           "bot-2",
           "bot-3"
         ],
         "opponentKnowledge": {
           "human-1": {
-            "knownCards": {
-              "0": {
-                "id": "K_3",
-                "rank": "K",
-                "value": 0,
-                "actionText": "Declare any card's action",
-                "played": false
-              }
-            }
+            "knownCards": {}
           },
           "bot-1": {
             "knownCards": {
               "0": {
-                "id": "7_2",
-                "rank": "7",
-                "value": 7,
-                "actionText": "Peek 1 of your cards",
+                "id": "3_0",
+                "rank": "3",
+                "value": 3,
                 "played": false
               }
             }
@@ -3839,92 +2240,69 @@
           "bot-2": {
             "knownCards": {
               "0": {
-                "id": "Joker1",
+                "id": "Joker2",
                 "rank": "Joker",
                 "value": -1,
                 "played": false
               }
             }
           }
-        }
+        },
+        "claims": [
+          {
+            "by": "bot-3",
+            "positions": [
+              1
+            ],
+            "ranks": [
+              "5"
+            ]
+          },
+          {
+            "by": "human-1",
+            "positions": [
+              1
+            ],
+            "ranks": [
+              "5"
+            ]
+          },
+          {
+            "by": "bot-2",
+            "positions": [
+              2
+            ],
+            "ranks": [
+              "3"
+            ]
+          },
+          {
+            "by": "human-1",
+            "positions": [
+              0
+            ],
+            "ranks": [
+              "7"
+            ]
+          }
+        ]
       }
     ],
-    "currentPlayerIndex": 3,
-    "vintoCallerId": "human-1",
-    "coalitionLeaderId": "bot-1",
+    "currentPlayerIndex": 0,
+    "vintoCallerId": "bot-1",
+    "coalitionLeaderId": null,
     "drawPile": [
       {
-        "id": "J_0",
-        "rank": "J",
-        "value": 10,
-        "actionText": "Swap 2 face-down cards from 2 players",
-        "played": false
-      },
-      {
-        "id": "9_0",
-        "rank": "9",
-        "value": 9,
-        "actionText": "Peek 1 opponent card",
-        "played": false
-      },
-      {
-        "id": "A_2",
-        "rank": "A",
-        "value": 1,
-        "actionText": "Force opponent to draw",
-        "played": false
-      },
-      {
-        "rank": "K",
-        "played": false,
-        "id": "tossin_queued_5_bot-1_K_2",
-        "value": 0,
-        "actionText": "Declare any card's action"
-      },
-      {
-        "id": "6_2",
-        "rank": "6",
-        "value": 6,
-        "played": false
-      },
-      {
-        "id": "5_2",
-        "rank": "5",
-        "value": 5,
-        "played": false
-      },
-      {
-        "id": "Q_0",
+        "id": "Q_3",
         "rank": "Q",
         "value": 10,
         "actionText": "Peek 2 cards from 2 players, swap optional",
         "played": false
       },
       {
-        "id": "7_3",
-        "rank": "7",
-        "value": 7,
-        "actionText": "Peek 1 of your cards",
-        "played": false
-      },
-      {
-        "id": "4_3",
-        "rank": "4",
-        "value": 4,
-        "played": false
-      },
-      {
-        "id": "10_2",
-        "rank": "10",
-        "value": 10,
-        "actionText": "Peek 1 opponent card",
-        "played": false
-      },
-      {
-        "id": "10_1",
-        "rank": "10",
-        "value": 10,
-        "actionText": "Peek 1 opponent card",
+        "id": "6_2",
+        "rank": "6",
+        "value": 6,
         "played": false
       },
       {
@@ -3934,79 +2312,10 @@
         "played": false
       },
       {
-        "id": "10_3",
-        "rank": "10",
-        "value": 10,
-        "actionText": "Peek 1 opponent card",
-        "played": false
-      },
-      {
-        "rank": "8",
-        "played": false,
-        "id": "tossin_queued_5_bot-3_8_1",
-        "value": 8,
-        "actionText": "Peek 1 of your cards"
-      },
-      {
-        "id": "5_0",
-        "rank": "5",
-        "value": 5,
-        "played": false
-      },
-      {
-        "id": "9_3",
+        "id": "9_1",
         "rank": "9",
         "value": 9,
         "actionText": "Peek 1 opponent card",
-        "played": false
-      },
-      {
-        "id": "Q_2",
-        "rank": "Q",
-        "value": 10,
-        "actionText": "Peek 2 cards from 2 players, swap optional",
-        "played": false
-      },
-      {
-        "id": "Q_3",
-        "rank": "Q",
-        "value": 10,
-        "actionText": "Peek 2 cards from 2 players, swap optional",
-        "played": false
-      },
-      {
-        "id": "7_0",
-        "rank": "7",
-        "value": 7,
-        "actionText": "Peek 1 of your cards",
-        "played": false
-      },
-      {
-        "id": "K_2",
-        "rank": "K",
-        "value": 0,
-        "actionText": "Declare any card's action",
-        "played": false
-      },
-      {
-        "rank": "9",
-        "played": false,
-        "id": "tossin_queued_3_bot-2_9_1",
-        "value": 9,
-        "actionText": "Peek 1 opponent card"
-      },
-      {
-        "id": "J_2",
-        "rank": "J",
-        "value": 10,
-        "actionText": "Swap 2 face-down cards from 2 players",
-        "played": false
-      },
-      {
-        "id": "A_3",
-        "rank": "A",
-        "value": 1,
-        "actionText": "Force opponent to draw",
         "played": false
       },
       {
@@ -4017,21 +2326,63 @@
         "played": false
       },
       {
-        "id": "6_0",
+        "id": "J_0",
+        "rank": "J",
+        "value": 10,
+        "actionText": "Swap 2 face-down cards from 2 players",
+        "played": false
+      },
+      {
+        "id": "6_3",
         "rank": "6",
         "value": 6,
         "played": false
       },
       {
-        "id": "4_1",
-        "rank": "4",
-        "value": 4,
+        "id": "7_2",
+        "rank": "7",
+        "value": 7,
+        "actionText": "Peek 1 of your cards",
         "played": false
       },
       {
-        "id": "2_1",
+        "id": "A_3",
+        "rank": "A",
+        "value": 1,
+        "actionText": "Force opponent to draw",
+        "played": false
+      },
+      {
+        "id": "2_0",
         "rank": "2",
         "value": 2,
+        "played": false
+      },
+      {
+        "id": "7_0",
+        "rank": "7",
+        "value": 7,
+        "actionText": "Peek 1 of your cards",
+        "played": false
+      },
+      {
+        "id": "10_3",
+        "rank": "10",
+        "value": 10,
+        "actionText": "Peek 1 opponent card",
+        "played": false
+      },
+      {
+        "id": "Joker1",
+        "rank": "Joker",
+        "value": -1,
+        "played": false
+      },
+      {
+        "id": "9_0",
+        "rank": "9",
+        "value": 9,
+        "actionText": "Peek 1 opponent card",
         "played": false
       },
       {
@@ -4042,42 +2393,17 @@
         "played": false
       },
       {
-        "id": "10_0",
-        "rank": "10",
+        "id": "A_2",
+        "rank": "A",
+        "value": 1,
+        "actionText": "Force opponent to draw",
+        "played": false
+      },
+      {
+        "id": "Q_0",
+        "rank": "Q",
         "value": 10,
-        "actionText": "Peek 1 opponent card",
-        "played": false
-      },
-      {
-        "id": "7_1",
-        "rank": "7",
-        "value": 7,
-        "actionText": "Peek 1 of your cards",
-        "played": false
-      },
-      {
-        "id": "J_3",
-        "rank": "J",
-        "value": 10,
-        "actionText": "Swap 2 face-down cards from 2 players",
-        "played": false
-      },
-      {
-        "id": "4_0",
-        "rank": "4",
-        "value": 4,
-        "played": false
-      },
-      {
-        "id": "2_3",
-        "rank": "2",
-        "value": 2,
-        "played": false
-      },
-      {
-        "id": "3_1",
-        "rank": "3",
-        "value": 3,
+        "actionText": "Peek 2 cards from 2 players, swap optional",
         "played": false
       },
       {
@@ -4087,49 +2413,28 @@
         "played": false
       },
       {
-        "id": "6_3",
-        "rank": "6",
-        "value": 6,
-        "played": false
-      },
-      {
-        "id": "8_1",
-        "rank": "8",
-        "value": 8,
-        "actionText": "Peek 1 of your cards",
-        "played": false
-      },
-      {
-        "id": "J_1",
+        "id": "J_2",
         "rank": "J",
         "value": 10,
         "actionText": "Swap 2 face-down cards from 2 players",
         "played": false
-      }
-    ],
-    "discardPile": [
+      },
       {
-        "id": "3_3",
-        "rank": "3",
-        "value": 3,
+        "id": "5_2",
+        "rank": "5",
+        "value": 5,
         "played": false
       },
       {
-        "id": "3_0",
-        "rank": "3",
-        "value": 3,
+        "id": "4_2",
+        "rank": "4",
+        "value": 4,
         "played": false
       },
       {
-        "id": "3_2",
-        "rank": "3",
-        "value": 3,
-        "played": false
-      },
-      {
-        "id": "2_2",
-        "rank": "2",
-        "value": 2,
+        "id": "5_3",
+        "rank": "5",
+        "value": 5,
         "played": false
       },
       {
@@ -4140,10 +2445,25 @@
         "played": false
       },
       {
-        "id": "9_1",
-        "rank": "9",
-        "value": 9,
+        "id": "2_2",
+        "rank": "2",
+        "value": 2,
+        "played": false
+      }
+    ],
+    "discardPile": [
+      {
+        "id": "10_2",
+        "rank": "10",
+        "value": 10,
         "actionText": "Peek 1 opponent card",
+        "played": true
+      },
+      {
+        "id": "K_3",
+        "rank": "K",
+        "value": 0,
+        "actionText": "Declare any card's action",
         "played": true
       },
       {
@@ -4154,139 +2474,133 @@
         "played": true
       },
       {
-        "id": "4_2",
+        "id": "10_1",
+        "rank": "10",
+        "value": 10,
+        "actionText": "Peek 1 opponent card",
+        "played": true
+      },
+      {
+        "id": "J_1",
+        "rank": "J",
+        "value": 10,
+        "actionText": "Swap 2 face-down cards from 2 players",
+        "played": true
+      },
+      {
+        "id": "2_3",
+        "rank": "2",
+        "value": 2,
+        "played": false
+      },
+      {
+        "id": "2_1",
+        "rank": "2",
+        "value": 2,
+        "played": false
+      },
+      {
+        "id": "4_1",
         "rank": "4",
         "value": 4,
         "played": false
       },
       {
-        "id": "2_0",
-        "rank": "2",
-        "value": 2,
+        "id": "4_3",
+        "rank": "4",
+        "value": 4,
         "played": false
+      },
+      {
+        "id": "4_0",
+        "rank": "4",
+        "value": 4,
+        "played": false
+      },
+      {
+        "id": "10_0",
+        "rank": "10",
+        "value": 10,
+        "actionText": "Peek 1 opponent card",
+        "played": true
+      },
+      {
+        "id": "tossin_queued_5_bot-3_8_1",
+        "rank": "8",
+        "value": 8,
+        "actionText": "Peek 1 of your cards",
+        "played": true
+      },
+      {
+        "id": "6_0",
+        "rank": "6",
+        "value": 6,
+        "played": false
+      },
+      {
+        "id": "tossin_queued_5_bot-2_K_1",
+        "rank": "K",
+        "value": 0,
+        "actionText": "Declare any card's action",
+        "played": true
+      },
+      {
+        "id": "8_1",
+        "rank": "8",
+        "value": 8,
+        "actionText": "Peek 1 of your cards",
+        "played": true
+      },
+      {
+        "id": "tossin_queued_5_bot-1_K_2",
+        "rank": "K",
+        "value": 0,
+        "actionText": "Declare any card's action",
+        "played": true
+      },
+      {
+        "id": "K_2",
+        "rank": "K",
+        "value": 0,
+        "actionText": "Declare any card's action",
+        "played": true
+      },
+      {
+        "id": "9_3",
+        "rank": "9",
+        "value": 9,
+        "actionText": "Peek 1 opponent card",
+        "played": true
+      },
+      {
+        "id": "tossin_queued_3_bot-2_9_1",
+        "rank": "9",
+        "value": 9,
+        "actionText": "Peek 1 opponent card",
+        "played": true
+      },
+      {
+        "id": "7_3",
+        "rank": "7",
+        "value": 7,
+        "actionText": "Peek 1 of your cards",
+        "played": true
+      },
+      {
+        "id": "Q_2",
+        "rank": "Q",
+        "value": 10,
+        "actionText": "Peek 2 cards from 2 players, swap optional",
+        "played": true
       }
     ],
     "pendingAction": null,
     "activeTossIn": null,
-    "turnActions": [
-      {
-        "playerId": "bot-3",
-        "playerName": "Don",
-        "description": "drew A",
-        "timestamp": 323,
-        "turnNumber": 39,
-        "roundNumber": 10
-      },
-      {
-        "playerId": "bot-3",
-        "playerName": "Don",
-        "description": "swapped card at position 2",
-        "timestamp": 324,
-        "turnNumber": 39,
-        "roundNumber": 10
-      },
-      {
-        "playerId": "bot-2",
-        "playerName": "Mikey",
-        "description": "tossed in 3",
-        "timestamp": 326,
-        "turnNumber": 39,
-        "roundNumber": 10
-      }
-    ],
-    "roundActions": [
-      {
-        "playerId": "human-1",
-        "playerName": "You",
-        "description": "drew 9",
-        "timestamp": 307,
-        "turnNumber": 37,
-        "roundNumber": 10
-      },
-      {
-        "playerId": "human-1",
-        "playerName": "You",
-        "description": "played 9",
-        "timestamp": 308,
-        "turnNumber": 37,
-        "roundNumber": 10
-      },
-      {
-        "playerId": "human-1",
-        "playerName": "You",
-        "description": "peeked at Don's card  (pos 2)",
-        "timestamp": 309,
-        "turnNumber": 37,
-        "roundNumber": 10
-      },
-      {
-        "playerId": "human-1",
-        "playerName": "You",
-        "description": "called Vinto!",
-        "timestamp": 311,
-        "turnNumber": 37,
-        "roundNumber": 10
-      },
-      {
-        "playerId": "bot-1",
-        "playerName": "Raph",
-        "description": "drew 7",
-        "timestamp": 313,
-        "turnNumber": 37,
-        "roundNumber": 10
-      },
-      {
-        "playerId": "bot-1",
-        "playerName": "Raph",
-        "description": "swapped card at position 1",
-        "timestamp": 314,
-        "turnNumber": 37,
-        "roundNumber": 10
-      },
-      {
-        "playerId": "bot-2",
-        "playerName": "Mikey",
-        "description": "drew 3",
-        "timestamp": 318,
-        "turnNumber": 38,
-        "roundNumber": 10
-      },
-      {
-        "playerId": "bot-2",
-        "playerName": "Mikey",
-        "description": "swapped card at position 3",
-        "timestamp": 319,
-        "turnNumber": 38,
-        "roundNumber": 10
-      },
-      {
-        "playerId": "bot-3",
-        "playerName": "Don",
-        "description": "drew A",
-        "timestamp": 323,
-        "turnNumber": 39,
-        "roundNumber": 10
-      },
-      {
-        "playerId": "bot-3",
-        "playerName": "Don",
-        "description": "swapped card at position 2",
-        "timestamp": 324,
-        "turnNumber": 39,
-        "roundNumber": 10
-      },
-      {
-        "playerId": "bot-2",
-        "playerName": "Mikey",
-        "description": "tossed in 3",
-        "timestamp": 326,
-        "turnNumber": 39,
-        "roundNumber": 10
-      }
-    ],
-    "difficulty": "moderate",
+    "turnActions": [],
+    "roundActions": [],
     "roundFailedAttempts": [],
-    "rngState": 2200060422
+    "difficulty": "moderate",
+    "rngState": 2583707604
   },
-  "finalStateHash": "6442eba0a9a665d2460bad59107b1a72559db4deb3798bcf64b64df1fda1b1a0"
+  "finalStateHash": "ade36d7f1914296a79889991f99947b11f9c0f04bf73f9f9ff19228623456442"
 }

@@ -51,5 +51,6 @@ tasks.withType<Test>().configureEach {
     if (corpus.isPresent) {
         testLogging.showStandardStreams = true
         if (corpus.get() == "write") systemProperty("vinto.corpus.write", "true")
+        systemProperty("vinto.corpus.moved", providers.gradleProperty("corpusMoved").getOrElse(""))
     }
 }

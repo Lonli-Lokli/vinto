@@ -220,10 +220,11 @@
   If the change moves any recorded state, `CorpusReplayTest` goes red. The corpus is almost
   certainly the thing that was right: it carries hashes a second implementation computed, and it
   is **frozen** — `CorpusIsFrozenTest` fails if a recording changes, and
-  `fixtures/recordings/README.md` says what to do instead of rewriting it. Twice it has not
-  been right, both on the record there and both because the two engines shared the defect the
-  corpus records: the seen-cards channel (2026-09-07) and the tails of six games whose Vinto
-  call ate a queued toss-in (2026-09-15).
+  `fixtures/recordings/README.md` says what to do instead of rewriting it. Three times it has
+  not been right, all on the record there and all because the two engines shared the defect the
+  corpus records: the seen-cards channel (2026-09-07), the tails of six games whose Vinto call
+  ate a queued toss-in (2026-09-15, four of them again 2026-09-20), and the tail of one where a
+  King's won card ate the next (2026-12-07).
 
   Dependencies of Note
 
