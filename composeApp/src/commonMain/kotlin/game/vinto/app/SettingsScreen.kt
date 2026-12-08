@@ -22,6 +22,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -220,6 +221,10 @@ fun SettingsScreen(
     BehindTheBars(Behind.FELT)
     var pickingLanguage by remember { mutableStateOf(false) }
     var reporting by remember { mutableStateOf(false) }
+    // The front page keeps its place for the way back. The others open at their own top: one
+    // position shared by all four opened a page as far down as its door had been.
+    val front = rememberScrollState()
+    val inner = key(page) { rememberScrollState() }
 
     Box(
         modifier = Modifier
@@ -230,7 +235,7 @@ fun SettingsScreen(
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .widthIn(max = ColumnMax)
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(if (page == SettingsPage.ROOT) front else inner)
                 .padding(Pad),
             verticalArrangement = Arrangement.spacedBy(Gap),
         ) {

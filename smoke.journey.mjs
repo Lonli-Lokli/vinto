@@ -53,8 +53,8 @@ async function home(ui, what) {
 async function chooseTier(ui, tier) {
   await ui.tap('Settings');
   await ui.tap('Game', { scroll: true });
-  // The settings' pages share one scroll position: where the front page was scrolled to reach Game, the Game page opens
-  // scrolled too, its tiers above the fold (pixel_legacy, 1.3 build 991). So back towards its top first.
+  // Up to build 991 the settings' pages shared one scroll position, so the Game page opened with its tiers above the
+  // fold (pixel_legacy). Each opens at its top now; this still goes back towards it, for a bundle built before that.
   await ui.waitFor('Brisk', { timeout: 10_000 }).catch(() => null);
   await ui.reveal(tier.label, { direction: 'down' });
   await ui.tap(tier.label, { scroll: true });
